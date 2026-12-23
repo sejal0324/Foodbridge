@@ -125,7 +125,7 @@ export function registerJobs(worker: JobWorker, s: Services, retentionDays = 90)
 }
 
 export function createWorker(ctx: AppContext, services: Services, pollMs = 1000): JobWorker {
-  const worker = new JobWorker(ctx.db, ctx.logger, pollMs);
+  const worker = new JobWorker(ctx.db, ctx.logger, pollMs, ctx.config.jobs.idlePauseMs);
   registerJobs(worker, services, ctx.config.retention.aiInteractionDays);
   return worker;
 }

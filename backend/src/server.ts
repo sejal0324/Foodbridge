@@ -25,7 +25,10 @@ async function main(): Promise<void> {
   const worker = createWorker(ctx, services);
 
   if (!(await ctx.db.ping())) ctx.logger.warn('database not reachable at startup; requests will fail until it is available');
-  if (config.jobs.workerEnabled) worker.start();
+  if (config.jobs.workerEnabled) {
+    worker.start();
+    server.on('request', () => worker.touch());
+  }
 
   server.listen(config.port, () => ctx.logger.info({ port: config.port, env: config.env }, 'FoodBridge backend listening'));
 

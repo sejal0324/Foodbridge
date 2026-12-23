@@ -57,7 +57,7 @@ ai-service/
   tests/                    pytest suite (194 tests)
 ```
 
-Dockerfile: `deployment/docker/ai-service.Dockerfile` (build context `ai-service/`).
+Dockerfile: `ai-service/Dockerfile` (build context `ai-service/`).
 
 ## 3. Configuration
 
@@ -431,7 +431,7 @@ Docker (the image ships the trained artifact; it never retrains):
 
 ```bash
 cd ai-service
-docker build -f ../deployment/docker/ai-service.Dockerfile -t foodbridge-ai:dev .
+docker build -t foodbridge-ai:dev .
 docker run --rm -p 8001:8001 -e INTERNAL_SERVICE_TOKEN=... foodbridge-ai:dev
 ```
 

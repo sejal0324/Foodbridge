@@ -71,6 +71,8 @@ const schema = z.object({
   LOCATION_RETENTION_DAYS: z.coerce.number().int().min(1).max(365).default(30),
   AI_INTERACTION_RETENTION_DAYS: z.coerce.number().int().min(1).max(730).default(90),
   JOB_WORKER_ENABLED: bool(true),
+  /** Pause background jobs after this many minutes without requests, so a free host can sleep. 0 = never. */
+  JOB_IDLE_PAUSE_MINUTES: z.coerce.number().min(0).max(1440).default(0),
   RATE_LIMIT_ENABLED: bool(true),
 });
 
@@ -104,7 +106,7 @@ export interface AppConfig {
   uploadDir: string;
   frontendDir?: string;
   retention: { locationDays: number; aiInteractionDays: number };
-  jobs: { workerEnabled: boolean };
+  jobs: { workerEnabled: boolean; idlePauseMs: number };
   rateLimitEnabled: boolean;
 }
 
@@ -188,7 +190,7 @@ export function parseConfig(source: NodeJS.ProcessEnv = process.env): AppConfig 
     uploadDir: path.resolve(e.UPLOAD_DIR ?? path.join(REPO_ROOT, 'uploads')),
     frontendDir: e.FRONTEND_DIR ? path.resolve(e.FRONTEND_DIR) : undefined,
     retention: { locationDays: e.LOCATION_RETENTION_DAYS, aiInteractionDays: e.AI_INTERACTION_RETENTION_DAYS },
-    jobs: { workerEnabled: e.JOB_WORKER_ENABLED },
+    jobs: { workerEnabled: e.JOB_WORKER_ENABLED, idlePauseMs: e.JOB_IDLE_PAUSE_MINUTES * 60_000 },
     rateLimitEnabled: e.RATE_LIMIT_ENABLED,
   };
 }

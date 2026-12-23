@@ -20,7 +20,7 @@ services:
     profiles: [app]
     build:
       context: ./ai-service
-      dockerfile: ../deployment/docker/ai-service.Dockerfile
+      dockerfile: Dockerfile
     image: foodbridge-ai:local
     restart: unless-stopped
     environment:

@@ -37,7 +37,7 @@ npm run stack:down
 |---|---|---|
 | Database | Managed PostgreSQL 16+ **with PostGIS** (Render, Railway, Neon, Supabase, RDS) | Enable `postgis` and `citext` (the first migration does it if permitted). Daily backups plus PITR |
 | Backend | Render or Railway web service using `deployment/docker/backend.Dockerfile` (context = repo root) | Health check `/api/health`. `RUN_MIGRATIONS=true` on one instance, or run `node dist/db/migrate.js up` as a release step |
-| AI service | Render or Railway **private** service using `deployment/docker/ai-service.Dockerfile` (context = `ai-service/`) | Not exposed publicly; the backend reaches it with `INTERNAL_SERVICE_TOKEN` |
+| AI service | Render or Railway **private** service using `ai-service/Dockerfile` (context = `ai-service/`) | Not exposed publicly; the backend reaches it with `INTERNAL_SERVICE_TOKEN` |
 | Frontend | `deployment/docker/frontend.Dockerfile` (nginx), or a static host (Vercel) **plus a same-site API** | The refresh cookie is first-party: serve the API on the same site (nginx proxy, Vercel rewrite of `/api`, or `app.` and `api.` subdomains of one domain) |
 
 ### Required production configuration
@@ -80,6 +80,7 @@ only three: this one, the AI service (private) and PostgreSQL with PostGIS. On t
 ```env
 EMAIL_PROVIDER=none                   # no real email: password resets and invitations are not sent
 RUN_MIGRATIONS=true
+JOB_IDLE_PAUSE_MINUTES=5              # background jobs pause when nobody is using the site, so the host can sleep
 SEED_DEMO_DATA=true                   # loads the sample data once, into an empty database
 DEMO_PASSWORD=…                       # replaces the published demo password
 DEMO_ADMIN_PASSWORD=…                 # replaces the published admin password

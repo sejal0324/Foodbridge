@@ -35,12 +35,16 @@ export class JobWorker {
   private timer: NodeJS.Timeout | undefined;
   private running = false;
   private stopped = true;
+  private paused = false;
+  private lastActivity = Date.now();
   private readonly workerId = `${hostname()}:${process.pid}`;
 
   constructor(
     private readonly db: Database,
     private readonly logger: Logger,
     private readonly pollMs = 1000,
+    /** Stop polling after this long without `touch()`, so an idle host can sleep. 0 = never. */
+    private readonly idlePauseMs = 0,
   ) {}
 
   register(type: string, handler: JobHandler): void {
@@ -54,8 +58,24 @@ export class JobWorker {
 
   start(): void {
     this.stopped = false;
+    this.lastActivity = Date.now();
+    this.poll();
+  }
+
+  /** Records activity (an incoming request) and resumes polling if it was paused. */
+  touch(): void {
+    this.lastActivity = Date.now();
+    if (this.paused && !this.stopped) this.poll();
+  }
+
+  private poll(): void {
+    this.paused = false;
     const tick = async () => {
       if (this.stopped) return;
+      if (this.idlePauseMs > 0 && Date.now() - this.lastActivity > this.idlePauseMs) {
+        this.paused = true;
+        return;
+      }
       try {
         await this.scheduleRecurring();
         await this.runDue(25);

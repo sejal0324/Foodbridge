@@ -22,4 +22,4 @@ tests/      pytest suite (no real external calls)
 ```
 
 Docs: [AI_ARCHITECTURE.md](../docs/AI_ARCHITECTURE.md) · [AI_MODEL_EVALUATION.md](../docs/AI_MODEL_EVALUATION.md) ·
-[MATCHING_ALGORITHM.md](../docs/MATCHING_ALGORITHM.md). Docker: `deployment/docker/ai-service.Dockerfile`.
+[MATCHING_ALGORITHM.md](../docs/MATCHING_ALGORITHM.md). Docker: `ai-service/Dockerfile`.
