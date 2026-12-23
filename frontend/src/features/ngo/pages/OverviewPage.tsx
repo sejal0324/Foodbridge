@@ -62,7 +62,7 @@ function OwnerOverview() {
   return (
     <div className="space-y-10">
       {approved ? <TopMatchPanel /> : null}
-      <div className="grid gap-x-8 gap-y-6 sm:grid-cols-3">
+      <div className="grid grid-cols-3 gap-x-4 gap-y-6 sm:gap-x-8">
         <StatCard label="Meals received" value={formatNumber(a?.totals.mealsReceived)} hint="Confirmed by both sides at handover" loading={analytics.isPending} />
         <StatCard label="People served" value={formatNumber(a?.totals.beneficiariesServed)} hint="Reported at delivery" loading={analytics.isPending} />
         <StatCard label="Active collections" value={formatNumber(a?.totals.activeCollections)} hint="Reserved, assigned or on the way" loading={analytics.isPending} />

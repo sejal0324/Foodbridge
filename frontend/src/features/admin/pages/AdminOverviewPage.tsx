@@ -54,7 +54,7 @@ export default function AdminOverviewPage() {
             />
           </section>
 
-          <section aria-label="Platform figures" className="grid gap-x-8 gap-y-6 py-4 sm:grid-cols-2 lg:grid-cols-4">
+          <section aria-label="Platform figures" className="grid grid-cols-2 gap-x-8 gap-y-6 py-4 lg:grid-cols-4">
             <StatCard label="Meals redistributed" value={formatNumber(p?.mealsRedistributed)} hint="Two-way confirmed handovers (meals only)" loading={query.isPending} />
             <StatCard label="Successful handovers" value={formatNumber(p?.successfulHandovers)} hint={p ? `${formatNumber(p.failedPickups)} failed pickups` : undefined} loading={query.isPending} />
             <StatCard label="Donors" value={formatNumber(p?.donors)} hint={p ? `${formatNumber(p.verifiedDonors)} verified` : undefined} loading={query.isPending} />

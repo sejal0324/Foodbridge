@@ -9,7 +9,7 @@ test('landing page and donor dashboard work on a phone-sized screen', async ({ p
   expect(overflow).toBeLessThanOrEqual(1); // no horizontal scrolling
   await login(page, ACCOUNTS.spice);
   await expect(page).toHaveURL(/\/donor/);
-  await page.getByRole('button', { name: /menu|navigation/i }).first().click();
+  await page.getByRole('button', { name: 'Open navigation' }).click();
   await expect(page.getByRole('link', { name: 'Donations' }).first()).toBeVisible();
   expect(errors).toEqual([]);
 });

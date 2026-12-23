@@ -69,7 +69,7 @@ export function AppShell() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar user={user} onOpenMenu={() => setDrawerOpen(true)} showMenuButton={!isDesktop} />
-        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 focus:outline-none sm:px-6 lg:px-8 lg:py-8">
+        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 px-4 pt-4 pb-28 focus:outline-none sm:px-6 sm:py-6 lg:px-8 lg:py-8">
           {user.organization && user.organization.verificationStatus !== 'APPROVED' ? (
             <div className="mb-6">
               <VerificationBanner user={user} />
@@ -81,6 +81,7 @@ export function AppShell() {
           </Suspense>
         </main>
       </div>
+      <BottomNav sections={sections} onOpenMenu={() => setDrawerOpen(true)} />
     </div>
   );
 }
@@ -150,6 +151,32 @@ function SidebarNav({ sections, user, collapsed, onNavigate }: { sections: NavSe
   );
 }
 
+/** Phones only: the first four areas, with the rest behind "Menu". */
+function BottomNav({ sections, onOpenMenu }: { sections: NavSection[]; onOpenMenu: () => void }) {
+  const { pathname } = useLocation();
+  const items = sections.flatMap((s) => s.items);
+  const primary = items.slice(0, 4);
+  const cell = 'flex min-w-0 flex-1 flex-col items-center gap-1 px-0.5 pt-2.5 pb-2 text-[11px] tracking-tight font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-400';
+  return (
+    <nav aria-label="Quick links" className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] sm:hidden">
+      {primary.map((item) => {
+        const active = isNavItemActive(item, pathname);
+        const Icon = item.icon;
+        return (
+          <Link key={item.to} to={item.to} aria-current={active ? 'page' : undefined} className={cn(cell, active ? 'text-brand-text' : 'text-muted')}>
+            <Icon className="size-5.5" aria-hidden="true" />
+            <span className="max-w-full truncate">{item.label}</span>
+          </Link>
+        );
+      })}
+      <button type="button" onClick={onOpenMenu} aria-label="Open navigation" className={cn(cell, items.slice(4).some((i) => isNavItemActive(i, pathname)) ? 'text-brand-text' : 'text-muted')}>
+        <Menu className="size-5.5" aria-hidden="true" />
+        <span>Menu</span>
+      </button>
+    </nav>
+  );
+}
+
 function MobileDrawer({ sections, user, onClose }: { sections: NavSection[]; user: Me; onClose: () => void }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
@@ -182,7 +209,7 @@ function DemoDataPill({ user }: { user: Me }) {
   const label = analytics.data?.dataLabel;
   if (!label || label === 'REAL') return null;
   return (
-    <Badge tone="violet" icon={<Database className="size-3" aria-hidden="true" />} title="Statistics include demo or synthetic records, not only real activity.">
+    <Badge tone="violet" className="max-sm:hidden" icon={<Database className="size-3" aria-hidden="true" />} title="Statistics include demo or synthetic records, not only real activity.">
       Demo data
     </Badge>
   );
@@ -193,7 +220,7 @@ function Topbar({ user, onOpenMenu, showMenuButton }: { user: Me; onOpenMenu: ()
     <header className="sticky top-0 z-30 flex h-16 items-center gap-2 bg-canvas/90 px-4 backdrop-blur sm:px-6 lg:px-8">
       {showMenuButton ? (
         <>
-          <Button variant="ghost" size="icon" onClick={onOpenMenu} aria-label="Open navigation">
+          <Button variant="ghost" size="icon" onClick={onOpenMenu} aria-label="Open navigation" className="max-sm:hidden">
             <Menu className="size-5" aria-hidden="true" />
           </Button>
           <Logo to={rolePath(user.role)} compact />

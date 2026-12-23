@@ -17,10 +17,10 @@ const STAGES: (Point & { icon: LucideIcon })[] = [
   { icon: Truck, title: 'Redistribute', body: 'Live tracking until the NGO confirms delivery.' },
 ];
 
-const PROBLEMS: Point[] = [
-  { title: "No shared picture", body: "Surplus appears late in the day and disappears into the bin before anyone hears about it. FoodBridge publishes it to matched NGOs within minutes." },
-  { title: "Trust at the handover", body: "Donors need to know who is collecting. Each pickup requires a single-use QR pass and a photo-ID check of the representative." },
-  { title: "Logistics and timing", body: "Cooked food has a short window. Pickup deadlines, partial quantities and live tracking keep collections realistic and on time." },
+const PROBLEMS: (Point & { image: { src: string; alt: string; position: string } })[] = [
+  { title: "No shared picture", body: "Surplus appears late in the day and disappears into the bin before anyone hears about it. FoodBridge publishes it to matched NGOs within minutes.", image: { src: "/images/child-with-bowl.webp", alt: "A small child sitting with a metal bowl", position: "object-[50%_30%]" } },
+  { title: "Trust at the handover", body: "Donors need to know who is collecting. Each pickup requires a single-use QR pass and a photo-ID check of the representative.", image: { src: "/images/elderly-man.webp", alt: "An elderly man sitting on the street beside a blue wall", position: "object-left" } },
+  { title: "Logistics and timing", body: "Cooked food has a short window. Pickup deadlines, partial quantities and live tracking keep collections realistic and on time.", image: { src: "/images/children-waiting-to-eat.webp", alt: "Rows of children sitting with plates while food is served", position: "object-center" } },
 ];
 
 const AI_FEATURES: Point[] = [
@@ -60,14 +60,14 @@ const NGO_STEPS: Point[] = [
 
 function Section({ id, eyebrow, title, intro, children, className }: { id?: string; eyebrow?: string; title: string; intro?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className={`scroll-mt-20 py-16 sm:py-24 ${className ?? ''}`}>
+    <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className={`scroll-mt-20 py-12 sm:py-24 ${className ?? ''}`}>
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {eyebrow ? <p className="mb-3 font-medium text-brand-text">{eyebrow}</p> : null}
         <h2 id={id ? `${id}-title` : undefined} className="max-w-3xl text-3xl font-semibold tracking-tight text-balance text-ink sm:text-[2.75rem] sm:leading-[1.1]">
           {title}
         </h2>
         {intro ? <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{intro}</p> : null}
-        <div className="mt-12">{children}</div>
+        <div className="mt-8 sm:mt-12">{children}</div>
       </div>
     </section>
   );
@@ -83,6 +83,32 @@ function Points({ items, className }: { items: Point[]; className: string }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Three points side by side; on phones, a list where each one opens on tap. */
+function Benefits({ items, name }: { items: Point[]; name: string }) {
+  return (
+    <>
+      <Points items={items} className="hidden gap-10 md:grid md:grid-cols-3" />
+      <Accordion items={items} name={name} className="md:hidden" />
+    </>
+  );
+}
+
+function Accordion({ items, name, className }: { items: Point[]; name: string; className?: string }) {
+  return (
+    <div className={`divide-y divide-line border-y border-line ${className ?? ''}`}>
+      {items.map((f, i) => (
+        <details key={f.title} name={name} open={i === 0} className="group py-5">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
+            {f.title}
+            <ChevronDown className="size-5 shrink-0 text-muted transition-transform group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <p className="mt-3 leading-relaxed text-muted">{f.body}</p>
+        </details>
+      ))}
+    </div>
   );
 }
 
@@ -201,22 +227,22 @@ export default function LandingPage() {
 
       <section aria-label="One collection, end to end" className="border-b border-line">
         <p className="mx-auto max-w-6xl px-4 pt-12 font-medium text-muted sm:px-6 lg:px-8">One collection, end to end</p>
-        <ul className="mx-auto grid max-w-6xl gap-x-8 gap-y-8 px-4 pt-6 pb-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+        <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-7 px-4 pt-6 pb-10 sm:pb-12 sm:px-6 lg:grid-cols-4 lg:px-8">
           {STAGES.map((s) => (
             <li key={s.title}>
               <s.icon className="size-6 text-brand-text" aria-hidden="true" />
               <p className="mt-3 text-lg font-semibold text-ink">{s.title}</p>
-              <p className="mt-1 text-muted">{s.body}</p>
+              <p className="mt-1 text-sm text-muted sm:text-base">{s.body}</p>
             </li>
           ))}
         </ul>
       </section>
 
-      <section aria-labelledby="problem-title" className="py-16 sm:py-24">
+      <section aria-labelledby="problem-title" className="py-12 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="relative isolate flex min-h-[34rem] items-end overflow-hidden rounded-3xl bg-scrim">
+          <div className="relative isolate flex min-h-[26rem] sm:min-h-[34rem] items-end overflow-hidden rounded-3xl bg-scrim">
             <img src="/images/children-together.webp" alt="Children sitting together on the floor, looking up" loading="lazy" className="absolute inset-0 -z-20 size-full object-cover" />
-            <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#0c1f16]/95 via-[#0c1f16]/60 to-transparent" aria-hidden="true" />
+            <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#0c1f16]/95 via-[#0c1f16]/65 to-[#0c1f16]/45 sm:to-transparent" aria-hidden="true" />
             <div className="max-w-3xl p-6 text-white sm:p-12">
               <p className="mb-3 font-medium text-white/85">The problem</p>
               <h2 id="problem-title" className="text-3xl font-semibold tracking-tight text-balance sm:text-5xl sm:leading-[1.08]">
@@ -228,7 +254,15 @@ export default function LandingPage() {
               </p>
             </div>
           </div>
-          <Points items={PROBLEMS} className="mt-12 grid gap-10 md:grid-cols-3" />
+          <ul className="-mx-4 mt-8 flex snap-x snap-mandatory scroll-px-4 gap-5 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:mt-12 sm:scroll-px-6 sm:px-6 md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 md:pb-0">
+            {PROBLEMS.map((p) => (
+              <li key={p.title} className="w-[78%] shrink-0 snap-start md:w-auto">
+                <img src={p.image.src} alt={p.image.alt} loading="lazy" className={`aspect-[4/3] w-full rounded-2xl object-cover ${p.image.position}`} />
+                <h3 className="mt-5 text-lg font-semibold text-ink">{p.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{p.body}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -236,7 +270,7 @@ export default function LandingPage() {
         <HowItWorks />
       </Section>
 
-      <section id="ai" aria-labelledby="ai-title" className="scroll-mt-20 py-16 sm:py-24">
+      <section id="ai" aria-labelledby="ai-title" className="scroll-mt-20 py-12 sm:py-24">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
           <div>
             <p className="mb-3 font-medium text-brand-text">AI capabilities</p>
@@ -248,26 +282,16 @@ export default function LandingPage() {
               is offline.
             </p>
           </div>
-          <div className="divide-y divide-line border-y border-line">
-            {AI_FEATURES.map((f, i) => (
-              <details key={f.title} name="ai-features" open={i === 0} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
-                  {f.title}
-                  <ChevronDown className="size-5 shrink-0 text-muted transition-transform group-open:rotate-180" aria-hidden="true" />
-                </summary>
-                <p className="mt-3 leading-relaxed text-muted">{f.body}</p>
-              </details>
-            ))}
-          </div>
+          <Accordion items={AI_FEATURES} name="ai-features" />
         </div>
       </section>
 
       <Section id="donors" eyebrow="For donors" title="Free for donors, with recognition that adds up" className="bg-wash">
-        <Points items={DONOR_BENEFITS} className="grid gap-10 md:grid-cols-3" />
+        <Benefits items={DONOR_BENEFITS} name="donor-benefits" />
       </Section>
 
       <Section id="ngos" eyebrow="For NGOs" title="Food you can plan around, with a fee you can predict">
-        <Points items={NGO_BENEFITS} className="grid gap-10 md:grid-cols-3" />
+        <Benefits items={NGO_BENEFITS} name="ngo-benefits" />
       </Section>
 
       <Section id="impact" eyebrow="Impact" title="Measured from verified handovers only" className="border-t border-line">

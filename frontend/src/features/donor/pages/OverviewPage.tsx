@@ -52,7 +52,7 @@ export default function OverviewPage() {
 
       <div className="space-y-10">
         <NextRequestPanel approved={approved} />
-        <div className="grid gap-x-8 gap-y-6 sm:grid-cols-3">
+        <div className="grid grid-cols-3 gap-x-4 gap-y-6 sm:gap-x-8">
           <StatCard label="Meals redistributed" value={formatNumber(a?.totals.mealsRedistributed)} hint="Two-way verified handovers" loading={analytics.isPending} />
           <StatCard label="Open donations" value={formatNumber(a?.totals.openDonations)} hint={a ? `${formatNumber(a.totals.donations)} listed in total` : undefined} loading={analytics.isPending} />
           <RewardStat />
