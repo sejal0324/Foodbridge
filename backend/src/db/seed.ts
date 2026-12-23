@@ -1,6 +1,8 @@
 /**
  * DEVELOPMENT-ONLY demo seed: `npm run db:seed` (refuses to run in production
  * or on a database that already has users unless --force is given).
+ * With --if-empty a database that has users keeps its data, and only the demo
+ * donor and NGO passwords are set back to the one in demo-data.json.
  *
  * Everything is created through the real service layer — registrations,
  * approvals, donations, requests, reservations, a fully verified handover —
@@ -14,6 +16,7 @@ import { REPO_ROOT, loadEnvFiles, parseConfig } from '../config/env.js';
 import { createLogger } from '../config/logger.js';
 import { createContext, createServices } from '../container.js';
 import { provisionAdmin } from '../services/admin-provisioning.js';
+import { hashPassword, verifyPassword } from '../services/password.service.js';
 import type { Actor, AuthContext } from '../types/auth.js';
 
 interface DemoOrg {
@@ -50,11 +53,22 @@ async function main() {
   const ctx = createContext(config, { logger });
   const s = createServices(ctx);
   const data = JSON.parse(await readFile(path.join(REPO_ROOT, 'database', 'seeds', 'demo-data.json'), 'utf8')) as DemoData;
-  // A demo reachable from the internet must not use the passwords published in this repository.
-  data.password = process.env.DEMO_PASSWORD ?? data.password;
+  // A demo reachable from the internet must not use the admin password published in this repository.
   data.admin.password = process.env.DEMO_ADMIN_PASSWORD ?? data.admin.password;
   try {
     const users = await ctx.db.query<{ n: number }>('SELECT count(*) AS n FROM users');
+    if ((users.rows[0]?.n ?? 0) > 0 && process.argv.includes('--if-empty')) {
+      const emails = [...data.donors, ...data.ngos, ...data.cities.flatMap((c) => [c.donor, c.ngo])].map((o) => o.email);
+      const accounts = await ctx.db.query<{ id: string; password_hash: string | null }>(
+        `SELECT id, password_hash FROM users WHERE email = ANY($1::citext[]) AND role <> 'ADMIN'`,
+        [emails],
+      );
+      for (const account of accounts.rows) {
+        if (await verifyPassword(account.password_hash, data.password)) continue;
+        await ctx.db.query('UPDATE users SET password_hash = $2, failed_login_attempts = 0, locked_until = NULL WHERE id = $1', [account.id, await hashPassword(data.password)]);
+      }
+      return;
+    }
     if ((users.rows[0]?.n ?? 0) > 0 && !force) throw new Error('Database already has users. Run `npm run db:reset` for a clean demo database, or pass --force.');
 
     console.log('Seeding FoodBridge demo data (development only)…');

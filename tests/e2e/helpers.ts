@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 
 export const API = process.env.E2E_API_URL ?? 'http://127.0.0.1:5098/api';
-export const DEMO_PASSWORD = 'Demo-pass-2026';
+export const DEMO_PASSWORD = 'foodbridge1';
 export const ADMIN = { email: 'admin@foodbridge.local', password: 'Admin-pass-2026' };
 export const ACCOUNTS = {
   spice: 'spice.garden@demo.foodbridge.local',

@@ -82,9 +82,10 @@ EMAIL_PROVIDER=none                   # no real email: password resets and invit
 RUN_MIGRATIONS=true
 JOB_IDLE_PAUSE_MINUTES=5              # background jobs pause when nobody is using the site, so the host can sleep
 SEED_DEMO_DATA=true                   # loads the sample data once, into an empty database
-DEMO_PASSWORD=…                       # replaces the published demo password
 DEMO_ADMIN_PASSWORD=…                 # replaces the published admin password
 ```
+
+Donor and NGO demo accounts use the password in `database/seeds/demo-data.json`; it is applied again at every start.
 
 Uploaded files are lost on restart unless a volume is mounted at `UPLOAD_DIR`.
 

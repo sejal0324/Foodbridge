@@ -25,7 +25,7 @@ describe('password policy (mirrors the backend)', () => {
     expect(r.error?.issues.map((i) => i.message)).toContain(message);
   });
   it('accepts 10+ characters with a letter and a digit', () => {
-    expect(passwordSchema.safeParse('Demo-pass-2026').success).toBe(true);
+    expect(passwordSchema.safeParse('foodbridge1').success).toBe(true);
   });
 });
 

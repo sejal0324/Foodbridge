@@ -31,7 +31,7 @@ npm run preview    # serves dist/ on :4173 with the same proxy
 
 The backend must be running (see the root README). Demo accounts are created by the seed
 (`cd backend && npm run db:reset`), e.g. `spice.garden@demo.foodbridge.local` /
-`Demo-pass-2026` (donor), `helping.hands@demo.foodbridge.local` (NGO),
+`foodbridge1` (donor), `helping.hands@demo.foodbridge.local` (NGO),
 `admin@foodbridge.local` / `Admin-pass-2026`.
 
 ### Configuration

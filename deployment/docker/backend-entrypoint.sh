@@ -12,8 +12,8 @@ if [ "${RUN_MIGRATIONS:-false}" = "true" ]; then
   done
 fi
 if [ "${SEED_DEMO_DATA:-false}" = "true" ]; then
-  : "${DEMO_PASSWORD:?set DEMO_PASSWORD}" "${DEMO_ADMIN_PASSWORD:?set DEMO_ADMIN_PASSWORD}"
-  # The seed refuses to run in production mode, and stops if the database already has users.
-  NODE_ENV=development node dist/db/seed.js > /dev/null || echo "Demo data not added (the database may already have it)."
+  : "${DEMO_ADMIN_PASSWORD:?set DEMO_ADMIN_PASSWORD}"
+  # The seed refuses to run in production mode, and keeps the data of a database that already has users.
+  NODE_ENV=development node dist/db/seed.js --if-empty > /dev/null || echo "Demo data could not be prepared."
 fi
 exec node dist/server.js

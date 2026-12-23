@@ -3,7 +3,7 @@
 FoodBridge AI works **across India**. Donors list surplus food for free; verified NGOs request it, collect it with
 authorised representatives, and pay a small service fee per verified unit. Every screen works on desktop and mobile.
 
-> **Local demo (development only):** donor and NGO accounts use the password `Demo-pass-2026`.
+> **Local demo (development only):** donor and NGO accounts use the password `foodbridge1`.
 > - Donors: `spice.garden@demo.foodbridge.local` (Pune), `delhi.donor@demo.foodbridge.local` and the other `<city>.donor@…` accounts.
 > - NGOs: `helping.hands@demo.foodbridge.local` (Pune; the owner is also a representative), `delhi.ngo@demo.foodbridge.local`, …
 > - Admin: `admin@foodbridge.local` / `Admin-pass-2026`.

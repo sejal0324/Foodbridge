@@ -1,6 +1,6 @@
 {
   "_comment": "DEVELOPMENT-ONLY demo data (synthetic, fictional organisations across India). Loaded by `npm run db:seed`. Never load into production.",
-  "password": "Demo-pass-2026",
+  "password": "foodbridge1",
   "admin": {
     "email": "admin@foodbridge.local",
     "fullName": "Asha Rao (Admin)",
