@@ -25,14 +25,14 @@ export function PublicLayout() {
       <header className="sticky top-0 z-30 bg-sage/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Logo />
-          <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
             {NAV.map((n) => (
               <Link key={n.href} to={n.href} className="rounded-md px-3 py-2 text-sm text-ink-soft hover:bg-wash hover:text-ink">
                 {n.label}
               </Link>
             ))}
           </nav>
-          <div className="hidden items-center gap-2 md:flex">
+          <div className="hidden items-center gap-2 lg:flex">
             <ThemeToggle />
             {status === 'authenticated' && user ? (
               <ButtonLink to={homePathFor(user)} size="sm">
@@ -49,7 +49,7 @@ export function PublicLayout() {
               </>
             )}
           </div>
-          <div className="flex items-center md:hidden">
+          <div className="flex items-center lg:hidden">
             <ThemeToggle />
             <Button variant="ghost" size="icon" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? 'Close menu' : 'Open menu'}>
             {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
@@ -57,7 +57,7 @@ export function PublicLayout() {
           </div>
         </div>
         {open ? (
-          <div id="mobile-nav" className="border-t border-line px-4 py-3 md:hidden">
+          <div id="mobile-nav" className="border-t border-line px-4 py-3 lg:hidden">
             <nav aria-label="Primary mobile" className="flex flex-col">
               {NAV.map((n) => (
                 <Link key={n.href} to={n.href} onClick={() => setOpen(false)} className="rounded-md px-3 py-2 text-sm text-ink-soft hover:bg-wash">
