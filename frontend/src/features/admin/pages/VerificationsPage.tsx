@@ -43,7 +43,7 @@ export default function VerificationsPage() {
         description="Review donor and NGO applications and their documents. Only approved organisations can list, request or collect food."
         meta={query.data && status === 'PENDING' ? <Badge tone={query.data.length > 0 ? 'warning' : 'success'}>{query.data.length} waiting</Badge> : null}
       />
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_420px]">
+      <div className="grid gap-6 2xl:grid-cols-[minmax(0,1fr)_420px]">
         <Card className="min-w-0">
           <div className="space-y-4 p-5">
             <FilterBar active={filters.active} onReset={filters.reset}>
@@ -75,8 +75,8 @@ export default function VerificationsPage() {
                       header: 'Organisation',
                       cell: (r) => (
                         <div>
-                          <p className="font-medium text-white">{r.name}</p>
-                          <p className="text-xs text-slate-500">
+                          <p className="font-medium text-ink">{r.name}</p>
+                          <p className="text-xs text-faint">
                             {ORG_TYPE_LABEL[r.type]}
                             {r.city ? ` · ${r.city}` : ''}
                           </p>
@@ -88,14 +88,14 @@ export default function VerificationsPage() {
                       header: 'Owner',
                       cell: (r) => (
                         <div className="min-w-0">
-                          <p className="text-slate-200">{r.ownerName}</p>
-                          <p className="truncate text-xs text-slate-500">{r.ownerEmail}</p>
+                          <p className="text-ink">{r.ownerName}</p>
+                          <p className="truncate text-xs text-faint">{r.ownerEmail}</p>
                         </div>
                       ),
                     },
-                    { key: 'docs', header: 'Documents', align: 'right', cell: (r) => (r.documentCount > 0 ? r.documentCount : <span className="text-amber-300">None</span>) },
+                    { key: 'docs', header: 'Documents', align: 'right', cell: (r) => (r.documentCount > 0 ? r.documentCount : <span className="text-amber-tone">None</span>) },
                     { key: 'status', header: 'Status', cell: (r) => <StatusBadge status={r.verificationStatus} /> },
-                    { key: 'created', header: 'Registered', cell: (r) => <span title={formatDateTime(r.createdAt)} className="text-xs text-slate-400">{formatRelative(r.createdAt)}</span> },
+                    { key: 'created', header: 'Registered', cell: (r) => <span title={formatDateTime(r.createdAt)} className="text-xs text-muted">{formatRelative(r.createdAt)}</span> },
                     {
                       key: 'actions',
                       header: <span className="sr-only">Actions</span>,

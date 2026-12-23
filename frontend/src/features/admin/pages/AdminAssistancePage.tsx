@@ -49,10 +49,10 @@ export default function AdminAssistancePage() {
                       header: 'Request',
                       cell: (r) => (
                         <div>
-                          <Link to={`/admin/assistance/${r.id}`} className="font-medium text-white hover:underline">
+                          <Link to={`/admin/assistance/${r.id}`} className="font-medium text-ink hover:underline">
                             {r.ngo.name}
                           </Link>
-                          <p className="text-xs text-slate-500">
+                          <p className="text-xs text-faint">
                             {r.category.name} · {DIETARY_LABELS[r.dietaryRequirement]}
                           </p>
                         </div>
@@ -69,8 +69,8 @@ export default function AdminAssistancePage() {
                     },
                     { key: 'urgency', header: 'Urgency', cell: (r) => <UrgencyBadge urgency={r.urgency} /> },
                     { key: 'status', header: 'Status', cell: (r) => <StatusBadge status={r.status} /> },
-                    { key: 'window', header: 'Needed', cell: (r) => <span className="text-xs text-slate-400">{formatWindow(r.neededFrom, r.neededUntil)}</span> },
-                    { key: 'created', header: 'Raised', cell: (r) => <span className="text-xs text-slate-400">{formatRelative(r.createdAt)}</span>, hideOnMobile: true },
+                    { key: 'window', header: 'Needed', cell: (r) => <span className="text-xs text-muted">{formatWindow(r.neededFrom, r.neededUntil)}</span> },
+                    { key: 'created', header: 'Raised', cell: (r) => <span className="text-xs text-muted">{formatRelative(r.createdAt)}</span>, hideOnMobile: true },
                   ]}
                 />
                 <Pagination page={data.meta.page} pageSize={data.meta.pageSize} total={data.meta.total} onPageChange={(p) => filters.set({ page: p })} />

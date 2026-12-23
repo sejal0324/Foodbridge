@@ -27,8 +27,8 @@ export function AvailabilitySettingsCard({ profile }: { profile: DonorProfile })
           label="Accept NGO requests"
           description="When on, NGOs’ food requirements that match your usual food are recommended to you."
         />
-        <div className="space-y-3 border-t border-white/10 pt-5">
-          <p className="text-sm font-medium text-white">Pause availability</p>
+        <div className="space-y-3 border-t border-line pt-5">
+          <p className="text-sm font-medium text-ink">Pause availability</p>
           {paused ? (
             <Banner
               tone="warning"

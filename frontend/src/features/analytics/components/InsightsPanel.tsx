@@ -34,15 +34,15 @@ export function InsightsBody({ data }: { data: InsightsResponse }) {
       ) : (
         <ul className="space-y-3">
           {data.insights.map((i) => (
-            <li key={`${i.type}-${i.title}`} className="rounded-xl border border-white/10 p-4">
+            <li key={`${i.type}-${i.title}`} className="rounded-xl border border-line p-4">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="text-sm font-semibold text-white">{i.title}</p>
+                <p className="text-sm font-semibold text-ink">{i.title}</p>
                 <Badge tone={CONFIDENCE_TONE[i.confidence]}>{i.confidence.toLowerCase()} confidence</Badge>
                 <Badge tone="neutral">n = {i.sampleSize}</Badge>
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">{i.body}</p>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{i.body}</p>
               {i.limitations.length > 0 ? (
-                <ul className="mt-2 list-disc space-y-0.5 pl-5 text-xs text-slate-400">
+                <ul className="mt-2 list-disc space-y-0.5 pl-5 text-xs text-muted">
                   {i.limitations.map((l) => (
                     <li key={l}>{l}</li>
                   ))}
@@ -53,8 +53,8 @@ export function InsightsBody({ data }: { data: InsightsResponse }) {
         </ul>
       )}
       {data.skipped.length > 0 ? (
-        <details className="text-xs text-slate-400">
-          <summary className="cursor-pointer text-slate-300">Why some insights are missing ({data.skipped.length})</summary>
+        <details className="text-xs text-muted">
+          <summary className="cursor-pointer text-ink-soft">Why some insights are missing ({data.skipped.length})</summary>
           <ul className="mt-2 list-disc space-y-0.5 pl-5">
             {data.skipped.map((s) => (
               <li key={s.type}>

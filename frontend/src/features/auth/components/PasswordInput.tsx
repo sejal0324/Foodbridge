@@ -12,7 +12,7 @@ export function PasswordInput(props: InputProps) {
       <button
         type="button"
         onClick={() => setVisible((v) => !v)}
-        className="absolute inset-y-0 right-0 grid w-10 place-items-center rounded-r-lg text-slate-400 hover:text-white focus-visible:outline-2 focus-visible:outline-brand-400"
+        className="absolute inset-y-0 right-0 grid w-10 place-items-center rounded-r-lg text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-brand-400"
         aria-label={visible ? 'Hide password' : 'Show password'}
         aria-pressed={visible}
       >
@@ -32,7 +32,7 @@ export function PasswordPolicy({ value }: { value: string }) {
   return (
     <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-label="Password requirements">
       {rules.map((r) => (
-        <li key={r.label} className={cn('flex items-center gap-1', r.ok ? 'text-emerald-300' : 'text-slate-400')}>
+        <li key={r.label} className={cn('flex items-center gap-1', r.ok ? 'text-emerald-tone' : 'text-muted')}>
           {r.ok ? <Check className="size-3.5" aria-hidden="true" /> : <X className="size-3.5" aria-hidden="true" />}
           {r.label}
           <span className="sr-only">{r.ok ? '(met)' : '(not met)'}</span>

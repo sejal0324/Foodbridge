@@ -22,22 +22,22 @@ export function Checkbox({ label, description, error, className, id, ...props }:
           type="checkbox"
           aria-describedby={cn(descId, errId) || undefined}
           aria-invalid={error ? true : undefined}
-          className="mt-0.5 size-4 shrink-0 cursor-pointer rounded border-white/30 bg-surface-raised accent-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400"
+          className="mt-0.5 size-4 shrink-0 cursor-pointer rounded border-line-strong bg-surface-raised accent-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400"
           {...props}
         />
         <div className="min-w-0">
-          <label htmlFor={cid} className="cursor-pointer text-sm font-medium text-slate-100">
+          <label htmlFor={cid} className="cursor-pointer text-sm font-medium text-ink">
             {label}
           </label>
           {description ? (
-            <p id={descId} className="mt-0.5 text-xs leading-relaxed text-slate-400">
+            <p id={descId} className="mt-0.5 text-xs leading-relaxed text-muted">
               {description}
             </p>
           ) : null}
         </div>
       </div>
       {error ? (
-        <p id={errId} role="alert" className="pl-7 text-xs font-medium text-red-300">
+        <p id={errId} role="alert" className="pl-7 text-xs font-medium text-red-tone">
           {error}
         </p>
       ) : null}
@@ -61,10 +61,10 @@ export function Switch({ checked, onChange, label, description, disabled, id }: 
   return (
     <div className="flex items-start justify-between gap-4">
       <div className="min-w-0">
-        <label htmlFor={sid} className="text-sm font-medium text-slate-100">
+        <label htmlFor={sid} className="text-sm font-medium text-ink">
           {label}
         </label>
-        {description ? <p className="mt-0.5 text-xs leading-relaxed text-slate-400">{description}</p> : null}
+        {description ? <p className="mt-0.5 text-xs leading-relaxed text-muted">{description}</p> : null}
       </div>
       <button
         id={sid}
@@ -75,7 +75,7 @@ export function Switch({ checked, onChange, label, description, disabled, id }: 
         onClick={() => onChange(!checked)}
         className={cn(
           'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400 disabled:opacity-50',
-          checked ? 'bg-brand-600' : 'bg-white/15',
+          checked ? 'bg-brand-600' : 'bg-line-strong',
         )}
       >
         <span className={cn('inline-block size-5 rounded-full bg-white shadow transition-transform', checked ? 'translate-x-5' : 'translate-x-0.5')} />

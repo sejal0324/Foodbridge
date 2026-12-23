@@ -85,17 +85,17 @@ export function PayInvoiceDialog({ invoice, onClose }: { invoice: Invoice; onClo
     >
       <div aria-live="polite">
         {phase.kind === 'creating' ? (
-          <p className="flex items-center gap-2 text-sm text-slate-300">
+          <p className="flex items-center gap-2 text-sm text-ink-soft">
             <Spinner className="size-4" /> Preparing the payment…
           </p>
         ) : null}
         {phase.kind === 'checkout' ? (
-          <p className="flex items-center gap-2 text-sm text-slate-300">
-            <CreditCard className="size-4 text-slate-400" aria-hidden="true" /> Complete the payment in the Razorpay window.
+          <p className="flex items-center gap-2 text-sm text-ink-soft">
+            <CreditCard className="size-4 text-muted" aria-hidden="true" /> Complete the payment in the Razorpay window.
           </p>
         ) : null}
         {phase.kind === 'verifying' ? (
-          <p className="flex items-center gap-2 text-sm text-slate-300">
+          <p className="flex items-center gap-2 text-sm text-ink-soft">
             <Spinner className="size-4" /> Checking the payment with FoodBridge…
           </p>
         ) : null}

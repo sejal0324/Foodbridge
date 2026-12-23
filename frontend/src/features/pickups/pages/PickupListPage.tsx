@@ -72,7 +72,7 @@ export function PickupTable({ rows }: { rows: Pickup[] }) {
           key: 'food',
           header: 'Food',
           cell: (r) => (
-            <Link to={`/donor/pickups/${r.id}`} className="font-medium text-white hover:underline">
+            <Link to={`/donor/pickups/${r.id}`} className="font-medium text-ink hover:underline">
               {r.donation.foodName}
             </Link>
           ),

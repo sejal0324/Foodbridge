@@ -118,7 +118,7 @@ export function AssistanceForm({ defaultValues, ngoLocation, onSubmit }: Assista
               )}
             />
             {errors.location?.message ? (
-              <p role="alert" className="mt-1 text-xs font-medium text-red-300">
+              <p role="alert" className="mt-1 text-xs font-medium text-red-tone">
                 {errors.location.message}
               </p>
             ) : null}
@@ -137,7 +137,7 @@ export function AssistanceForm({ defaultValues, ngoLocation, onSubmit }: Assista
           <Field label="Additional requirements" error={errors.additionalRequirements?.message} hint={`Optional, e.g. packaging or “no onion/garlic” (max 1000 characters)`}>
             <Textarea {...register('additionalRequirements')} maxLength={1000} />
           </Field>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-muted">
             Matching donors nearby are notified. You choose which offers to accept; a service fee applies only to {unitLabel(unit, 2)} actually handed over and confirmed by both sides.
           </p>
           <div>

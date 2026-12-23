@@ -37,7 +37,7 @@ export default function AdminPickupDetailPage() {
           </>
         }
         actions={
-          <Link to={`/admin/audit?entityType=pickup&entityId=${p.id}`} className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-white">
+          <Link to={`/admin/audit?entityType=pickup&entityId=${p.id}`} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink">
             <History className="size-4" aria-hidden="true" /> Audit trail
           </Link>
         }
@@ -67,7 +67,7 @@ export default function AdminPickupDetailPage() {
                   { term: 'Pickup address', description: p.donation.address },
                   ...(p.destination ? [{ term: 'Destination', description: p.destination.address ?? 'Set on the map' }] : []),
                   ...(p.cancelReason ? [{ term: 'Cancellation / failure reason', description: p.cancelReason }] : []),
-                  { term: 'Donation', description: <Link to={`/admin/donations/${p.donation.id}`} className="text-brand-300 hover:underline">Open donation</Link> },
+                  { term: 'Donation', description: <Link to={`/admin/donations/${p.donation.id}`} className="text-brand-text hover:underline">Open donation</Link> },
                 ]}
               />
             </CardBody>
@@ -98,9 +98,9 @@ function ChecksCard({ pickup: p }: { pickup: PickupDetail }) {
       <CardBody className="space-y-5">
         <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {steps.map((s) => (
-            <li key={s.label} className={s.at ? 'rounded-xl border border-emerald-400/25 bg-emerald-400/[0.05] p-3' : 'rounded-xl border border-white/10 p-3'}>
-              <p className="text-sm font-medium text-white">{s.label}</p>
-              <p className="mt-0.5 text-xs text-slate-400">{s.at ? formatDateTime(s.at) : 'Not yet'}</p>
+            <li key={s.label} className={s.at ? 'rounded-xl border border-emerald-400/25 bg-emerald-400/[0.05] p-3' : 'rounded-xl border border-line p-3'}>
+              <p className="text-sm font-medium text-ink">{s.label}</p>
+              <p className="mt-0.5 text-xs text-muted">{s.at ? formatDateTime(s.at) : 'Not yet'}</p>
             </li>
           ))}
         </ol>
@@ -127,12 +127,12 @@ function TrackingCard({ pickup: p }: { pickup: PickupDetail }) {
         {p.trackingSessions.length === 0 ? (
           <EmptyState compact title="No tracking sessions" description="The representative has not shared their location for this pickup." />
         ) : (
-          <ul className="divide-y divide-white/5">
+          <ul className="divide-y divide-line">
             {p.trackingSessions.map((s) => (
               <li key={s.id} className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
                 <div>
-                  <p className="text-sm font-medium text-white">{s.stage === 'TO_PICKUP' ? 'To the pickup point' : 'To the destination'}</p>
-                  <p className="text-xs text-slate-400">Last position {formatDateTime(s.lastRecordedAt, 'never received')}</p>
+                  <p className="text-sm font-medium text-ink">{s.stage === 'TO_PICKUP' ? 'To the pickup point' : 'To the destination'}</p>
+                  <p className="text-xs text-muted">Last position {formatDateTime(s.lastRecordedAt, 'never received')}</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <StatusBadge status={s.status} />

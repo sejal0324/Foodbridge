@@ -33,21 +33,21 @@ export function RequestsPanel({ donation, canAct }: { donation: DonationDetail; 
         {donation.requests.length === 0 ? (
           <EmptyState compact title="No requests yet" description="Matched NGOs have been notified. You will get a notification when one requests this food." />
         ) : (
-          <ul className="divide-y divide-white/5">
+          <ul className="divide-y divide-line">
             {[...pending, ...others].map((r) => (
               <li key={r.id} className="flex flex-wrap items-start justify-between gap-3 py-3 first:pt-0 last:pb-0">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-sm font-medium text-white">{r.ngo.name}</p>
+                    <p className="text-sm font-medium text-ink">{r.ngo.name}</p>
                     <StatusBadge status={r.status} />
                   </div>
-                  <p className="mt-0.5 text-sm text-slate-300">
+                  <p className="mt-0.5 text-sm text-ink-soft">
                     Requested {formatQuantity(r.requestedQuantity, donation.unit)}
-                    {r.approvedQuantity !== null ? <span className="text-slate-400"> · approved {formatQuantity(r.approvedQuantity, donation.unit)}</span> : null}
-                    <span className="text-slate-500"> · {formatRelative(r.createdAt)}</span>
+                    {r.approvedQuantity !== null ? <span className="text-muted"> · approved {formatQuantity(r.approvedQuantity, donation.unit)}</span> : null}
+                    <span className="text-faint"> · {formatRelative(r.createdAt)}</span>
                   </p>
-                  {r.message ? <p className="mt-1 text-sm text-slate-400">“{r.message}”</p> : null}
-                  {r.decisionReason ? <p className="mt-1 text-xs text-slate-500">Reason: {r.decisionReason}</p> : null}
+                  {r.message ? <p className="mt-1 text-sm text-muted">“{r.message}”</p> : null}
+                  {r.decisionReason ? <p className="mt-1 text-xs text-faint">Reason: {r.decisionReason}</p> : null}
                 </div>
                 {canAct && r.status === 'PENDING' && open ? (
                   <div className="flex gap-2">

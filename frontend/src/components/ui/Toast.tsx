@@ -10,10 +10,10 @@ interface ToastItem extends ToastOptions {
 }
 
 const icons: Record<ToastTone, ReactNode> = {
-  success: <CheckCircle2 className="size-5 text-emerald-300" aria-hidden="true" />,
-  error: <XCircle className="size-5 text-red-300" aria-hidden="true" />,
-  info: <Info className="size-5 text-sky-300" aria-hidden="true" />,
-  warning: <AlertTriangle className="size-5 text-amber-300" aria-hidden="true" />,
+  success: <CheckCircle2 className="size-5 text-emerald-tone" aria-hidden="true" />,
+  error: <XCircle className="size-5 text-red-tone" aria-hidden="true" />,
+  info: <Info className="size-5 text-sky-tone" aria-hidden="true" />,
+  warning: <AlertTriangle className="size-5 text-amber-tone" aria-hidden="true" />,
 };
 
 let counter = 0;
@@ -67,16 +67,16 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={t.id}
             role={t.tone === 'error' ? 'alert' : 'status'}
-            className={cn('pointer-events-auto flex w-full max-w-sm animate-slide-up gap-3 rounded-xl border bg-surface-raised p-4 shadow-xl shadow-black/40', t.tone === 'error' ? 'border-red-400/30' : 'border-white/10')}
+            className={cn('pointer-events-auto flex w-full max-w-sm animate-slide-up gap-3 rounded-xl border bg-surface-raised p-4 shadow-xl shadow-scrim/10', t.tone === 'error' ? 'border-red-400/30' : 'border-line')}
           >
             <div className="mt-0.5 shrink-0">{icons[t.tone]}</div>
             <div className="min-w-0 flex-1">
-              {t.title ? <p className="text-sm font-medium text-white">{t.title}</p> : null}
-              {t.description ? <p className="mt-0.5 text-sm break-words text-slate-400">{t.description}</p> : null}
+              {t.title ? <p className="text-sm font-medium text-ink">{t.title}</p> : null}
+              {t.description ? <p className="mt-0.5 text-sm break-words text-muted">{t.description}</p> : null}
               {t.action ? (
                 <button
                   type="button"
-                  className="mt-2 text-sm font-medium text-brand-300 hover:underline"
+                  className="mt-2 text-sm font-medium text-brand-text hover:underline"
                   onClick={() => {
                     t.action?.onClick();
                     dismiss(t.id);
@@ -86,7 +86,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 </button>
               ) : null}
             </div>
-            <button type="button" onClick={() => dismiss(t.id)} className="shrink-0 rounded p-1 text-slate-400 hover:bg-white/5 hover:text-white" aria-label="Dismiss notification">
+            <button type="button" onClick={() => dismiss(t.id)} className="shrink-0 rounded p-1 text-muted hover:bg-wash hover:text-ink" aria-label="Dismiss notification">
               <X className="size-4" aria-hidden="true" />
             </button>
           </div>

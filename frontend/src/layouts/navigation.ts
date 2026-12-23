@@ -1,12 +1,9 @@
 import {
   Award,
   BarChart3,
-  Bell,
   Bot,
-  Building2,
   HandHeart,
   LayoutDashboard,
-  TrendingUp,
   Truck,
   UtensilsCrossed,
   type LucideIcon,
@@ -14,13 +11,7 @@ import {
 import type { Role } from '@/types';
 // NGO area (aliased so they never clash with other areas' icon imports).
 import {
-  ClipboardList as NgoRequestsIcon,
-  IndianRupee as NgoBillingIcon,
-  PackageCheck as NgoCollectionsIcon,
-  Route as NgoPlanningIcon,
   Store as NgoMarketplaceIcon,
-  UserCog as NgoAccountIcon,
-  Users as NgoRepresentativesIcon,
 } from 'lucide-react';
 import { isNgoOwner, isRepresentativeOnly } from '@/features/ngo/access';
 import type { Me } from '@/types';
@@ -32,12 +23,20 @@ import type { Me } from '@/types';
  * - `end`: exact match for the active state (use for the area's index route).
  * - `requiresApproval`: shown but marked as locked while the organisation is not APPROVED.
  */
+export interface NavTab {
+  label: string;
+  to: string;
+  requiresApproval?: boolean;
+}
+
 export interface NavItem {
   label: string;
   to: string;
   icon: LucideIcon;
   end?: boolean;
   requiresApproval?: boolean;
+  /** Related pages behind this one entry, shown as a tab bar at the top of each of them. */
+  tabs?: NavTab[];
   /** Optional: show the entry only to some users of the role (e.g. NGO owners vs representatives). */
   visible?: (user: Me) => boolean;
 }
@@ -54,22 +53,17 @@ export const DONOR_NAV: NavSection[] = [
       { label: 'Donations', to: '/donor/donations', icon: UtensilsCrossed },
       { label: 'NGO requests', to: '/donor/assistance', icon: HandHeart, requiresApproval: true },
       { label: 'Pickups', to: '/donor/pickups', icon: Truck },
-    ],
-  },
-  {
-    title: 'Insights',
-    items: [
-      { label: 'Rewards', to: '/donor/rewards', icon: Award },
-      { label: 'Forecast & records', to: '/donor/forecast', icon: TrendingUp },
-      { label: 'Analytics', to: '/donor/analytics', icon: BarChart3 },
+      {
+        label: 'Insights',
+        to: '/donor/analytics',
+        icon: BarChart3,
+        tabs: [
+          { label: 'Analytics', to: '/donor/analytics' },
+          { label: 'Forecast & records', to: '/donor/forecast' },
+          { label: 'Rewards', to: '/donor/rewards' },
+        ],
+      },
       { label: 'AI assistant', to: '/donor/assistant', icon: Bot },
-    ],
-  },
-  {
-    title: 'Account',
-    items: [
-      { label: 'Notifications', to: '/donor/notifications', icon: Bell },
-      { label: 'Profile & settings', to: '/donor/profile', icon: Building2 },
     ],
   },
 ];
@@ -85,34 +79,42 @@ export const NGO_NAV: NavSection[] = [
     items: [
       { label: 'Overview', to: '/ngo', icon: LayoutDashboard, end: true },
       { label: 'Marketplace', to: '/ngo/marketplace', icon: NgoMarketplaceIcon, requiresApproval: true, visible: ngoOwner },
-      { label: 'My requests', to: '/ngo/requests', icon: NgoRequestsIcon, requiresApproval: true, visible: ngoOwner },
-      { label: 'Assistance requests', to: '/ngo/assistance', icon: HandHeart, requiresApproval: true, visible: ngoOwner },
-    ],
-  },
-  {
-    title: 'Collections',
-    items: [
-      { label: 'Collections', to: '/ngo/collections', icon: NgoCollectionsIcon, requiresApproval: true, visible: ngoOwner },
-      { label: 'Pickups', to: '/ngo/pickups', icon: Truck, visible: ngoOwner },
+      {
+        label: 'Requests',
+        to: '/ngo/assistance',
+        icon: HandHeart,
+        requiresApproval: true,
+        visible: ngoOwner,
+        tabs: [
+          { label: 'Assistance requests', to: '/ngo/assistance' },
+          { label: 'My requests', to: '/ngo/requests' },
+        ],
+      },
+      {
+        // Pickups stay open while verification is pending; the other tabs explain what is locked.
+        label: 'Collections',
+        to: '/ngo/pickups',
+        icon: Truck,
+        visible: ngoOwner,
+        tabs: [
+          { label: 'Pickups', to: '/ngo/pickups' },
+          { label: 'Collections', to: '/ngo/collections', requiresApproval: true },
+          { label: 'Route planning', to: '/ngo/planning', requiresApproval: true },
+          { label: 'Representatives', to: '/ngo/representatives', requiresApproval: true },
+        ],
+      },
       { label: 'My pickups', to: '/ngo/pickups', icon: Truck, visible: ngoRepresentativeOnly },
-      { label: 'Representatives', to: '/ngo/representatives', icon: NgoRepresentativesIcon, requiresApproval: true, visible: ngoOwner },
-      { label: 'Route planning', to: '/ngo/planning', icon: NgoPlanningIcon, requiresApproval: true, visible: ngoOwner },
-    ],
-  },
-  {
-    title: 'Insights',
-    items: [
-      { label: 'Billing', to: '/ngo/billing', icon: NgoBillingIcon, visible: ngoOwner },
-      { label: 'Analytics', to: '/ngo/analytics', icon: BarChart3, visible: ngoOwner },
+      {
+        label: 'Insights',
+        to: '/ngo/analytics',
+        icon: BarChart3,
+        visible: ngoOwner,
+        tabs: [
+          { label: 'Analytics', to: '/ngo/analytics' },
+          { label: 'Billing', to: '/ngo/billing' },
+        ],
+      },
       { label: 'AI assistant', to: '/ngo/assistant', icon: Bot },
-    ],
-  },
-  {
-    title: 'Account',
-    items: [
-      { label: 'Notifications', to: '/ngo/notifications', icon: Bell },
-      { label: 'Profile & settings', to: '/ngo/profile', icon: Building2, visible: ngoOwner },
-      { label: 'Account', to: '/ngo/profile', icon: NgoAccountIcon, visible: ngoRepresentativeOnly },
     ],
   },
 ];
@@ -126,56 +128,79 @@ export function visibleNavSections(sections: NavSection[], user: Me): NavSection
 
 // Admin area icons (aliased so they never clash with other areas' icon imports).
 import {
-  Activity as AdminSystemIcon,
-  BrainCircuit as AdminAiIcon,
-  Receipt as AdminBillingIcon,
-  Scale as AdminDisputesIcon,
-  ScrollText as AdminAuditIcon,
   ShieldCheck as AdminVerificationsIcon,
   SlidersHorizontal as AdminSettingsIcon,
-  UserCog as AdminAccountIcon,
-  Users as AdminUsersIcon,
 } from 'lucide-react';
 
 /** Admin area (/admin/*, role ADMIN). */
 export const ADMIN_NAV: NavSection[] = [
-  { items: [{ label: 'Overview', to: '/admin', icon: LayoutDashboard, end: true }] },
   {
-    title: 'Operations',
     items: [
-      { label: 'Verifications', to: '/admin/verifications', icon: AdminVerificationsIcon },
-      { label: 'Users', to: '/admin/users', icon: AdminUsersIcon },
-      { label: 'Donations', to: '/admin/donations', icon: UtensilsCrossed },
-      { label: 'Assistance requests', to: '/admin/assistance', icon: HandHeart },
-      { label: 'Pickups & verification', to: '/admin/pickups', icon: Truck },
-      { label: 'Disputes', to: '/admin/disputes', icon: AdminDisputesIcon },
-    ],
-  },
-  {
-    title: 'Rewards & billing',
-    items: [
-      { label: 'Rewards', to: '/admin/rewards', icon: Award },
-      { label: 'Billing', to: '/admin/billing', icon: AdminBillingIcon },
-    ],
-  },
-  {
-    title: 'Platform',
-    items: [
-      { label: 'AI performance', to: '/admin/ai', icon: AdminAiIcon },
-      { label: 'Settings', to: '/admin/settings', icon: AdminSettingsIcon },
-      { label: 'Audit log', to: '/admin/audit', icon: AdminAuditIcon },
-      { label: 'System health', to: '/admin/system', icon: AdminSystemIcon },
-    ],
-  },
-  {
-    title: 'Account',
-    items: [
-      { label: 'Notifications', to: '/admin/notifications', icon: Bell },
+      { label: 'Overview', to: '/admin', icon: LayoutDashboard, end: true },
+      {
+        label: 'Verifications',
+        to: '/admin/verifications',
+        icon: AdminVerificationsIcon,
+        tabs: [
+          { label: 'Verifications', to: '/admin/verifications' },
+          { label: 'Users', to: '/admin/users' },
+        ],
+      },
+      {
+        label: 'Donations',
+        to: '/admin/donations',
+        icon: UtensilsCrossed,
+        tabs: [
+          { label: 'Donations', to: '/admin/donations' },
+          { label: 'Assistance requests', to: '/admin/assistance' },
+        ],
+      },
+      {
+        label: 'Pickups',
+        to: '/admin/pickups',
+        icon: Truck,
+        tabs: [
+          { label: 'Pickups & verification', to: '/admin/pickups' },
+          { label: 'Disputes', to: '/admin/disputes' },
+        ],
+      },
+      {
+        label: 'Rewards & billing',
+        to: '/admin/rewards',
+        icon: Award,
+        tabs: [
+          { label: 'Rewards', to: '/admin/rewards' },
+          { label: 'Billing', to: '/admin/billing' },
+        ],
+      },
+      {
+        label: 'Platform',
+        to: '/admin/ai',
+        icon: AdminSettingsIcon,
+        tabs: [
+          { label: 'AI performance', to: '/admin/ai' },
+          { label: 'Settings', to: '/admin/settings' },
+          { label: 'Audit log', to: '/admin/audit' },
+          { label: 'System health', to: '/admin/system' },
+        ],
+      },
       { label: 'AI assistant', to: '/admin/assistant', icon: Bot },
-      { label: 'Account', to: '/admin/account', icon: AdminAccountIcon },
     ],
   },
 ];
+
+/** True when `pathname` belongs to this entry (its own page, a sub-page, or one of its tabs). */
+export function isNavItemActive(item: NavItem, pathname: string): boolean {
+  const within = (to: string) => pathname === to || pathname.startsWith(`${to}/`);
+  if (item.end) return pathname === item.to;
+  return within(item.to) || (item.tabs ?? []).some((t) => within(t.to));
+}
+
+/** The tab bar for a page, or nothing on detail pages and pages without siblings. */
+export function navTabsFor(sections: NavSection[], pathname: string): { label: string; tabs: NavTab[] } | undefined {
+  const item = sections.flatMap((s) => s.items).find((i) => i.tabs?.some((t) => t.to === pathname));
+  return item?.tabs ? { label: item.label, tabs: item.tabs } : undefined;
+}
 
 export const NAVIGATION: Record<Role, NavSection[]> = {
   DONOR: DONOR_NAV,

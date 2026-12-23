@@ -46,7 +46,7 @@ export default function GoogleMapView({ ariaLabel, center, zoom, markers = [], p
     if (onPick && ll) onPick({ lat: Math.round(ll.lat * 1e6) / 1e6, lng: Math.round(ll.lng * 1e6) / 1e6 });
   };
   return (
-    <div role="region" aria-label={ariaLabel} className={cn('overflow-hidden rounded-xl border border-white/10', className)} style={{ height }}>
+    <div role="region" aria-label={ariaLabel} className={cn('overflow-hidden rounded-xl border border-line', className)} style={{ height }}>
       <APIProvider apiKey={GOOGLE_MAPS_BROWSER_API_KEY}>
         <Map
           defaultCenter={initialCenter}

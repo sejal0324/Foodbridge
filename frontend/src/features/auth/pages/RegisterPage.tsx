@@ -110,14 +110,14 @@ export default function RegisterPage() {
                       key={o.value}
                       className={cn(
                         'flex cursor-pointer gap-3 rounded-xl border p-4 transition-colors focus-within:outline-2 focus-within:outline-brand-400',
-                        checked ? 'border-brand-400/60 bg-brand-600/10' : 'border-white/10 hover:border-white/20',
+                        checked ? 'border-brand-400/60 bg-brand-600/10' : 'border-line hover:border-line-strong',
                       )}
                     >
                       <input type="radio" name={field.name} value={o.value} checked={checked} onChange={() => field.onChange(o.value)} className="sr-only" />
-                      <Icon className={cn('mt-0.5 size-5 shrink-0', checked ? 'text-brand-300' : 'text-slate-500')} aria-hidden="true" />
+                      <Icon className={cn('mt-0.5 size-5 shrink-0', checked ? 'text-brand-text' : 'text-faint')} aria-hidden="true" />
                       <span>
-                        <span className="block text-sm font-semibold text-white">{o.title}</span>
-                        <span className="mt-0.5 block text-xs text-slate-400">{o.body}</span>
+                        <span className="block text-sm font-semibold text-ink">{o.title}</span>
+                        <span className="mt-0.5 block text-xs text-muted">{o.body}</span>
                       </span>
                     </label>
                   );
@@ -128,7 +128,7 @@ export default function RegisterPage() {
         </FieldSet>
 
         <section aria-labelledby="reg-you" className="grid gap-4 sm:grid-cols-2">
-          <h2 id="reg-you" className="text-sm font-semibold tracking-wide text-slate-300 uppercase sm:col-span-2">
+          <h2 id="reg-you" className="text-sm font-semibold text-ink-soft sm:col-span-2">
             Your details
           </h2>
           <Field label="Full name" error={errors.fullName?.message} required>
@@ -152,7 +152,7 @@ export default function RegisterPage() {
         </section>
 
         <section aria-labelledby="reg-org" className="grid gap-4 sm:grid-cols-2">
-          <h2 id="reg-org" className="text-sm font-semibold tracking-wide text-slate-300 uppercase sm:col-span-2">
+          <h2 id="reg-org" className="text-sm font-semibold text-ink-soft sm:col-span-2">
             {accountType === 'DONOR' ? 'Business details' : 'NGO details'}
           </h2>
           <Field label={accountType === 'DONOR' ? 'Business name' : 'NGO name'} error={errors.organizationName?.message} required className="sm:col-span-2">
@@ -185,8 +185,8 @@ export default function RegisterPage() {
             <Input autoComplete="postal-code" inputMode="numeric" {...register('postalCode')} />
           </Field>
           <div className="sm:col-span-2">
-            <p className="mb-2 text-sm font-medium text-slate-200">Location on the map (optional)</p>
-            <p className="mb-3 text-xs text-slate-400">
+            <p className="mb-2 text-sm font-medium text-ink">Location on the map (optional)</p>
+            <p className="mb-3 text-xs text-muted">
               Used for matching nearby {accountType === 'DONOR' ? 'NGOs' : 'donors'} anywhere in India. Search for your address, use your current location or click the map; you can also set it
               later in your profile.
             </p>
@@ -209,7 +209,7 @@ export default function RegisterPage() {
               )}
             />
             {errors.location?.message ? (
-              <p role="alert" className="mt-1 text-xs font-medium text-red-300">
+              <p role="alert" className="mt-1 text-xs font-medium text-red-tone">
                 {errors.location.message}
               </p>
             ) : null}
@@ -220,9 +220,9 @@ export default function RegisterPage() {
           <Button type="submit" loading={isSubmitting} size="lg" fullWidth>
             Create account
           </Button>
-          <p className="text-center text-sm text-slate-400">
+          <p className="text-center text-sm text-muted">
             Already registered?{' '}
-            <Link to="/login" className="font-medium text-brand-300 hover:underline">
+            <Link to="/login" className="font-medium text-brand-text hover:underline">
               Sign in
             </Link>
           </p>

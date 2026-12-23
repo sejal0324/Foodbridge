@@ -83,7 +83,7 @@ export function OfferFormDialog({ request, onClose }: { request: AssistanceReque
         <Field label="Notes" error={errors.notes?.message} className="sm:col-span-2">
           <Textarea {...register('notes')} maxLength={1000} />
         </Field>
-        <div className="space-y-4 rounded-xl border border-white/10 p-4 sm:col-span-2">
+        <div className="space-y-4 rounded-xl border border-line p-4 sm:col-span-2">
           <Switch
             checked={readyNow}
             onChange={(v) => setValue('readyNow', v, { shouldValidate: false })}

@@ -98,10 +98,10 @@ export function DonationsTable({ rows }: { rows: Donation[] }) {
           header: 'Food',
           cell: (r) => (
             <div>
-              <Link to={`/donor/donations/${r.id}`} className="font-medium text-white hover:underline">
+              <Link to={`/donor/donations/${r.id}`} className="font-medium text-ink hover:underline">
                 {r.foodName}
               </Link>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-faint">
                 {r.category.name} · {DIETARY_LABELS[r.dietaryType]}
               </p>
             </div>
@@ -120,9 +120,9 @@ export function DonationsTable({ rows }: { rows: Donation[] }) {
         {
           key: 'deadline',
           header: 'Pickup deadline',
-          cell: (r) => (OPEN_STATUSES.includes(r.status) ? <Countdown to={r.pickupDeadline} /> : <span className="text-xs text-slate-400">{formatDateTime(r.pickupDeadline)}</span>),
+          cell: (r) => (OPEN_STATUSES.includes(r.status) ? <Countdown to={r.pickupDeadline} /> : <span className="text-xs text-muted">{formatDateTime(r.pickupDeadline)}</span>),
         },
-        { key: 'created', header: 'Listed', cell: (r) => <span className="text-xs text-slate-400">{formatDateTime(r.createdAt)}</span>, hideOnMobile: true },
+        { key: 'created', header: 'Listed', cell: (r) => <span className="text-xs text-muted">{formatDateTime(r.createdAt)}</span>, hideOnMobile: true },
       ]}
     />
   );

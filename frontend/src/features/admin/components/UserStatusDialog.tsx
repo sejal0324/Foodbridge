@@ -48,7 +48,7 @@ export function UserStatusDialog({ user, status, onClose }: { user: AdminUser; s
             {user.role !== 'ADMIN' ? ' It does not change the organisation’s verification status.' : ''}
           </Banner>
         ) : (
-          <p className="text-sm text-slate-300">The user can sign in again. Their organisation’s verification status is unchanged.</p>
+          <p className="text-sm text-ink-soft">The user can sign in again. Their organisation’s verification status is unchanged.</p>
         )}
         <Field label="Reason" hint="Optional, recorded in the audit log.">
           <Textarea value={reason} onChange={(e) => setReason(e.target.value)} maxLength={500} data-autofocus />

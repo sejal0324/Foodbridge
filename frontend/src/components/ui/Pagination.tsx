@@ -9,10 +9,10 @@ export function Pagination({ page, pageSize, total, onPageChange, className }: {
   const to = Math.min(total, page * pageSize);
   return (
     <nav aria-label="Pagination" className={className}>
-      <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-slate-400">
+      <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
         <p>
-          Showing <span className="text-slate-200">{formatNumber(from)}</span>–<span className="text-slate-200">{formatNumber(to)}</span> of{' '}
-          <span className="text-slate-200">{formatNumber(total)}</span>
+          Showing <span className="text-ink">{formatNumber(from)}</span>–<span className="text-ink">{formatNumber(to)}</span> of{' '}
+          <span className="text-ink">{formatNumber(total)}</span>
         </p>
         <div className="flex items-center gap-2">
           <Button variant="outline" size="sm" onClick={() => onPageChange(page - 1)} disabled={page <= 1} leftIcon={<ChevronLeft className="size-4" aria-hidden="true" />}>

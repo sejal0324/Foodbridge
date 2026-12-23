@@ -126,7 +126,7 @@ function PickupView({ p }: { p: PickupDetail }) {
                 ]}
               />
               <div>
-                <p className="mb-2 text-sm font-medium text-white">Verification by the donor</p>
+                <p className="mb-2 text-sm font-medium text-ink">Verification by the donor</p>
                 <VerificationChecks checks={p.checks} />
               </div>
             </CardBody>

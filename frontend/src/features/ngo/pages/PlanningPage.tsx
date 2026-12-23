@@ -37,7 +37,7 @@ export default function PlanningPage() {
                       key: 'date',
                       header: 'Date',
                       cell: (p) => (
-                        <Link to={`/ngo/planning/${p.id}`} className="font-medium text-white hover:underline">
+                        <Link to={`/ngo/planning/${p.id}`} className="font-medium text-ink hover:underline">
                           {formatDate(p.planDate)}
                         </Link>
                       ),
@@ -51,7 +51,7 @@ export default function PlanningPage() {
                         p.totalDistanceM !== null ? (
                           <span>
                             {formatMeters(p.totalDistanceM)} · {formatDuration(p.totalDurationS)}
-                            <span className="block text-xs text-slate-400">{p.distanceSource === 'ROAD_GOOGLE_ROUTES' ? 'road' : 'straight-line estimate'}</span>
+                            <span className="block text-xs text-muted">{p.distanceSource === 'ROAD_GOOGLE_ROUTES' ? 'road' : 'straight-line estimate'}</span>
                           </span>
                         ) : (
                           '—'
@@ -164,7 +164,7 @@ function PlanForm({ profile, candidates }: { profile: NgoProfile; candidates: Al
       <FieldSet legend="Collections to visit" hint={`${selected.length} selected · ${selectedQty} units`} error={selected.length > MAX_STOPS ? issues.selected : undefined}>
         <ul className="max-h-72 space-y-2 overflow-y-auto pr-1">
           {candidates.map((a) => (
-            <li key={a.id} className="rounded-lg border border-white/10 p-3">
+            <li key={a.id} className="rounded-lg border border-line p-3">
               <Checkbox
                 checked={selected.includes(a.id)}
                 onChange={(e) => setSelected((s) => (e.target.checked ? [...s, a.id] : s.filter((x) => x !== a.id)))}
@@ -203,21 +203,21 @@ function PlanForm({ profile, candidates }: { profile: NgoProfile; candidates: Al
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="space-y-2">
-          {profile.location ? <Checkbox checked={customStart} onChange={(e) => setCustomStart(e.target.checked)} label="Start somewhere other than the NGO" /> : <p className="text-sm text-amber-300">Your NGO has no location: choose a start point.</p>}
+          {profile.location ? <Checkbox checked={customStart} onChange={(e) => setCustomStart(e.target.checked)} label="Start somewhere other than the NGO" /> : <p className="text-sm text-amber-tone">Your NGO has no location: choose a start point.</p>}
           {customStart ? <LocationPicker value={start} onChange={setStart} label="Start point" height={200} /> : null}
-          {issues.start ? <p className="text-xs text-red-300">{issues.start}</p> : null}
+          {issues.start ? <p className="text-xs text-red-tone">{issues.start}</p> : null}
         </div>
         <div className="space-y-2">
-          {profile.location ? <Checkbox checked={customEnd} onChange={(e) => setCustomEnd(e.target.checked)} label="End somewhere other than the NGO" /> : <p className="text-sm text-amber-300">Choose an end point.</p>}
+          {profile.location ? <Checkbox checked={customEnd} onChange={(e) => setCustomEnd(e.target.checked)} label="End somewhere other than the NGO" /> : <p className="text-sm text-amber-tone">Choose an end point.</p>}
           {customEnd || !profile.location ? <LocationPicker value={end} onChange={setEnd} label="End point" height={200} /> : null}
-          {issues.end ? <p className="text-xs text-red-300">{issues.end}</p> : null}
+          {issues.end ? <p className="text-xs text-red-tone">{issues.end}</p> : null}
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <Button onClick={submit} loading={create.isPending} disabled={!valid} leftIcon={<Wand2 className="size-4" aria-hidden="true" />}>
           Plan the route
         </Button>
-        {!valid && selected.length === 0 ? <span className="text-xs text-slate-400">{issues.selected}</span> : null}
+        {!valid && selected.length === 0 ? <span className="text-xs text-muted">{issues.selected}</span> : null}
       </div>
     </div>
   );

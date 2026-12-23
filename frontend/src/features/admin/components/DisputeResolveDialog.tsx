@@ -56,19 +56,19 @@ export function DisputeResolveDialog({ dispute, unit, onClose }: { dispute: Disp
     >
       <form className="space-y-4" onSubmit={(e) => e.preventDefault()} noValidate>
         <fieldset className="space-y-2">
-          <legend className="mb-1 text-sm font-medium text-slate-200">Outcome</legend>
-          <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-white/10 p-3 has-[:checked]:border-brand-400/60">
+          <legend className="mb-1 text-sm font-medium text-ink">Outcome</legend>
+          <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-line p-3 has-[:checked]:border-brand-400/60">
             <input type="radio" value="CONFIRM_QUANTITY" {...register('outcome')} className="mt-1 accent-brand-600" />
             <span>
-              <span className="block text-sm font-medium text-white">Confirm a quantity</span>
-              <span className="block text-xs text-slate-400">Record the handover at an agreed quantity.</span>
+              <span className="block text-sm font-medium text-ink">Confirm a quantity</span>
+              <span className="block text-xs text-muted">Record the handover at an agreed quantity.</span>
             </span>
           </label>
-          <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-white/10 p-3 has-[:checked]:border-red-400/60">
+          <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-line p-3 has-[:checked]:border-red-400/60">
             <input type="radio" value="CANCEL_COLLECTION" {...register('outcome')} className="mt-1 accent-brand-600" />
             <span>
-              <span className="block text-sm font-medium text-white">Cancel the collection</span>
-              <span className="block text-xs text-slate-400">No points for the donor and no fee for the NGO.</span>
+              <span className="block text-sm font-medium text-ink">Cancel the collection</span>
+              <span className="block text-xs text-muted">No points for the donor and no fee for the NGO.</span>
             </span>
           </label>
         </fieldset>

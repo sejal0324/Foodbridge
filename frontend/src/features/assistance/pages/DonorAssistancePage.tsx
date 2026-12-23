@@ -107,7 +107,7 @@ function OpenTab() {
             options={DISTANCES.map((d) => ({ value: String(d), label: `${d} km` }))}
           />
         </Field>
-        <p className="text-xs text-slate-500">Distances are straight-line estimates from your profile location.</p>
+        <p className="text-xs text-faint">Distances are straight-line estimates from your profile location.</p>
       </div>
       <QueryState
         query={query}
@@ -134,26 +134,26 @@ function OffersTab() {
   return (
     <QueryState query={query} empty={<EmptyState icon={<HandHeart className="size-6" aria-hidden="true" />} title="You have not made any offers yet" description="Offer food from the recommended or open requests." />}>
       {(offers) => (
-        <ul className="divide-y divide-white/5">
+        <ul className="divide-y divide-line">
           {offers.map((o) => (
             <li key={o.id} className="flex flex-wrap items-start justify-between gap-3 py-4 first:pt-0 last:pb-0">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Link to={`/donor/assistance/${o.assistanceRequestId}`} className="text-sm font-medium text-white hover:underline">
+                  <Link to={`/donor/assistance/${o.assistanceRequestId}`} className="text-sm font-medium text-ink hover:underline">
                     {o.foodName} for {o.ngoName}
                   </Link>
                   <StatusBadge status={o.status} />
                 </div>
-                <p className="mt-0.5 text-sm text-slate-300">
+                <p className="mt-0.5 text-sm text-ink-soft">
                   Offered {formatQuantity(o.offeredQuantity, o.unit)}
                   {o.acceptedQuantity !== null ? ` · accepted ${o.acceptedQuantity}` : ''}
                   {o.confirmedQuantity !== null ? ` · confirmed ${o.confirmedQuantity}` : ''}
                 </p>
-                <p className="mt-0.5 text-xs text-slate-500">
+                <p className="mt-0.5 text-xs text-faint">
                   Pickup {formatWindow(o.pickupAvailableFrom, o.pickupDeadline)} · sent {formatRelative(o.createdAt)}
                 </p>
-                {o.status === 'ACCEPTED' ? <p className="mt-1 text-xs text-amber-300">Accepted: confirm the actual quantity when the food is ready.</p> : null}
-                {o.rejectionReason ? <p className="mt-1 text-xs text-slate-400">NGO’s reason: {o.rejectionReason}</p> : null}
+                {o.status === 'ACCEPTED' ? <p className="mt-1 text-xs text-amber-tone">Accepted: confirm the actual quantity when the food is ready.</p> : null}
+                {o.rejectionReason ? <p className="mt-1 text-xs text-muted">NGO’s reason: {o.rejectionReason}</p> : null}
               </div>
               <div className="flex flex-wrap gap-2">
                 {o.donationId ? (

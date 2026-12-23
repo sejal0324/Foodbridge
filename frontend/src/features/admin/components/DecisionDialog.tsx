@@ -62,8 +62,8 @@ export function DecisionDialog({ target, decision, onClose, onDone }: { target: 
       onConfirm={() => submit()}
     >
       <div className="space-y-4">
-        {decision === 'APPROVED' ? <p className="text-sm text-slate-300">The organisation gets full access: donors can list food and NGOs can request and collect it.</p> : null}
-        {decision === 'REJECTED' ? <p className="text-sm text-slate-300">The owner can update their profile or documents and resubmit. Your reason is shown to them.</p> : null}
+        {decision === 'APPROVED' ? <p className="text-sm text-ink-soft">The organisation gets full access: donors can list food and NGOs can request and collect it.</p> : null}
+        {decision === 'REJECTED' ? <p className="text-sm text-ink-soft">The owner can update their profile or documents and resubmit. Your reason is shown to them.</p> : null}
         {decision === 'SUSPENDED' ? (
           <Banner tone="warning" title="The owner is signed out immediately">
             Suspending ends every session of the organisation’s owner straight away and blocks the organisation from FoodBridge until it is approved again.

@@ -37,7 +37,7 @@ export function VerificationFlow({ pickupId: initialId, onPickupIdentified }: Ve
     return (
       <Card>
         <CardBody>
-          <p className="text-sm text-slate-400">Loading pickup…</p>
+          <p className="text-sm text-muted">Loading pickup…</p>
         </CardBody>
       </Card>
     );
@@ -77,12 +77,12 @@ function ScanStep({ expectedPickupId, onVerified }: { expectedPickupId?: string;
   const copy = rejection ? qrRejectionCopy(rejection.detail<string>('reason'), rejection.message) : null;
   return (
     <div className="space-y-5">
-      <p className="text-sm text-slate-300">
+      <p className="text-sm text-ink-soft">
         Ask the representative to open their FoodBridge pickup pass. Scan the QR code, or type the code shown under it.
         {expectedPickupId ? ' A valid pass for another of your pickups will open that pickup instead.' : null}
       </p>
       {copy && rejection ? (
-        <Banner tone="danger" live title={copy.title} icon={copy.stop ? <OctagonX className="size-5 text-red-300" aria-hidden="true" /> : undefined}>
+        <Banner tone="danger" live title={copy.title} icon={copy.stop ? <OctagonX className="size-5 text-red-tone" aria-hidden="true" /> : undefined}>
           <p>{copy.body}</p>
           {copy.stop ? <p className="mt-1 font-semibold">Do not hand over food.</p> : null}
           {rejection.code !== 'QR_REJECTED' ? <p className="mt-1">{rejection.message}</p> : null}
@@ -134,7 +134,7 @@ function IdentityStep({ pickup }: { pickup: PickupDetail }) {
       >
         Confirm identity
       </Button>
-      <p className="text-xs text-slate-500">If anything does not match, do not hand over food. Use “Report a problem” on the pickup page.</p>
+      <p className="text-xs text-faint">If anything does not match, do not hand over food. Use “Report a problem” on the pickup page.</p>
     </div>
   );
 }
@@ -162,11 +162,11 @@ function HandoverStep({ pickup }: { pickup: PickupDetail }) {
         Hand over the food, then confirm the quantity you actually handed over. The NGO confirms what it received separately; points and fees are recorded only when both
         numbers match.
       </Banner>
-      <div className="flex flex-wrap items-center gap-2 text-sm text-slate-300">
+      <div className="flex flex-wrap items-center gap-2 text-sm text-ink-soft">
         Reserved for this pickup: <QuantityBadge quantity={max} unit={pickup.donation.unit} /> of {pickup.donation.foodName}
       </div>
       {pickup.handover?.ngoReceivedQuantity !== null && pickup.handover?.ngoReceivedQuantity !== undefined ? (
-        <p className="text-sm text-slate-400">The NGO has already confirmed its side. Enter your own count independently.</p>
+        <p className="text-sm text-muted">The NGO has already confirmed its side. Enter your own count independently.</p>
       ) : null}
       <Field label={`Quantity handed over (${unitLabel(pickup.donation.unit, 2)})`} error={!valid && quantity !== '' ? `Enter a whole number from 1 to ${max}` : undefined} required>
         <Input type="number" inputMode="numeric" min={1} max={max} step={1} value={quantity} onChange={(e) => setQuantity(e.target.value)} className="max-w-40" />
@@ -190,7 +190,7 @@ function HandoverStep({ pickup }: { pickup: PickupDetail }) {
 function OutcomeStep({ pickup, outcome }: { pickup: PickupDetail; outcome: 'WAITING' | 'CONFIRMED' | 'DISPUTED' }) {
   if (outcome === 'WAITING') {
     return (
-      <Banner tone="info" title="Waiting for the NGO to confirm" icon={<Hourglass className="size-5 text-sky-300" aria-hidden="true" />}>
+      <Banner tone="info" title="Waiting for the NGO to confirm" icon={<Hourglass className="size-5 text-sky-tone" aria-hidden="true" />}>
         You confirmed {formatQuantity(pickup.handover?.donorConfirmedQuantity ?? 0, pickup.donation.unit)}. The handover completes when the representative confirms the same
         quantity. This page updates automatically.
       </Banner>
@@ -198,7 +198,7 @@ function OutcomeStep({ pickup, outcome }: { pickup: PickupDetail; outcome: 'WAIT
   }
   if (outcome === 'DISPUTED') {
     return (
-      <Banner tone="danger" title="Quantities do not match: FoodBridge will review" icon={<MessageSquareWarning className="size-5 text-red-300" aria-hidden="true" />}>
+      <Banner tone="danger" title="Quantities do not match: FoodBridge will review" icon={<MessageSquareWarning className="size-5 text-red-tone" aria-hidden="true" />}>
         You confirmed {formatQuantity(pickup.handover?.donorConfirmedQuantity ?? 0, pickup.donation.unit)}, but the NGO confirmed a different quantity. FoodBridge will review
         the handover and contact both sides. No reward points or service fees are recorded until it is resolved.
       </Banner>
@@ -213,17 +213,17 @@ function ConfirmedOutcome({ pickup }: { pickup: PickupDetail }) {
   const credit = history.data?.items.find((t) => t.type === 'CREDIT' && t.referenceType === 'HANDOVER' && Math.abs(Date.parse(t.createdAt) - handedAt) < 10_000);
   return (
     <div className="space-y-4">
-      <Banner tone="success" title="Handover confirmed by both sides" icon={<CheckCircle2 className="size-5 text-emerald-300" aria-hidden="true" />}>
+      <Banner tone="success" title="Handover confirmed by both sides" icon={<CheckCircle2 className="size-5 text-emerald-tone" aria-hidden="true" />}>
         {formatQuantity(pickup.handover?.donorConfirmedQuantity ?? pickup.donation.quantity, pickup.donation.unit)} of {pickup.donation.foodName} handed over to {pickup.ngo.name}
         {pickup.handedOverAt ? ` at ${formatDateTime(pickup.handedOverAt)}` : ''}.
       </Banner>
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand-400/20 bg-brand-600/10 p-4">
         <div className="flex items-center gap-3">
-          <Award className="size-6 text-brand-300" aria-hidden="true" />
-          <p className="text-sm text-slate-200">
+          <Award className="size-6 text-brand-text" aria-hidden="true" />
+          <p className="text-sm text-ink">
             {credit ? (
               <>
-                You earned <strong className="text-lg text-white">{credit.points}</strong> reward points for this handover.
+                You earned <strong className="text-lg text-ink">{credit.points}</strong> reward points for this handover.
               </>
             ) : (
               <>Reward points for this verified handover are credited to your balance.</>
@@ -235,13 +235,13 @@ function ConfirmedOutcome({ pickup }: { pickup: PickupDetail }) {
         </ButtonLink>
       </div>
       {pickup.deliveredAt ? (
-        <p className="flex items-center gap-2 text-sm text-slate-400">
-          <CheckCircle2 className="size-4 text-emerald-300" aria-hidden="true" /> Delivered by the NGO at {formatDateTime(pickup.deliveredAt)}.
+        <p className="flex items-center gap-2 text-sm text-muted">
+          <CheckCircle2 className="size-4 text-emerald-tone" aria-hidden="true" /> Delivered by the NGO at {formatDateTime(pickup.deliveredAt)}.
         </p>
       ) : (
-        <p className="flex items-center gap-2 text-sm text-slate-400">
+        <p className="flex items-center gap-2 text-sm text-muted">
           <Clock className="size-4" aria-hidden="true" /> The NGO confirms delivery when the food reaches its destination.{' '}
-          <Link to={`/donor/donations/${pickup.donation.id}`} className="text-brand-300 hover:underline">
+          <Link to={`/donor/donations/${pickup.donation.id}`} className="text-brand-text hover:underline">
             View donation
           </Link>
         </p>

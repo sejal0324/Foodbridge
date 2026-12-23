@@ -52,7 +52,7 @@ export function DocumentsCard({ organisationType }: { organisationType: 'DONOR' 
               ref={inputRef}
               type="file"
               accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
-              className="py-1.5 file:mr-3 file:rounded-md file:border-0 file:bg-white/10 file:px-3 file:py-1 file:text-sm file:text-white"
+              className="py-1.5 file:mr-3 file:rounded-md file:border-0 file:bg-wash-strong file:px-3 file:py-1 file:text-sm file:text-ink"
               onChange={(e) => {
                 const f = e.target.files?.[0] ?? null;
                 setFileError(null);
@@ -76,18 +76,18 @@ export function DocumentsCard({ organisationType }: { organisationType: 'DONOR' 
         </form>
         <QueryState query={docs} empty={<EmptyState compact title="No documents uploaded" description="Upload your licence or registration to speed up verification." />}>
           {(list) => (
-            <ul className="divide-y divide-white/5">
+            <ul className="divide-y divide-line">
               {list.map((d) => (
                 <li key={d.id} className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="text-sm font-medium text-white">{DOCUMENT_TYPE_LABELS[d.documentType] ?? d.documentType}</p>
+                      <p className="text-sm font-medium text-ink">{DOCUMENT_TYPE_LABELS[d.documentType] ?? d.documentType}</p>
                       <StatusBadge status={d.status} />
                     </div>
-                    <p className="truncate text-xs text-slate-400">
+                    <p className="truncate text-xs text-muted">
                       {d.originalFilename} · {formatBytes(d.sizeBytes)} · uploaded {formatDateTime(d.createdAt)}
                     </p>
-                    {d.reviewNotes ? <p className="mt-1 text-xs text-slate-300">Reviewer: {d.reviewNotes}</p> : null}
+                    {d.reviewNotes ? <p className="mt-1 text-xs text-ink-soft">Reviewer: {d.reviewNotes}</p> : null}
                   </div>
                   <Button
                     size="sm"

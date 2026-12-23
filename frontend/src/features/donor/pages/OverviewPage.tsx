@@ -1,19 +1,16 @@
-import { ArrowRight, Award, Bell, CheckCircle2, HandHeart, Plus, QrCode, Truck, Users, UtensilsCrossed } from 'lucide-react';
+import { ArrowRight, HandHeart, Plus, QrCode, Truck } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { QueryState } from '@/components/feedback';
-import { Badge, ButtonLink, Card, CardBody, CardHeader, Countdown, DistanceLabel, EmptyState, PageHeader, ProgressBar, SkeletonList, StatCard, StatusBadge } from '@/components/ui';
+import { Badge, ButtonLink, Card, CardBody, CardHeader, Countdown, DistanceLabel, EmptyState, ErrorState, PageHeader, Skeleton, StatCard, StatusBadge } from '@/components/ui';
 import { useDonorAnalytics } from '@/features/analytics/api';
 import { UrgencyBadge } from '@/features/assistance/components/AssistanceRequestCard';
 import { isOrganisationApproved, useCurrentUser } from '@/features/auth/auth-context';
 import { useDonationRequests } from '@/features/donations/api';
 import { useRecommendedAssistanceRequests } from '@/features/matching';
-import { NotificationItem, useMarkNotificationRead, useNotifications } from '@/features/notifications';
 import { usePickups } from '@/features/pickups/api';
 import { useRewardBalance } from '@/features/rewards/api';
-import { formatNumber, formatPercent, formatQuantity, formatRelative, formatWindow } from '@/utils/format';
-import { useSurplusForecast } from '../api';
-import { ForecastCard } from '../components/ForecastCard';
+import { formatNumber, formatQuantity, formatWindow } from '@/utils/format';
 
 function greeting(): string {
   const hour = Number(new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', hourCycle: 'h23' }).format(new Date()));
@@ -22,7 +19,7 @@ function greeting(): string {
 
 function SectionLink({ to, children }: { to: string; children: ReactNode }) {
   return (
-    <Link to={to} className="inline-flex items-center gap-1 text-sm font-medium text-brand-300 hover:underline">
+    <Link to={to} className="inline-flex items-center gap-1 text-sm font-medium text-brand-text hover:underline">
       {children} <ArrowRight className="size-3.5" aria-hidden="true" />
     </Link>
   );
@@ -32,7 +29,6 @@ export default function OverviewPage() {
   const user = useCurrentUser();
   const approved = isOrganisationApproved(user);
   const analytics = useDonorAnalytics();
-  const forecast = useSurplusForecast(approved);
   const a = analytics.data;
 
   return (
@@ -54,31 +50,17 @@ export default function OverviewPage() {
         }
       />
 
-      <div className="space-y-6">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <StatCard label="Meals redistributed" value={formatNumber(a?.totals.mealsRedistributed)} hint="Two-way verified handovers" icon={<UtensilsCrossed className="size-5" aria-hidden="true" />} loading={analytics.isPending} />
+      <div className="space-y-10">
+        <NextRequestPanel approved={approved} />
+        <div className="grid gap-x-8 gap-y-6 sm:grid-cols-3">
+          <StatCard label="Meals redistributed" value={formatNumber(a?.totals.mealsRedistributed)} hint="Two-way verified handovers" loading={analytics.isPending} />
           <StatCard label="Open donations" value={formatNumber(a?.totals.openDonations)} hint={a ? `${formatNumber(a.totals.donations)} listed in total` : undefined} loading={analytics.isPending} />
-          <StatCard
-            label="Completion rate"
-            value={a?.completionRate === null || a?.completionRate === undefined ? '—' : formatPercent(a.completionRate)}
-            hint={a ? `${a.totals.completedCollections} completed · ${a.totals.failedCollections} failed` : undefined}
-            icon={<CheckCircle2 className="size-5" aria-hidden="true" />}
-            loading={analytics.isPending}
-          />
           <RewardStat />
         </div>
-        {analytics.isError ? <p className="text-sm text-amber-300">Statistics are unavailable right now.</p> : null}
-
-        <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_400px]">
-          <div className="space-y-6">
-            <PendingRequestsCard />
-            <ActivePickupsCard />
-            {approved ? <RecommendedRequestsCard /> : null}
-          </div>
-          <div className="space-y-6">
-            {approved ? <ForecastCard query={forecast} action={<SectionLink to="/donor/forecast">Records and accuracy</SectionLink>} /> : null}
-            <RecentNotificationsCard />
-          </div>
+        {analytics.isError ? <p className="text-sm text-amber-tone">Statistics are unavailable right now.</p> : null}
+        <div className="grid items-start gap-6 lg:grid-cols-2">
+          <ActivePickupsCard />
+          {approved ? <RecommendedRequestsCard /> : null}
         </div>
       </div>
     </>
@@ -89,66 +71,61 @@ function RewardStat() {
   const balance = useRewardBalance();
   const b = balance.data;
   return (
-    <div className="rounded-2xl border border-white/10 bg-surface p-5">
-      <div className="flex items-start justify-between">
-        <p className="text-sm text-slate-400">Reward points</p>
-        <Award className="size-5 text-slate-500" aria-hidden="true" />
-      </div>
-      {b ? (
-        <>
-          <p className="mt-2 text-2xl font-semibold text-white tabular-nums">{formatNumber(b.balance)}</p>
-          {b.nextRateUpgrade ? (
-            <>
-              <ProgressBar className="mt-2" value={b.lifetimeMeals} max={b.lifetimeMeals + b.nextRateUpgrade.mealsNeeded} label="Progress to the higher meal rate" />
-              <p className="mt-1 text-xs text-slate-400">
-                {formatNumber(b.nextRateUpgrade.mealsNeeded)} meals until {b.nextRateUpgrade.pointsPerMeal} points/meal
-              </p>
-            </>
-          ) : (
-            <p className="mt-1 text-xs text-slate-400">{b.tier?.name ? `${b.tier.name.charAt(0)}${b.tier.name.slice(1).toLowerCase()} tier` : ''}</p>
-          )}
-        </>
-      ) : balance.isError ? (
-        <p className="mt-2 text-sm text-slate-400">Unavailable</p>
-      ) : (
-        <SkeletonList rows={1} />
-      )}
-    </div>
+    <StatCard
+      label="Reward points"
+      value={b ? formatNumber(b.balance) : '—'}
+      hint={b?.nextRateUpgrade ? `${formatNumber(b.nextRateUpgrade.mealsNeeded)} meals until ${b.nextRateUpgrade.pointsPerMeal} points/meal` : balance.isError ? 'Unavailable' : undefined}
+      loading={balance.isPending}
+    />
   );
 }
 
-function PendingRequestsCard() {
+/** The one thing to do next: the oldest NGO request still waiting for an answer. */
+function NextRequestPanel({ approved }: { approved: boolean }) {
   const query = useDonationRequests({ status: 'PENDING', pageSize: 5 });
+  const [next] = query.data?.items ?? [];
+  const waiting = query.data?.meta.total ?? 0;
   return (
-    <Card>
-      <CardHeader title="Requests waiting for you" description="NGOs asking for your listed food" icon={<Users className="size-4" aria-hidden="true" />} actions={<SectionLink to="/donor/donations?status=open">Donations</SectionLink>} />
-      <CardBody>
-        <QueryState query={query} isEmpty={(d) => d.items.length === 0} empty={<EmptyState compact title="No pending requests" description="When an NGO requests your food, approve or reject it here." />}>
-          {(data) => (
-            <ul className="divide-y divide-white/5">
-              {data.items.map((r) => (
-                <li key={r.id} className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium text-white">
-                      {r.ngo.name} <span className="font-normal text-slate-400">wants</span> {formatQuantity(r.requestedQuantity, r.donation.unit)}
-                    </p>
-                    <p className="text-xs text-slate-400">
-                      {r.donation.foodName} · {formatNumber(r.ngo.beneficiariesCount)} people served · {formatRelative(r.createdAt)}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Countdown to={r.donation.pickupDeadline} />
-                    <ButtonLink to={`/donor/donations/${r.donation.id}`} size="sm">
-                      Review
-                    </ButtonLink>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </QueryState>
-      </CardBody>
-    </Card>
+    <section aria-label="Requests waiting for you" className="grid overflow-hidden rounded-3xl bg-sage md:grid-cols-[1fr_18rem]">
+      <div className="flex min-h-56 flex-col items-start justify-center p-6 sm:p-10">
+        {query.isPending ? (
+          <Skeleton className="h-24 w-full max-w-md" />
+        ) : query.isError ? (
+          <ErrorState compact error={query.error} onRetry={() => void query.refetch()} />
+        ) : next ? (
+          <>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-medium text-brand-text">
+              Requests waiting for you{waiting > 1 ? ` (${waiting})` : ''}
+              <Countdown to={next.donation.pickupDeadline} />
+            </div>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance text-ink">
+              {next.ngo.name} wants {formatQuantity(next.requestedQuantity, next.donation.unit)}
+            </h2>
+            <p className="mt-2 text-ink-soft">
+              {next.donation.foodName} · {formatNumber(next.ngo.beneficiariesCount)} people served
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <ButtonLink to={`/donor/donations/${next.donation.id}`}>Review</ButtonLink>
+              {waiting > 1 ? (
+                <ButtonLink to="/donor/donations?status=open" variant="outline">
+                  Donations
+                </ButtonLink>
+              ) : null}
+            </div>
+          </>
+        ) : (
+          <>
+            <h2 className="text-2xl font-semibold tracking-tight text-ink">No pending requests</h2>
+            <p className="mt-2 max-w-md text-ink-soft">
+              {approved ? 'When an NGO requests your food, approve or reject it here.' : 'You can list food once your organisation is verified.'}
+            </p>
+          </>
+        )}
+      </div>
+      <div className="relative hidden md:block">
+        <img src="/images/home-style-meal.webp" alt="" className="absolute inset-0 size-full object-cover" />
+      </div>
+    </section>
   );
 }
 
@@ -160,14 +137,14 @@ function ActivePickupsCard() {
       <CardBody>
         <QueryState query={query} empty={<EmptyState compact title="No pickups in progress" description="Assigned NGO representatives appear here before they arrive." />}>
           {(rows) => (
-            <ul className="divide-y divide-white/5">
+            <ul className="divide-y divide-line">
               {rows.slice(0, 5).map((p) => (
                 <li key={p.id} className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
                   <div className="min-w-0">
-                    <Link to={`/donor/pickups/${p.id}`} className="text-sm font-medium text-white hover:underline">
+                    <Link to={`/donor/pickups/${p.id}`} className="text-sm font-medium text-ink hover:underline">
                       {p.donation.foodName}
                     </Link>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-muted">
                       {formatQuantity(p.donation.quantity, p.donation.unit)} · {p.ngo.name} · {p.representative.name}
                     </p>
                   </div>
@@ -197,17 +174,17 @@ function RecommendedRequestsCard() {
       <CardBody>
         <QueryState query={query} empty={<EmptyState compact title="No recommended requests right now" />}>
           {(items) => (
-            <ul className="divide-y divide-white/5">
+            <ul className="divide-y divide-line">
               {items.slice(0, 3).map((r) => (
                 <li key={r.request.id} className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <Link to={`/donor/assistance/${r.request.id}`} className="text-sm font-medium text-white hover:underline">
+                      <Link to={`/donor/assistance/${r.request.id}`} className="text-sm font-medium text-ink hover:underline">
                         {r.request.ngoName} needs {formatQuantity(r.request.quantityRemaining, r.request.unit)}
                       </Link>
                       <UrgencyBadge urgency={r.request.urgency} />
                     </div>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-muted">
                       {r.request.categoryName} · {formatWindow(r.request.neededFrom, r.request.neededUntil)}
                     </p>
                     <DistanceLabel km={r.distanceKm} source={r.distanceSource} className="text-xs" />
@@ -219,29 +196,6 @@ function RecommendedRequestsCard() {
           )}
         </QueryState>
       </CardBody>
-    </Card>
-  );
-}
-
-function RecentNotificationsCard() {
-  const query = useNotifications({ page: 1, pageSize: 5 });
-  const markRead = useMarkNotificationRead();
-  return (
-    <Card>
-      <CardHeader title="Recent notifications" icon={<Bell className="size-4" aria-hidden="true" />} actions={<SectionLink to="/donor/notifications">All</SectionLink>} />
-      <div className="pb-2">
-        <QueryState query={query} isEmpty={(d) => d.items.length === 0} empty={<EmptyState compact title="No notifications yet" />} compact>
-          {(data) => (
-            <ul className="divide-y divide-white/5">
-              {data.items.map((n) => (
-                <li key={n.id}>
-                  <NotificationItem n={n} compact onRead={(id) => markRead.mutate(id)} />
-                </li>
-              ))}
-            </ul>
-          )}
-        </QueryState>
-      </div>
     </Card>
   );
 }

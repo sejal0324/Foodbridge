@@ -74,32 +74,32 @@ export function PlanDetailView({ plan }: { plan: CollectionPlan }) {
         <CardBody className="space-y-4">
           <dl className="grid gap-4 sm:grid-cols-3">
             <div>
-              <dt className="text-sm text-slate-400">Total distance</dt>
-              <dd className="text-xl font-semibold text-white tabular-nums">{plan.totalDistanceM !== null ? formatMeters(plan.totalDistanceM) : '—'}</dd>
+              <dt className="text-sm text-muted">Total distance</dt>
+              <dd className="text-xl font-semibold text-ink tabular-nums">{plan.totalDistanceM !== null ? formatMeters(plan.totalDistanceM) : '—'}</dd>
             </div>
             <div>
-              <dt className="text-sm text-slate-400">Total duration</dt>
-              <dd className="text-xl font-semibold text-white tabular-nums">{plan.totalDurationS !== null ? formatDuration(plan.totalDurationS) : '—'}</dd>
+              <dt className="text-sm text-muted">Total duration</dt>
+              <dd className="text-xl font-semibold text-ink tabular-nums">{plan.totalDurationS !== null ? formatDuration(plan.totalDurationS) : '—'}</dd>
             </div>
             <div>
-              <dt className="text-sm text-slate-400">Stops</dt>
-              <dd className="text-xl font-semibold text-white tabular-nums">
+              <dt className="text-sm text-muted">Stops</dt>
+              <dd className="text-xl font-semibold text-ink tabular-nums">
                 {routed.length} planned{dropped.length > 0 ? ` · ${dropped.length} dropped` : ''}
               </dd>
             </div>
           </dl>
-          <p className="flex items-start gap-2 text-xs text-slate-400" data-testid="distance-source">
+          <p className="flex items-start gap-2 text-xs text-muted" data-testid="distance-source">
             <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
             {distanceSourceLabel(plan.distanceSource)}
           </p>
-          {solver.note ? <p className="text-xs text-slate-400">{solver.note}</p> : null}
+          {solver.note ? <p className="text-xs text-muted">{solver.note}</p> : null}
           <MapView ariaLabel={`Collection route with ${routed.length} numbered stops${dropped.length ? ` and ${dropped.length} dropped` : ''}`} markers={markers} path={path} fitToContent height={380} />
-          <p className="text-xs text-slate-500">S start · numbers are the stop order · E end{dropped.length > 0 || unavailable ? ' · – not in the route' : ''}</p>
-          {plan.explanation ? <p className="text-sm leading-relaxed text-slate-200">{plan.explanation}</p> : null}
+          <p className="text-xs text-faint">S start · numbers are the stop order · E end{dropped.length > 0 || unavailable ? ' · – not in the route' : ''}</p>
+          {plan.explanation ? <p className="text-sm leading-relaxed text-ink">{plan.explanation}</p> : null}
           {plan.infeasibilityReasons && plan.infeasibilityReasons.length > 0 ? (
             <div>
-              <p className="text-sm font-medium text-white">Why some stops could not be planned</p>
-              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-300">
+              <p className="text-sm font-medium text-ink">Why some stops could not be planned</p>
+              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-ink-soft">
                 {plan.infeasibilityReasons.map((r) => (
                   <li key={r}>{r}</li>
                 ))}
@@ -117,14 +117,14 @@ export function PlanDetailView({ plan }: { plan: CollectionPlan }) {
             rows={pickups}
             rowKey={(s) => s.id}
             columns={[
-              { key: 'order', header: '#', cell: (s) => (s.order !== null ? <span className="font-semibold text-white">{s.order}</span> : <span className="text-slate-500">–</span>) },
+              { key: 'order', header: '#', cell: (s) => (s.order !== null ? <span className="font-semibold text-ink">{s.order}</span> : <span className="text-faint">–</span>) },
               {
                 key: 'donor',
                 header: 'Donor and food',
                 cell: (s) => (
                   <div>
-                    <p className="text-white">{s.donorName ?? '—'}</p>
-                    <p className="text-xs text-slate-400">{s.foodName ?? ''}</p>
+                    <p className="text-ink">{s.donorName ?? '—'}</p>
+                    <p className="text-xs text-muted">{s.foodName ?? ''}</p>
                   </div>
                 ),
               },
@@ -139,7 +139,7 @@ export function PlanDetailView({ plan }: { plan: CollectionPlan }) {
                   s.status === 'DROPPED' ? (
                     <div>
                       <Badge tone="danger">Dropped</Badge>
-                      {s.dropReason ? <p className="mt-1 text-xs text-red-300">{s.dropReason}</p> : null}
+                      {s.dropReason ? <p className="mt-1 text-xs text-red-tone">{s.dropReason}</p> : null}
                     </div>
                   ) : (
                     <StatusBadge status={s.status} />
@@ -148,7 +148,7 @@ export function PlanDetailView({ plan }: { plan: CollectionPlan }) {
             ]}
           />
           {plan.stops.some((s) => s.type === 'DROP_OFF') ? (
-            <p className="mt-3 text-xs text-slate-500">
+            <p className="mt-3 text-xs text-faint">
               Ends at {plan.end.address ?? 'your NGO'}
               {(() => {
                 const end = plan.stops.find((s) => s.type === 'DROP_OFF');

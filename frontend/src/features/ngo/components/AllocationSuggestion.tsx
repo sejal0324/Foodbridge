@@ -86,7 +86,7 @@ export function AllocationSuggestion({ requestId, offers, unit, canAccept, hasPr
       />
       {!data && !hasProposed ? (
         <CardBody>
-          <p className="text-sm text-slate-400">No offers are waiting for a decision right now.</p>
+          <p className="text-sm text-muted">No offers are waiting for a decision right now.</p>
         </CardBody>
       ) : null}
       {data && source ? (
@@ -94,35 +94,35 @@ export function AllocationSuggestion({ requestId, offers, unit, canAccept, hasPr
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone={source.tone}>{source.label}</Badge>
             <Badge tone="neutral">{data.status.replace(/_/g, ' ').toLowerCase()}</Badge>
-            {data.totalAllocated !== undefined ? <span className="text-sm text-slate-300">{formatQuantity(data.totalAllocated, unit)} proposed in total</span> : null}
+            {data.totalAllocated !== undefined ? <span className="text-sm text-ink-soft">{formatQuantity(data.totalAllocated, unit)} proposed in total</span> : null}
           </div>
-          <p className="text-xs text-slate-400">{source.note}</p>
-          <p className="text-sm leading-relaxed text-slate-200">{data.explanation}</p>
+          <p className="text-xs text-muted">{source.note}</p>
+          <p className="text-sm leading-relaxed text-ink">{data.explanation}</p>
           {data.reasons.length > 0 ? (
-            <ul className="space-y-1 text-xs text-slate-400">
+            <ul className="space-y-1 text-xs text-muted">
               {data.reasons.map((r) => (
                 <li key={r} className="flex gap-1.5">
-                  <Info className="mt-0.5 size-3.5 shrink-0 text-slate-500" aria-hidden="true" />
+                  <Info className="mt-0.5 size-3.5 shrink-0 text-faint" aria-hidden="true" />
                   {r}
                 </li>
               ))}
             </ul>
           ) : null}
           {items.length === 0 ? (
-            <p className="text-sm text-slate-400">No offers are proposed.</p>
+            <p className="text-sm text-muted">No offers are proposed.</p>
           ) : (
-            <ul className="divide-y divide-white/5 rounded-lg border border-white/10" aria-label="Proposed quantities">
+            <ul className="divide-y divide-line rounded-lg border border-line" aria-label="Proposed quantities">
               {items.map((i) => {
                 const result = results?.find((r) => r.offerId === i.offerId);
                 return (
                   <li key={i.offerId} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-sm">
-                    <span className="text-slate-200">
-                      {i.donorName ?? i.offer?.donor.name ?? 'Donor'} {i.offer ? <span className="text-slate-400">· {i.offer.foodName}</span> : null}
+                    <span className="text-ink">
+                      {i.donorName ?? i.offer?.donor.name ?? 'Donor'} {i.offer ? <span className="text-muted">· {i.offer.foodName}</span> : null}
                     </span>
                     <span className="flex items-center gap-2">
-                      <span className="text-white tabular-nums">
+                      <span className="text-ink tabular-nums">
                         {formatQuantity(i.quantity, unit)}
-                        {i.offered !== undefined ? <span className="text-slate-500"> of {i.offered}</span> : null}
+                        {i.offered !== undefined ? <span className="text-faint"> of {i.offered}</span> : null}
                       </span>
                       {result ? (
                         result.ok ? (
@@ -138,7 +138,7 @@ export function AllocationSuggestion({ requestId, offers, unit, canAccept, hasPr
                         <Badge tone="neutral">already {i.offer.status.toLowerCase()}</Badge>
                       ) : null}
                     </span>
-                    {result && !result.ok ? <p className="w-full text-xs text-red-300">{result.message}</p> : null}
+                    {result && !result.ok ? <p className="w-full text-xs text-red-tone">{result.message}</p> : null}
                   </li>
                 );
               })}
@@ -168,7 +168,7 @@ export function AllocationSuggestion({ requestId, offers, unit, canAccept, hasPr
           </>
         }
       >
-        <ul className="mb-4 space-y-1 text-sm text-slate-200">
+        <ul className="mb-4 space-y-1 text-sm text-ink">
           {applicable.map((i) => (
             <li key={i.offerId}>
               {i.donorName ?? i.offer?.donor.name}: {formatQuantity(i.quantity, unit)}

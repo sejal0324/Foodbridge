@@ -31,14 +31,14 @@ export default function ForgotPasswordPage() {
     return (
       <AuthCard title="Check your email">
         <div className="flex flex-col items-center gap-4 text-center">
-          <div className="grid size-12 place-items-center rounded-full bg-brand-600/15 text-brand-300">
+          <div className="grid size-12 place-items-center rounded-full bg-brand-600/15 text-brand-text">
             <MailCheck className="size-6" aria-hidden="true" />
           </div>
-          <p className="text-sm text-slate-300" role="status">
+          <p className="text-sm text-ink-soft" role="status">
             {sentMessage}
           </p>
-          <p className="text-xs text-slate-500">The link expires after a short time. If nothing arrives, check spam or try again.</p>
-          <Link to="/login" className="text-sm font-medium text-brand-300 hover:underline">
+          <p className="text-xs text-faint">The link expires after a short time. If nothing arrives, check spam or try again.</p>
+          <Link to="/login" className="text-sm font-medium text-brand-text hover:underline">
             Back to sign in
           </Link>
         </div>
@@ -60,7 +60,7 @@ export default function ForgotPasswordPage() {
         <Button type="submit" loading={formState.isSubmitting} fullWidth>
           Send reset link
         </Button>
-        <Link to="/login" className="text-center text-sm text-slate-400 hover:text-white">
+        <Link to="/login" className="text-center text-sm text-muted hover:text-ink">
           Back to sign in
         </Link>
       </form>

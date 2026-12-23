@@ -41,7 +41,7 @@ export default function AuditLogPage() {
     <>
       <PageHeader title="Audit log" description="An append-only record of security-relevant and administrative actions: who did what, to which record, when and from where." />
       <Card>
-        <form className="grid gap-3 border-b border-white/10 p-5 sm:grid-cols-2 xl:grid-cols-[repeat(4,minmax(0,1fr))_auto]" onSubmit={apply} noValidate aria-label="Filter the audit log">
+        <form className="grid gap-3 border-b border-line p-5 sm:grid-cols-2 xl:grid-cols-[repeat(4,minmax(0,1fr))_auto]" onSubmit={apply} noValidate aria-label="Filter the audit log">
           <Field label="Action starts with" hint="e.g. verification., settings.updated">
             <Input value={draft.action} onChange={(e) => setDraft((d) => ({ ...d, action: e.target.value }))} maxLength={80} placeholder="Any action" />
           </Field>
@@ -78,7 +78,7 @@ export default function AuditLogPage() {
           >
             {(data) => (
               <>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-muted">
                   {data.meta.total.toLocaleString('en-IN')} entries{filters.active ? ' match' : ''}. Select a row to see the changes, metadata, request id and IP address.
                 </p>
                 <AuditLogList entries={data.items} />

@@ -46,7 +46,7 @@ export function Popover({ trigger, children, align = 'right', className, role = 
           role={role}
           aria-label={label}
           className={cn(
-            'absolute z-40 mt-2 animate-fade-in rounded-xl border border-white/10 bg-surface-raised shadow-2xl shadow-black/50',
+            'absolute z-40 mt-2 animate-fade-in rounded-xl border border-line bg-surface-raised shadow-2xl shadow-scrim/10',
             align === 'right' ? 'right-0' : 'left-0',
             className,
           )}

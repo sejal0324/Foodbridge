@@ -27,24 +27,24 @@ function ConsentDialog({ stage, donorName, ngoName, onAccept, onClose }: { stage
     >
       <dl className="space-y-3 text-sm">
         <div>
-          <dt className="font-medium text-white">What is shared</dt>
-          <dd className="text-slate-300">Your device’s GPS position, its accuracy, heading and speed, about every 10 seconds (or every 25 m) while this page is open.</dd>
+          <dt className="font-medium text-ink">What is shared</dt>
+          <dd className="text-ink-soft">Your device’s GPS position, its accuracy, heading and speed, about every 10 seconds (or every 25 m) while this page is open.</dd>
         </div>
         <div>
-          <dt className="font-medium text-white">Who can see it</dt>
-          <dd className="text-slate-300">
+          <dt className="font-medium text-ink">Who can see it</dt>
+          <dd className="text-ink-soft">
             {stage === 'TO_PICKUP' ? `${donorName} (only for this trip to the pickup), ` : 'Not the donor, '}
             {ngoName}, and FoodBridge administrators (every admin view is recorded). It is never public.
           </dd>
         </div>
         <div>
-          <dt className="font-medium text-white">For how long</dt>
-          <dd className="text-slate-300">
+          <dt className="font-medium text-ink">For how long</dt>
+          <dd className="text-ink-soft">
             Until you press Stop, the {stage === 'TO_PICKUP' ? 'handover' : 'delivery'} is confirmed, or the pickup is cancelled. The detailed route is deleted 30 days after the trip.
           </dd>
         </div>
       </dl>
-      <p className="mt-4 text-xs text-slate-400">Your browser will ask for location permission next. Only foreground sharing works in a browser tab: keep this page open and the screen on.</p>
+      <p className="mt-4 text-xs text-muted">Your browser will ask for location permission next. Only foreground sharing works in a browser tab: keep this page open and the screen on.</p>
     </Dialog>
   );
 }
@@ -84,21 +84,21 @@ export function LocationSharingCard({ pickup, stage }: { pickup: PickupDetail; s
       />
       <CardBody className="space-y-4">
         {state.status === 'starting' ? (
-          <p className="flex items-center gap-2 text-sm text-slate-300">
+          <p className="flex items-center gap-2 text-sm text-ink-soft">
             <Spinner className="size-4" /> Starting…
           </p>
         ) : null}
 
         {active ? (
           <div className="space-y-2" aria-live="polite">
-            {state.status === 'waiting' ? <p className="text-sm text-slate-300">Waiting for your first GPS position… Allow location access if your browser asks.</p> : null}
+            {state.status === 'waiting' ? <p className="text-sm text-ink-soft">Waiting for your first GPS position… Allow location access if your browser asks.</p> : null}
             {state.lastSentAt ? (
-              <p className="text-sm text-slate-200">
-                Last sent at <strong className="text-white">{formatTime(state.lastSentAt)}</strong>
+              <p className="text-sm text-ink">
+                Last sent at <strong className="text-ink">{formatTime(state.lastSentAt)}</strong>
                 {state.accuracyM !== null ? <> · accuracy ±{formatMeters(state.accuracyM)}</> : null} · {state.sentCount} position{state.sentCount === 1 ? '' : 's'} sent
               </p>
             ) : null}
-            {state.message ? <p className="text-xs text-amber-300">{state.message}</p> : null}
+            {state.message ? <p className="text-xs text-amber-tone">{state.message}</p> : null}
             <Button variant="danger" size="sm" loading={stopping} leftIcon={<Square className="size-3.5" aria-hidden="true" />} onClick={() => void doStop()}>
               Stop sharing
             </Button>
@@ -146,7 +146,7 @@ export function LocationSharingCard({ pickup, stage }: { pickup: PickupDetail; s
           </div>
         ) : null}
 
-        <ul className="space-y-1 text-xs text-slate-400">
+        <ul className="space-y-1 text-xs text-muted">
           <li>Only works while this page is open in the foreground; locking the phone or switching apps pauses it.</li>
           <li>Arriving at the location does not complete anything: the handover needs the donor’s verification and both sides’ confirmation.</li>
         </ul>

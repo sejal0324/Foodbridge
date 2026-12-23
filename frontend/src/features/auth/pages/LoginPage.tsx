@@ -49,16 +49,16 @@ export default function LoginPage() {
           <PasswordInput autoComplete="current-password" {...register('password')} />
         </Field>
         <div className="flex justify-end">
-          <Link to="/forgot-password" className="text-sm text-brand-300 hover:underline">
+          <Link to="/forgot-password" className="text-sm text-brand-text hover:underline">
             Forgot password?
           </Link>
         </div>
         <Button type="submit" loading={isSubmitting} fullWidth size="lg">
           Sign in
         </Button>
-        <p className="text-center text-sm text-slate-400">
+        <p className="text-center text-sm text-muted">
           New to FoodBridge?{' '}
-          <Link to="/register" className="font-medium text-brand-300 hover:underline">
+          <Link to="/register" className="font-medium text-brand-text hover:underline">
             Create an account
           </Link>
         </p>

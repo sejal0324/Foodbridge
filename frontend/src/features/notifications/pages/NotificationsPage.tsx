@@ -56,7 +56,7 @@ export default function NotificationsPage() {
             >
               {(data) => (
                 <>
-                  <ul className="divide-y divide-white/5 overflow-hidden rounded-xl">
+                  <ul className="divide-y divide-line overflow-hidden rounded-xl">
                     {data.items.map((n) => (
                       <li key={n.id}>
                         <NotificationItem n={n} onRead={(id) => markRead.mutate(id, { onError: (e) => toast.error(e) })} />

@@ -3,8 +3,8 @@ import { cn } from '@/utils/cn';
 import { useFieldControl } from './field-context';
 
 export const controlClasses =
-  'w-full rounded-lg border border-white/10 bg-surface-raised px-3 text-sm text-white placeholder:text-slate-500 ' +
-  'transition-colors hover:border-white/20 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-400/30 ' +
+  'w-full rounded-xl border border-line-strong bg-surface-raised px-3 text-sm text-ink placeholder:text-faint ' +
+  'transition-colors hover:border-faint focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-400/30 ' +
   'disabled:cursor-not-allowed disabled:opacity-60 aria-[invalid=true]:border-red-400/70 aria-[invalid=true]:focus:ring-red-400/30';
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -13,7 +13,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 
 export function Input({ className, ...props }: InputProps) {
   const a11y = useFieldControl(props);
-  return <input {...props} {...a11y} className={cn(controlClasses, 'h-10', className)} />;
+  return <input {...props} {...a11y} className={cn(controlClasses, 'h-11', className)} />;
 }
 
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
@@ -34,7 +34,7 @@ export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
 export function Select({ className, options, placeholder, children, ...props }: SelectProps) {
   const a11y = useFieldControl(props);
   return (
-    <select {...props} {...a11y} className={cn(controlClasses, 'h-10 appearance-none bg-[length:16px] bg-[right_0.6rem_center] bg-no-repeat pr-9', selectChevron, className)}>
+    <select {...props} {...a11y} className={cn(controlClasses, 'fb-select h-11 appearance-none pr-9', className)}>
       {placeholder !== undefined ? (
         <option value="" disabled>
           {placeholder}
@@ -49,6 +49,3 @@ export function Select({ className, options, placeholder, children, ...props }: 
     </select>
   );
 }
-
-const selectChevron =
-  "bg-[url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")]";

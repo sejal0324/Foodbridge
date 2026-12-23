@@ -37,13 +37,13 @@ function OwnerProfile() {
       <div className="space-y-6">
         <Card>
           <CardBody className="flex flex-wrap items-start gap-3">
-            <BadgeCheck className="size-5 text-brand-300" aria-hidden="true" />
+            <BadgeCheck className="size-5 text-brand-text" aria-hidden="true" />
             <div className="text-sm">
-              <p className="font-medium text-white">
+              <p className="font-medium text-ink">
                 {p.verificationStatus === 'APPROVED' ? `Verified${p.verifiedAt ? ` on ${formatDateTime(p.verifiedAt)}` : ''}` : `Verification status: ${p.verificationStatus.toLowerCase()}`}
               </p>
-              {p.verificationNotes ? <p className="mt-0.5 text-slate-400">Notes from FoodBridge: {p.verificationNotes}</p> : null}
-              {p.verificationStatus === 'PENDING' ? <p className="mt-0.5 text-slate-400">Complete your details and upload your registration documents below; FoodBridge reviews them before approval.</p> : null}
+              {p.verificationNotes ? <p className="mt-0.5 text-muted">Notes from FoodBridge: {p.verificationNotes}</p> : null}
+              {p.verificationStatus === 'PENDING' ? <p className="mt-0.5 text-muted">Complete your details and upload your registration documents below; FoodBridge reviews them before approval.</p> : null}
             </div>
           </CardBody>
         </Card>
@@ -85,7 +85,7 @@ function RepresentativeAccount() {
                   { term: 'Representative status', description: <StatusBadge status={user.representative?.status} /> },
                 ]}
               />
-              <p className="mt-4 text-xs text-slate-400">Your photo, phone number and ID details are managed by {ngoNameOf(user)}. Ask them to update anything that is wrong.</p>
+              <p className="mt-4 text-xs text-muted">Your photo, phone number and ID details are managed by {ngoNameOf(user)}. Ask them to update anything that is wrong.</p>
             </CardBody>
           </Card>
           <ChangePasswordCard />

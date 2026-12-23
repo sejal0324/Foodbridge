@@ -108,7 +108,7 @@ export function LocationPicker({ value, onChange, onAddressSelect, emptyHint = '
         <label htmlFor={inputId} className="sr-only">
           Search for an address in India
         </label>
-        <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-500" aria-hidden="true" />
+        <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-faint" aria-hidden="true" />
         <input
           id={inputId}
           type="search"
@@ -131,10 +131,10 @@ export function LocationPicker({ value, onChange, onAddressSelect, emptyHint = '
           className={cn(controlClasses, 'h-10 pr-9 pl-9')}
         />
         {search.isFetching || search.debouncing ? (
-          q.trim().length >= GEO_MIN_CHARS ? <Spinner className="absolute top-1/2 right-3 -translate-y-1/2 text-slate-400" label="Searching" /> : null
+          q.trim().length >= GEO_MIN_CHARS ? <Spinner className="absolute top-1/2 right-3 -translate-y-1/2 text-muted" label="Searching" /> : null
         ) : null}
         {showList ? (
-          <div className="absolute z-20 mt-1 w-full overflow-hidden rounded-xl border border-white/10 bg-surface-raised shadow-2xl shadow-black/50">
+          <div className="absolute z-20 mt-1 w-full overflow-hidden rounded-xl border border-line bg-surface-raised shadow-2xl shadow-scrim/10">
             <ul id={listId} role="listbox" aria-label="Address suggestions" className="max-h-64 overflow-y-auto py-1">
               {results.map((r, i) => (
                 <li
@@ -147,36 +147,36 @@ export function LocationPicker({ value, onChange, onAddressSelect, emptyHint = '
                     choose(r);
                   }}
                   onMouseEnter={() => setActive(i)}
-                  className={cn('flex cursor-pointer gap-2 px-3 py-2 text-sm', i === active ? 'bg-brand-600/20 text-white' : 'text-slate-200')}
+                  className={cn('flex cursor-pointer gap-2 px-3 py-2 text-sm', i === active ? 'bg-brand-600/20 text-ink' : 'text-ink')}
                 >
-                  <MapPin className="mt-0.5 size-4 shrink-0 text-slate-500" aria-hidden="true" />
+                  <MapPin className="mt-0.5 size-4 shrink-0 text-faint" aria-hidden="true" />
                   <span className="min-w-0">
                     <span className="block truncate">{r.label}</span>
-                    {r.city || r.state ? <span className="block text-xs text-slate-400">{[r.city, r.state, r.postalCode].filter(Boolean).join(', ')}</span> : null}
+                    {r.city || r.state ? <span className="block text-xs text-muted">{[r.city, r.state, r.postalCode].filter(Boolean).join(', ')}</span> : null}
                   </span>
                 </li>
               ))}
             </ul>
-            {search.isSuccess && !search.debouncing && results.length === 0 ? <p className="px-3 py-2 text-sm text-slate-400">No matching places in India.</p> : null}
+            {search.isSuccess && !search.debouncing && results.length === 0 ? <p className="px-3 py-2 text-sm text-muted">No matching places in India.</p> : null}
             {searchError ? (
-              <p role="alert" className="px-3 py-2 text-sm text-amber-300">
+              <p role="alert" className="px-3 py-2 text-sm text-amber-tone">
                 {searchError.status === 429 ? 'Too many searches. Wait a moment and try again, or click the map.' : `Address search is unavailable: ${searchError.message}`}
               </p>
             ) : null}
             {search.data?.provider === 'OPENSTREETMAP' && results.length > 0 ? (
-              <p className="border-t border-white/10 px-3 py-1.5 text-[11px] text-slate-500">Search © OpenStreetMap contributors</p>
+              <p className="border-t border-line px-3 py-1.5 text-[11px] text-faint">Search © OpenStreetMap contributors</p>
             ) : null}
           </div>
         ) : null}
       </div>
-      {chosen && q === chosen && chosenProvider === 'OPENSTREETMAP' ? <p className="text-[11px] text-slate-500">Search © OpenStreetMap contributors</p> : null}
+      {chosen && q === chosen && chosenProvider === 'OPENSTREETMAP' ? <p className="text-[11px] text-faint">Search © OpenStreetMap contributors</p> : null}
 
       <MapView ariaLabel={`${label}: click the map to choose a point`} picked={value} markers={markers} onPick={onChange} height={height} />
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs text-slate-400" aria-live="polite">
+        <p className="text-xs text-muted" aria-live="polite">
           {value ? (
             <>
-              Selected: <span className="font-mono text-slate-200">{value.lat.toFixed(5)}, {value.lng.toFixed(5)}</span>
+              Selected: <span className="font-mono text-ink">{value.lat.toFixed(5)}, {value.lng.toFixed(5)}</span>
             </>
           ) : (
             emptyHint
@@ -194,7 +194,7 @@ export function LocationPicker({ value, onChange, onAddressSelect, emptyHint = '
         </div>
       </div>
       {geoError ? (
-        <p role="alert" className="text-xs text-amber-300">
+        <p role="alert" className="text-xs text-amber-tone">
           {geoError}
         </p>
       ) : null}

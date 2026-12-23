@@ -87,10 +87,10 @@ export function SplitSuggestionDialog({ donation, onClose }: { donation: Donatio
             )}
             {p.status ? <Badge tone="neutral">{p.status.replace(/_/g, ' ').toLowerCase()}</Badge> : null}
           </div>
-          <p className="text-sm leading-relaxed text-slate-300">{p.explanation}</p>
+          <p className="text-sm leading-relaxed text-ink-soft">{p.explanation}</p>
           {p.source === 'FALLBACK_FIRST_COME' ? <Banner tone="warning">The optimiser is unavailable, so requests are filled in the order they arrived. Review before approving.</Banner> : null}
           {p.reasons.length > 0 ? (
-            <ul className="list-disc space-y-1 pl-5 text-xs text-slate-400">
+            <ul className="list-disc space-y-1 pl-5 text-xs text-muted">
               {p.reasons.map((r) => (
                 <li key={r}>{r}</li>
               ))}
@@ -100,7 +100,7 @@ export function SplitSuggestionDialog({ donation, onClose }: { donation: Donatio
             <table className="w-full text-sm">
               <caption className="sr-only">Proposed quantities per NGO</caption>
               <thead>
-                <tr className="text-left text-xs text-slate-400">
+                <tr className="text-left text-xs text-muted">
                   <th scope="col" className="py-2 font-medium">
                     NGO
                   </th>
@@ -112,11 +112,11 @@ export function SplitSuggestionDialog({ donation, onClose }: { donation: Donatio
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-line">
                 {parsed.map((r) => (
                   <tr key={r.requestId}>
-                    <td className="py-2 text-slate-200">{r.ngoName}</td>
-                    <td className="py-2 text-right text-slate-400 tabular-nums">{r.requested}</td>
+                    <td className="py-2 text-ink">{r.ngoName}</td>
+                    <td className="py-2 text-right text-muted tabular-nums">{r.requested}</td>
                     <td className="py-2 text-right">
                       <Input
                         type="number"
@@ -135,16 +135,16 @@ export function SplitSuggestionDialog({ donation, onClose }: { donation: Donatio
               </tbody>
               <tfoot>
                 <tr>
-                  <td className="pt-3 text-sm font-medium text-white">Total</td>
+                  <td className="pt-3 text-sm font-medium text-ink">Total</td>
                   <td />
-                  <td className="pt-3 text-right text-sm font-semibold text-white tabular-nums">
+                  <td className="pt-3 text-right text-sm font-semibold text-ink tabular-nums">
                     {total} / {donation.availableQuantity}
                   </td>
                 </tr>
               </tfoot>
             </table>
           ) : null}
-          {invalid ? <p className="text-sm text-red-300">Each quantity must be a whole number up to what was requested, and the total cannot exceed what is available.</p> : null}
+          {invalid ? <p className="text-sm text-red-tone">Each quantity must be a whole number up to what was requested, and the total cannot exceed what is available.</p> : null}
         </div>
       ) : null}
     </Dialog>

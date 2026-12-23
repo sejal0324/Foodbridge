@@ -38,21 +38,21 @@ function BalanceSection({ balance, loading }: { balance?: RewardBalance; loading
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <StatCard label="Points balance" value={formatNumber(balance?.balance)} icon={<Award className="size-5" aria-hidden="true" />} loading={loading} />
       <StatCard label="Lifetime points" value={formatNumber(balance?.lifetimePoints)} loading={loading} hint={balance ? `${formatNumber(balance.lifetimeOrders)} verified handovers` : undefined} />
-      <div className="rounded-2xl border border-white/10 bg-surface p-5">
-        <p className="text-sm text-slate-400">Tier</p>
+      <div className="rounded-2xl border border-line bg-surface p-5">
+        <p className="text-sm text-muted">Tier</p>
         {loading ? (
           <Skeleton className="mt-3 h-8 w-24" />
         ) : (
           <>
-            <p className="mt-2 flex items-center gap-2 text-2xl font-semibold text-white">
-              <Medal className="size-6 text-amber-300" aria-hidden="true" />
+            <p className="mt-2 flex items-center gap-2 text-2xl font-semibold text-ink">
+              <Medal className="size-6 text-amber-tone" aria-hidden="true" />
               {balance?.tier?.name ? balance.tier.name.charAt(0) + balance.tier.name.slice(1).toLowerCase() : 'None yet'}
             </p>
-            {balance?.tier?.benefits ? <p className="mt-1 text-xs text-slate-400">{balance.tier.benefits}</p> : null}
+            {balance?.tier?.benefits ? <p className="mt-1 text-xs text-muted">{balance.tier.benefits}</p> : null}
             {next ? (
               <div className="mt-3">
                 <ProgressBar value={balance.lifetimePoints} max={balance.lifetimePoints + next.pointsNeeded} label={`Progress to ${next.name}`} />
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-muted">
                   {formatNumber(next.pointsNeeded)} points to {next.name.charAt(0) + next.name.slice(1).toLowerCase()}
                 </p>
               </div>
@@ -60,27 +60,27 @@ function BalanceSection({ balance, loading }: { balance?: RewardBalance; loading
           </>
         )}
       </div>
-      <div className="rounded-2xl border border-white/10 bg-surface p-5">
-        <p className="text-sm text-slate-400">Meal rate</p>
+      <div className="rounded-2xl border border-line bg-surface p-5">
+        <p className="text-sm text-muted">Meal rate</p>
         {loading ? (
           <Skeleton className="mt-3 h-8 w-24" />
         ) : (
           <>
-            <p className="mt-2 flex items-center gap-2 text-2xl font-semibold text-white">
-              <TrendingUp className="size-6 text-brand-300" aria-hidden="true" />
-              {currentRate ?? '—'} <span className="text-sm font-normal text-slate-400">points / meal</span>
+            <p className="mt-2 flex items-center gap-2 text-2xl font-semibold text-ink">
+              <TrendingUp className="size-6 text-brand-text" aria-hidden="true" />
+              {currentRate ?? '—'} <span className="text-sm font-normal text-muted">points / meal</span>
             </p>
             {upgrade && balance ? (
               <div className="mt-3">
                 <ProgressBar value={balance.lifetimeMeals} max={balance.lifetimeMeals + upgrade.mealsNeeded} label="Progress to the higher meal rate" />
-                <p className="mt-1 text-xs text-slate-300">
-                  <strong className="text-white">{formatNumber(upgrade.mealsNeeded)}</strong> {upgrade.mealsNeeded === 1 ? 'meal' : 'meals'} until {upgrade.pointsPerMeal} points/meal
+                <p className="mt-1 text-xs text-ink-soft">
+                  <strong className="text-ink">{formatNumber(upgrade.mealsNeeded)}</strong> {upgrade.mealsNeeded === 1 ? 'meal' : 'meals'} until {upgrade.pointsPerMeal} points/meal
                 </p>
               </div>
             ) : (
-              <p className="mt-1 text-xs text-slate-400">You have reached the highest meal rate.</p>
+              <p className="mt-1 text-xs text-muted">You have reached the highest meal rate.</p>
             )}
-            <p className="mt-1 text-xs text-slate-500">{formatNumber(balance?.lifetimeMeals)} verified meals so far</p>
+            <p className="mt-1 text-xs text-faint">{formatNumber(balance?.lifetimeMeals)} verified meals so far</p>
           </>
         )}
       </div>
@@ -96,23 +96,23 @@ function RulesCard({ balance }: { balance?: RewardBalance }) {
     <Card>
       <CardHeader title="How points are earned" icon={<Award className="size-4" aria-hidden="true" />} />
       <CardBody>
-        <ul className="grid gap-3 text-sm text-slate-300 md:grid-cols-2">
-          <li className="rounded-xl border border-white/10 p-4">
-            <strong className="text-white">10 points per verified meal</strong>, from your first meal.
+        <ul className="grid gap-3 text-sm text-ink-soft md:grid-cols-2">
+          <li className="rounded-xl border border-line p-4">
+            <strong className="text-ink">10 points per verified meal</strong>, from your first meal.
           </li>
-          <li className="rounded-xl border border-white/10 p-4">
-            <strong className="text-white">15 points per meal after 500 lifetime verified meals.</strong> A handover that crosses 500 is split: meals up to 500 earn 10, the rest earn 15.
+          <li className="rounded-xl border border-line p-4">
+            <strong className="text-ink">15 points per meal after 500 lifetime verified meals.</strong> A handover that crosses 500 is split: meals up to 500 earn 10, the rest earn 15.
           </li>
-          <li className="rounded-xl border border-white/10 p-4">
-            <strong className="text-white">10 points per verified packet or box order</strong>, whatever the number of packets or boxes in it.
+          <li className="rounded-xl border border-line p-4">
+            <strong className="text-ink">10 points per verified packet or box order</strong>, whatever the number of packets or boxes in it.
           </li>
-          <li className="rounded-xl border border-white/10 p-4">
-            <strong className="text-white">Only two-way verified handovers count.</strong> Points are credited when the donor and the NGO confirm the same quantity; nothing is earned for listings,
+          <li className="rounded-xl border border-line p-4">
+            <strong className="text-ink">Only two-way verified handovers count.</strong> Points are credited when the donor and the NGO confirm the same quantity; nothing is earned for listings,
             reservations, forecasts or disputed handovers.
           </li>
         </ul>
         {rules.length > 0 ? (
-          <p className="mt-4 text-xs text-slate-500">
+          <p className="mt-4 text-xs text-faint">
             Active rules: {mealRules.map((r) => `${r.points} pts/meal${r.lifetimeThreshold > 0 ? ` after ${r.lifetimeThreshold} meals` : ''}`).join(', ')}
             {orderRules.length > 0 ? `; ${orderRules.map((r) => `${r.points} pts per ${r.unit.toLowerCase().replace(/s$/, '')} order`).join(', ')}` : ''}.
           </p>
@@ -132,7 +132,7 @@ function HistoryCard() {
         <QueryState query={query} isEmpty={(d) => d.items.length === 0} empty={<EmptyState compact title="No points yet" description="Points appear after your first two-way verified handover." />}>
           {(data) => (
             <div className="space-y-4">
-              <ul className="divide-y divide-white/5">
+              <ul className="divide-y divide-line">
                 {data.items.map((t) => (
                   <HistoryItem key={t.id} t={t} />
                 ))}
@@ -152,28 +152,28 @@ function HistoryItem({ t }: { t: RewardTransaction }) {
     <li className="py-3 first:pt-0">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-sm font-medium text-white">
+          <p className="text-sm font-medium text-ink">
             {t.description ?? (t.referenceType === 'HANDOVER' && t.quantity !== null && t.unit ? `Verified handover of ${formatQuantity(t.quantity, t.unit)}` : t.type.replace(/_/g, ' ').toLowerCase())}
           </p>
-          <p className="text-xs text-slate-500">{formatDateTime(t.createdAt)}</p>
+          <p className="text-xs text-faint">{formatDateTime(t.createdAt)}</p>
         </div>
         <div className="text-right">
-          <p className={cn('text-sm font-semibold tabular-nums', positive ? 'text-emerald-300' : 'text-red-300')}>
+          <p className={cn('text-sm font-semibold tabular-nums', positive ? 'text-emerald-tone' : 'text-red-tone')}>
             {positive ? '+' : ''}
             {formatNumber(t.points)}
           </p>
-          <p className="text-xs text-slate-500 tabular-nums">balance {formatNumber(t.balanceAfter)}</p>
+          <p className="text-xs text-faint tabular-nums">balance {formatNumber(t.balanceAfter)}</p>
         </div>
       </div>
       {t.calculation?.lines && t.calculation.lines.length > 0 ? (
-        <ul className="mt-2 space-y-0.5 rounded-lg bg-white/[0.03] px-3 py-2 text-xs text-slate-400">
+        <ul className="mt-2 space-y-0.5 rounded-lg bg-wash px-3 py-2 text-xs text-muted">
           {t.calculation.lines.map((l, i) => (
             <li key={i} className="flex justify-between gap-3">
               <span>{l.description}</span>
-              <span className="text-slate-300 tabular-nums">{l.points} pts</span>
+              <span className="text-ink-soft tabular-nums">{l.points} pts</span>
             </li>
           ))}
-          {t.calculation.lifetimeMealsBefore !== undefined ? <li className="pt-1 text-slate-500">Lifetime meals before this handover: {formatNumber(t.calculation.lifetimeMealsBefore)}</li> : null}
+          {t.calculation.lifetimeMealsBefore !== undefined ? <li className="pt-1 text-faint">Lifetime meals before this handover: {formatNumber(t.calculation.lifetimeMealsBefore)}</li> : null}
         </ul>
       ) : null}
     </li>
@@ -220,7 +220,7 @@ function LeaderboardCard() {
                   key: 'name',
                   header: 'Donor',
                   cell: (r) => (
-                    <span className={r.isYou ? 'font-semibold text-white' : undefined}>
+                    <span className={r.isYou ? 'font-semibold text-ink' : undefined}>
                       {r.donorName} {r.isYou ? <Badge tone="brand">You</Badge> : null}
                     </span>
                   ),
@@ -231,7 +231,7 @@ function LeaderboardCard() {
             />
           )}
         </QueryState>
-        <div className="rounded-xl border border-white/10 p-4">
+        <div className="rounded-xl border border-line p-4">
           {profile.isPending ? (
             <Skeleton className="h-10 w-full" />
           ) : profile.data ? (
@@ -295,12 +295,12 @@ function CertificatesCard() {
         )}
         <QueryState query={certificates} empty={<EmptyState compact title="No certificates yet" description="Issue one for a period that includes verified handovers." />}>
           {(list) => (
-            <ul className="divide-y divide-white/5">
+            <ul className="divide-y divide-line">
               {list.map((c) => (
                 <li key={c.id} className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
                   <div>
-                    <p className="font-mono text-sm text-white">{c.certificateNumber}</p>
-                    <p className="text-xs text-slate-400">
+                    <p className="font-mono text-sm text-ink">{c.certificateNumber}</p>
+                    <p className="text-xs text-muted">
                       {formatDate(c.periodStart)} – {formatDate(c.periodEnd)} · {formatNumber(c.mealsRedistributed)} meals · {formatNumber(c.ordersCompleted)} handovers · {formatNumber(c.pointsEarned)} pts
                     </p>
                   </div>

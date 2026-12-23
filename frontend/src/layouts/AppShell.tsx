@@ -1,7 +1,7 @@
 import { ChevronDown, Database, Lock, LogOut, Menu, PanelLeftClose, PanelLeftOpen, Settings, X } from 'lucide-react';
 import { Suspense, useEffect, useState } from 'react';
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
-import { Avatar, Badge, Button, LoadingState, Popover } from '@/components/ui';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
+import { Avatar, Badge, Button, LoadingState, Popover, ThemeToggle } from '@/components/ui';
 import { useRoleAnalytics } from '@/features/analytics/api';
 import { isOrganisationApproved, useCurrentUser, useAuth } from '@/features/auth/auth-context';
 import { NotificationBell, useRealtime } from '@/features/notifications';
@@ -10,7 +10,7 @@ import { useMediaQuery } from '@/hooks/useMediaQuery';
 import type { DataLabel, Me } from '@/types';
 import { cn } from '@/utils/cn';
 import { Logo } from './Logo';
-import { NAVIGATION, ROLE_LABEL, rolePath, visibleNavSections, type NavSection } from './navigation';
+import { isNavItemActive, NAVIGATION, navTabsFor, ROLE_LABEL, rolePath, visibleNavSections, type NavSection, type NavTab } from './navigation';
 
 const COLLAPSE_KEY = 'fb.sidebarCollapsed';
 
@@ -32,19 +32,21 @@ export function AppShell() {
   // Entries can be limited to some users of a role (e.g. NGO representatives see only their own work).
   const sections = visibleNavSections(NAVIGATION[user.role], user);
 
+  const pageTabs = navTabsFor(sections, location.pathname);
+
   useEffect(() => {
     localStorage.setItem(COLLAPSE_KEY, collapsed ? '1' : '0');
   }, [collapsed]);
 
   return (
     <div className="flex min-h-dvh">
-      <a href="#main" className="sr-only z-50 rounded-md bg-brand-600 px-3 py-2 text-sm text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+      <a href="#main" className="sr-only z-50 rounded-md bg-brand-600 px-3 py-2 text-sm text-on-brand focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
         Skip to content
       </a>
 
       {isDesktop ? (
-        <aside className={cn('sticky top-0 flex h-dvh shrink-0 flex-col border-r border-white/10 bg-surface/60 transition-[width]', collapsed ? 'w-[72px]' : 'w-64')}>
-          <div className={cn('flex h-16 items-center border-b border-white/10', collapsed ? 'justify-center px-2' : 'justify-between px-4')}>
+        <aside className={cn('sticky top-0 flex h-dvh shrink-0 flex-col border-r border-line bg-surface transition-[width]', collapsed ? 'w-[72px]' : 'w-60')}>
+          <div className={cn('flex h-16 items-center', collapsed ? 'justify-center px-2' : 'justify-between px-4')}>
             <Logo to={rolePath(user.role)} compact={collapsed} />
             {!collapsed ? (
               <Button variant="ghost" size="icon-sm" onClick={() => setCollapsed(true)} aria-label="Collapse sidebar">
@@ -54,7 +56,7 @@ export function AppShell() {
           </div>
           <SidebarNav sections={sections} user={user} collapsed={collapsed} />
           {collapsed ? (
-            <div className="border-t border-white/10 p-2">
+            <div className="border-t border-line p-2">
               <Button variant="ghost" size="icon" onClick={() => setCollapsed(false)} aria-label="Expand sidebar" className="w-full">
                 <PanelLeftOpen className="size-4" aria-hidden="true" />
               </Button>
@@ -73,6 +75,7 @@ export function AppShell() {
               <VerificationBanner user={user} />
             </div>
           ) : null}
+          {pageTabs ? <PageTabs label={pageTabs.label} tabs={pageTabs.tabs} approved={isOrganisationApproved(user)} /> : null}
           <Suspense fallback={<LoadingState label="Loading page…" />}>
             <Outlet />
           </Suspense>
@@ -82,41 +85,61 @@ export function AppShell() {
   );
 }
 
+/** Sibling pages that share one sidebar entry. */
+function PageTabs({ label, tabs, approved }: { label: string; tabs: NavTab[]; approved: boolean }) {
+  return (
+    <nav aria-label={label} className="mb-8 flex gap-1 overflow-x-auto border-b border-line">
+      {tabs.map((t) => (
+        <NavLink
+          key={t.to}
+          to={t.to}
+          end
+          className={({ isActive }) =>
+            cn(
+              '-mb-px flex shrink-0 items-center gap-1.5 border-b-2 px-3 py-3 text-[15px] font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-400',
+              isActive ? 'border-brand-600 text-brand-text' : 'border-transparent text-muted hover:text-ink',
+            )
+          }
+        >
+          {t.label}
+          {t.requiresApproval && !approved ? <Lock className="size-3.5 text-faint" aria-label="Requires verification" /> : null}
+        </NavLink>
+      ))}
+    </nav>
+  );
+}
+
 function SidebarNav({ sections, user, collapsed, onNavigate }: { sections: NavSection[]; user: Me; collapsed: boolean; onNavigate?: () => void }) {
   const approved = isOrganisationApproved(user);
+  const { pathname } = useLocation();
   return (
     <nav aria-label="Main" className="flex-1 overflow-y-auto px-3 py-4">
       {sections.map((section, i) => (
         <div key={section.title ?? i} className={cn(i > 0 && 'mt-6')}>
-          {section.title && !collapsed ? <p className="mb-2 px-3 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">{section.title}</p> : null}
-          {section.title && collapsed && i > 0 ? <div className="mx-3 mb-3 border-t border-white/10" aria-hidden="true" /> : null}
+          {section.title && !collapsed ? <p className="mb-2 px-3 text-[11px] font-semibold text-faint">{section.title}</p> : null}
+          {section.title && collapsed && i > 0 ? <div className="mx-3 mb-3 border-t border-line" aria-hidden="true" /> : null}
           <ul className="flex flex-col gap-1">
             {section.items.map((item) => {
               const locked = item.requiresApproval && !approved;
+              const active = isNavItemActive(item, pathname);
               const Icon = item.icon;
               return (
                 <li key={item.to}>
-                  <NavLink
+                  <Link
                     to={item.to}
-                    end={item.end}
                     onClick={onNavigate}
+                    aria-current={active ? 'page' : undefined}
                     title={collapsed ? item.label : undefined}
-                    className={({ isActive }) =>
-                      cn(
-                        'group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-brand-400',
-                        collapsed && 'justify-center px-0',
-                        isActive ? 'bg-brand-600/15 text-white ring-1 ring-brand-400/20 ring-inset' : 'text-slate-400 hover:bg-white/5 hover:text-white',
-                      )
-                    }
-                  >
-                    {({ isActive }) => (
-                      <>
-                        <Icon className={cn('size-[18px] shrink-0', isActive ? 'text-brand-300' : 'text-slate-500 group-hover:text-slate-300')} aria-hidden="true" />
-                        <span className={cn(collapsed && 'sr-only', 'flex-1 truncate')}>{item.label}</span>
-                        {locked && !collapsed ? <Lock className="size-3.5 text-slate-500" aria-label="Requires verification" /> : null}
-                      </>
+                    className={cn(
+                      'flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[15px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-brand-400',
+                      collapsed && 'justify-center px-0',
+                      active ? 'bg-sage text-brand-text' : 'text-ink-soft hover:bg-wash hover:text-ink',
                     )}
-                  </NavLink>
+                  >
+                    <Icon className="size-5 shrink-0" aria-hidden="true" />
+                    <span className={cn(collapsed && 'sr-only', 'flex-1 truncate')}>{item.label}</span>
+                    {locked && !collapsed ? <Lock className="size-3.5 text-faint" aria-label="Requires verification" /> : null}
+                  </Link>
                 </li>
               );
             })}
@@ -140,9 +163,9 @@ function MobileDrawer({ sections, user, onClose }: { sections: NavSection[]; use
   }, [onClose]);
   return (
     <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
-      <div className="absolute inset-0 animate-fade-in bg-black/60" aria-hidden="true" onClick={onClose} />
-      <div className="relative flex h-full w-72 max-w-[85vw] animate-slide-up flex-col border-r border-white/10 bg-surface">
-        <div className="flex h-16 items-center justify-between border-b border-white/10 px-4">
+      <div className="absolute inset-0 animate-fade-in bg-scrim/50" aria-hidden="true" onClick={onClose} />
+      <div className="relative flex h-full w-72 max-w-[85vw] animate-slide-up flex-col border-r border-line bg-surface">
+        <div className="flex h-16 items-center justify-between border-b border-line px-4">
           <Logo to={rolePath(user.role)} />
           <Button variant="ghost" size="icon-sm" onClick={onClose} aria-label="Close navigation" data-autofocus autoFocus>
             <X className="size-4" aria-hidden="true" />
@@ -167,7 +190,7 @@ function DemoDataPill({ user }: { user: Me }) {
 
 function Topbar({ user, onOpenMenu, showMenuButton }: { user: Me; onOpenMenu: () => void; showMenuButton: boolean }) {
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-white/10 bg-canvas/85 px-4 backdrop-blur sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-30 flex h-16 items-center gap-2 bg-canvas/90 px-4 backdrop-blur sm:px-6 lg:px-8">
       {showMenuButton ? (
         <>
           <Button variant="ghost" size="icon" onClick={onOpenMenu} aria-label="Open navigation">
@@ -177,10 +200,11 @@ function Topbar({ user, onOpenMenu, showMenuButton }: { user: Me; onOpenMenu: ()
         </>
       ) : null}
       <div className="min-w-0 flex-1">
-        {user.organization ? <p className="hidden truncate text-sm text-slate-400 sm:block">{user.organization.name}</p> : null}
-        {!user.organization && user.representative ? <p className="hidden truncate text-sm text-slate-400 sm:block">Representative · {user.representative.ngoName}</p> : null}
+        {user.organization ? <p className="hidden truncate text-sm text-muted sm:block">{user.organization.name}</p> : null}
+        {!user.organization && user.representative ? <p className="hidden truncate text-sm text-muted sm:block">Representative · {user.representative.ngoName}</p> : null}
       </div>
       <DemoDataPill user={user} />
+      <ThemeToggle />
       <NotificationBell allHref={rolePath(user.role, 'notifications')} />
       <UserMenu user={user} />
     </header>
@@ -196,17 +220,17 @@ function UserMenu({ user }: { user: Me }) {
       label="Account"
       className="w-64"
       trigger={(props) => (
-        <button type="button" {...props} className="flex items-center gap-2 rounded-lg px-1.5 py-1 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-brand-400" aria-label={`Account menu for ${user.fullName}`}>
+        <button type="button" {...props} className="flex items-center gap-2 rounded-lg px-1.5 py-1 hover:bg-wash focus-visible:outline-2 focus-visible:outline-brand-400" aria-label={`Account menu for ${user.fullName}`}>
           <Avatar name={user.fullName} size="sm" />
-          <ChevronDown className="hidden size-4 text-slate-400 sm:block" aria-hidden="true" />
+          <ChevronDown className="hidden size-4 text-muted sm:block" aria-hidden="true" />
         </button>
       )}
     >
       {(close) => (
         <div className="py-2">
-          <div className="border-b border-white/10 px-4 pb-3">
-            <p className="truncate text-sm font-medium text-white">{user.fullName}</p>
-            <p className="truncate text-xs text-slate-400">{user.email}</p>
+          <div className="border-b border-line px-4 pb-3">
+            <p className="truncate text-sm font-medium text-ink">{user.fullName}</p>
+            <p className="truncate text-xs text-muted">{user.email}</p>
             <Badge tone="brand" className="mt-2">
               {ROLE_LABEL[user.role]}
             </Badge>
@@ -216,11 +240,11 @@ function UserMenu({ user }: { user: Me }) {
               type="button"
               onClick={() => {
                 close();
-                navigate(rolePath(user.role, 'profile'));
+                navigate(rolePath(user.role, user.role === 'ADMIN' ? 'account' : 'profile'));
               }}
-              className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm text-slate-200 hover:bg-white/5"
+              className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm text-ink hover:bg-wash"
             >
-              <Settings className="size-4 text-slate-400" aria-hidden="true" /> Profile & settings
+              <Settings className="size-4 text-muted" aria-hidden="true" /> Profile & settings
             </button>
             <button
               type="button"
@@ -231,9 +255,9 @@ function UserMenu({ user }: { user: Me }) {
                 close();
                 navigate('/login', { replace: true });
               }}
-              className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm text-slate-200 hover:bg-white/5 disabled:opacity-50"
+              className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm text-ink hover:bg-wash disabled:opacity-50"
             >
-              <LogOut className="size-4 text-slate-400" aria-hidden="true" /> {busy ? 'Signing out…' : 'Sign out'}
+              <LogOut className="size-4 text-muted" aria-hidden="true" /> {busy ? 'Signing out…' : 'Sign out'}
             </button>
           </div>
         </div>

@@ -35,7 +35,7 @@ export default function AdminAssistanceDetailPage() {
         }
         actions={
           <>
-            <Link to={`/admin/audit?entityType=assistance_request&entityId=${r.id}`} className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-white">
+            <Link to={`/admin/audit?entityType=assistance_request&entityId=${r.id}`} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink">
               <History className="size-4" aria-hidden="true" /> Audit trail
             </Link>
             {CANCELLABLE_ASSISTANCE_STATUSES.has(r.status) ? (
@@ -52,7 +52,7 @@ export default function AdminAssistanceDetailPage() {
             <CardHeader title="Progress" />
             <CardBody className="space-y-2">
               <ProgressBar value={r.quantityCommitted} max={r.quantityRequired} label="Quantity committed by donors" />
-              <p className="text-sm text-slate-300">
+              <p className="text-sm text-ink-soft">
                 {formatQuantity(r.quantityCommitted, r.unit)} committed · {formatQuantity(r.quantityReceived, r.unit)} received · {formatQuantity(r.quantityRemaining, r.unit)} still needed
               </p>
             </CardBody>
@@ -108,8 +108,8 @@ function OffersCard({ request }: { request: AssistanceRequestDetail }) {
                 header: 'Donor',
                 cell: (o) => (
                   <div>
-                    <p className="font-medium text-white">{o.donor.name}</p>
-                    <p className="text-xs text-slate-500">
+                    <p className="font-medium text-ink">{o.donor.name}</p>
+                    <p className="text-xs text-faint">
                       {o.foodName} · {DIETARY_LABELS[o.dietaryType]}
                     </p>
                   </div>
@@ -125,17 +125,17 @@ function OffersCard({ request }: { request: AssistanceRequestDetail }) {
                 ),
               },
               { key: 'status', header: 'Status', cell: (o) => <StatusBadge status={o.status} /> },
-              { key: 'window', header: 'Pickup', cell: (o) => <span className="text-xs text-slate-400">{formatWindow(o.pickupAvailableFrom, o.pickupDeadline)}</span>, hideOnMobile: true },
+              { key: 'window', header: 'Pickup', cell: (o) => <span className="text-xs text-muted">{formatWindow(o.pickupAvailableFrom, o.pickupDeadline)}</span>, hideOnMobile: true },
               {
                 key: 'donation',
                 header: 'Donation',
                 cell: (o) =>
                   o.donationId ? (
-                    <Link to={`/admin/donations/${o.donationId}`} className="text-brand-300 hover:underline">
+                    <Link to={`/admin/donations/${o.donationId}`} className="text-brand-text hover:underline">
                       View donation
                     </Link>
                   ) : (
-                    <span className="text-xs text-slate-500">{o.rejectionReason ?? o.cancelReason ?? '—'}</span>
+                    <span className="text-xs text-faint">{o.rejectionReason ?? o.cancelReason ?? '—'}</span>
                   ),
               },
             ]}

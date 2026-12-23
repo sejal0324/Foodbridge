@@ -60,17 +60,17 @@ function ItemRow({ item, role }: { item: Obj; role: Role }) {
     <li className="flex flex-wrap items-center justify-between gap-2 py-2">
       <div className="min-w-0">
         {link ? (
-          <Link to={link} className="inline-flex items-center gap-1 text-sm font-medium text-white hover:underline">
+          <Link to={link} className="inline-flex items-center gap-1 text-sm font-medium text-ink hover:underline">
             {title}
-            <ArrowUpRight className="size-3.5 text-slate-500" aria-hidden="true" />
+            <ArrowUpRight className="size-3.5 text-faint" aria-hidden="true" />
           </Link>
         ) : (
-          <p className="text-sm font-medium text-white">{title}</p>
+          <p className="text-sm font-medium text-ink">{title}</p>
         )}
-        {typeof item.explanation === 'string' ? <p className="mt-0.5 text-xs text-slate-400">{item.explanation}</p> : null}
+        {typeof item.explanation === 'string' ? <p className="mt-0.5 text-xs text-muted">{item.explanation}</p> : null}
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        {qty !== null && unit ? <span className="text-xs text-slate-300 tabular-nums">{formatQuantity(qty, unit)}</span> : null}
+        {qty !== null && unit ? <span className="text-xs text-ink-soft tabular-nums">{formatQuantity(qty, unit)}</span> : null}
         {typeof item.score === 'number' ? <Badge tone="info">score {Math.round(item.score)}</Badge> : null}
         {typeof item.distanceKm === 'number' ? <DistanceLabel km={item.distanceKm} source={typeof item.distanceSource === 'string' ? item.distanceSource : null} className="text-xs" /> : null}
         {typeof item.status === 'string' ? <StatusBadge status={item.status} /> : null}
@@ -80,17 +80,17 @@ function ItemRow({ item, role }: { item: Obj; role: Role }) {
 }
 
 function ListRenderer({ items, role }: { items: unknown[]; role: Role }) {
-  if (items.length === 0) return <p className="text-sm text-slate-400">No items.</p>;
-  if (!items.every(isObj)) return <p className="text-sm text-slate-300">{items.map(formatScalar).join(', ')}</p>;
+  if (items.length === 0) return <p className="text-sm text-muted">No items.</p>;
+  if (!items.every(isObj)) return <p className="text-sm text-ink-soft">{items.map(formatScalar).join(', ')}</p>;
   const shown = items.slice(0, 8);
   return (
     <div>
-      <ul className="divide-y divide-white/5">
+      <ul className="divide-y divide-line">
         {shown.map((it, i) => (
           <ItemRow key={typeof it.id === 'string' ? it.id : i} item={it} role={role} />
         ))}
       </ul>
-      {items.length > shown.length ? <p className="pt-1 text-xs text-slate-500">+{items.length - shown.length} more</p> : null}
+      {items.length > shown.length ? <p className="pt-1 text-xs text-faint">+{items.length - shown.length} more</p> : null}
     </div>
   );
 }
@@ -101,8 +101,8 @@ function KeyValueRenderer({ data, role, depth }: { data: Obj; role: Role; depth:
     <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
       {entries.map(([k, v]) => (
         <div key={k} className={Array.isArray(v) || (isObj(v) && depth < 1) ? 'sm:col-span-2' : undefined}>
-          <dt className="text-xs text-slate-400">{humanize(k.replace(/([a-z])([A-Z])/g, '$1_$2'))}</dt>
-          <dd className="mt-0.5 text-sm text-slate-100">{renderValue(v, role, depth + 1)}</dd>
+          <dt className="text-xs text-muted">{humanize(k.replace(/([a-z])([A-Z])/g, '$1_$2'))}</dt>
+          <dd className="mt-0.5 text-sm text-ink">{renderValue(v, role, depth + 1)}</dd>
         </div>
       ))}
     </dl>
@@ -127,7 +127,7 @@ export function ResultCard({ card, role }: { card: AssistantCard; role: Role }) 
   const link = resolveAssistantLink(card.link, role);
   const data = card.data;
   let body: ReactNode;
-  if (isObj(data) && typeof data.message === 'string' && Object.keys(data).length <= 2) body = <p className="text-sm text-slate-300">{data.message}</p>;
+  if (isObj(data) && typeof data.message === 'string' && Object.keys(data).length <= 2) body = <p className="text-sm text-ink-soft">{data.message}</p>;
   else if (isObj(data) && Array.isArray(data.recommendations)) {
     body = (
       <div className="space-y-2">
@@ -135,15 +135,15 @@ export function ResultCard({ card, role }: { card: AssistantCard; role: Role }) 
         <ListRenderer items={data.recommendations} role={role} />
       </div>
     );
-  } else if (isObj(data) && data.truncated === true) body = <p className="text-sm text-slate-400">The result was too large to show here. Open the page for the full list.</p>;
+  } else if (isObj(data) && data.truncated === true) body = <p className="text-sm text-muted">The result was too large to show here. Open the page for the full list.</p>;
   else body = renderValue(data, role, 0);
 
   return (
-    <section className="rounded-xl border border-white/10 bg-surface-raised/60 p-4" aria-label={card.title}>
+    <section className="rounded-xl border border-line bg-surface-raised p-4" aria-label={card.title}>
       <div className="mb-2 flex items-center justify-between gap-2">
-        <h4 className="text-xs font-semibold tracking-wide text-slate-400 uppercase">{card.title}</h4>
+        <h4 className="text-xs font-semibold text-muted">{card.title}</h4>
         {link ? (
-          <Link to={link} className="inline-flex items-center gap-1 text-xs font-medium text-brand-300 hover:underline">
+          <Link to={link} className="inline-flex items-center gap-1 text-xs font-medium text-brand-text hover:underline">
             Open <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </Link>
         ) : null}

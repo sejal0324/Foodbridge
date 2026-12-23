@@ -67,7 +67,7 @@ export default function MarketplacePage() {
         title="Marketplace"
         description="Surplus food listed by verified donors. Request what you can collect before the pickup deadline; you pay a service fee only for food actually handed over."
         actions={
-          <div className="flex rounded-lg border border-white/10 p-0.5" role="group" aria-label="View">
+          <div className="flex rounded-lg border border-line p-0.5" role="group" aria-label="View">
             <Button size="sm" variant={f.view === 'list' ? 'secondary' : 'ghost'} aria-pressed={f.view === 'list'} leftIcon={<List className="size-4" aria-hidden="true" />} onClick={() => f.set({ view: null }, false)}>
               List
             </Button>
@@ -127,7 +127,7 @@ export default function MarketplacePage() {
           >
             {(data) => (
               <>
-                <p className="mb-3 text-sm text-slate-400" aria-live="polite">
+                <p className="mb-3 text-sm text-muted" aria-live="polite">
                   {formatNumber(data.meta.total)} donation{data.meta.total === 1 ? '' : 's'} available
                 </p>
                 <ul className={cn('grid gap-3 lg:grid-cols-2', query.isPlaceholderData && 'opacity-60')}>
@@ -240,15 +240,15 @@ function MarketplaceMap({
           {() => (
             <ol className="grid gap-2 sm:grid-cols-2">
               {items.map((d, i) => (
-                <li key={d.id} className="flex items-start gap-3 rounded-lg border border-white/10 p-3">
-                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-700 text-xs font-semibold text-white" aria-hidden="true">
+                <li key={d.id} className="flex items-start gap-3 rounded-lg border border-line p-3">
+                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-700 text-xs font-semibold text-on-brand" aria-hidden="true">
                     {i + 1}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <Link to={`/ngo/marketplace/${d.id}`} className="text-sm font-medium text-white hover:underline">
+                    <Link to={`/ngo/marketplace/${d.id}`} className="text-sm font-medium text-ink hover:underline">
                       {d.foodName}
                     </Link>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-muted">
                       {d.donor.name} · {d.address}
                     </p>
                     <div className="mt-1 flex flex-wrap items-center gap-3">

@@ -42,7 +42,7 @@ export function Tabs<T extends string>({ items, value, onChange, label, classNam
   };
 
   return (
-    <div role="tablist" aria-label={label} className={cn('-mx-1 flex gap-1 overflow-x-auto border-b border-white/10 px-1', className)}>
+    <div role="tablist" aria-label={label} className={cn('-mx-1 flex gap-1 overflow-x-auto border-b border-line px-1', className)}>
       {items.map((item, i) => {
         const selected = item.value === value;
         return (
@@ -62,12 +62,12 @@ export function Tabs<T extends string>({ items, value, onChange, label, classNam
             onKeyDown={(e) => onKeyDown(e, i)}
             className={cn(
               '-mb-px flex shrink-0 items-center gap-2 border-b-2 px-3 py-2.5 text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-400 disabled:opacity-40',
-              selected ? 'border-brand-400 text-white' : 'border-transparent text-slate-400 hover:text-slate-200',
+              selected ? 'border-brand-400 text-ink' : 'border-transparent text-muted hover:text-ink',
             )}
           >
             {item.label}
             {item.count !== undefined ? (
-              <span className={cn('rounded-full px-1.5 py-px text-xs', selected ? 'bg-brand-600/30 text-brand-100' : 'bg-white/10 text-slate-300')}>{item.count}</span>
+              <span className={cn('rounded-full px-1.5 py-px text-xs', selected ? 'bg-brand-600/30 text-brand-text' : 'bg-wash-strong text-ink-soft')}>{item.count}</span>
             ) : null}
           </button>
         );

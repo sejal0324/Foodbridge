@@ -117,7 +117,7 @@ export function DonationForm({ categories, profileLocation, profileAddress, subm
             </Banner>
           ) : null}
           {category?.reviewFlagHoursAfterPreparation ? (
-            <p className="text-xs text-slate-400 sm:col-span-2">
+            <p className="text-xs text-muted sm:col-span-2">
               FoodBridge flags {category.name.toLowerCase()} for extra care when the pickup deadline is more than {category.reviewFlagHoursAfterPreparation} h after preparation.
             </p>
           ) : null}
@@ -137,8 +137,8 @@ export function DonationForm({ categories, profileLocation, profileAddress, subm
             <Input autoComplete="street-address" {...register('address')} />
           </Field>
           <div className="sm:col-span-2">
-            <p className="mb-1 text-sm font-medium text-slate-200">Pickup location</p>
-            <p className="mb-3 text-xs text-slate-400">
+            <p className="mb-1 text-sm font-medium text-ink">Pickup location</p>
+            <p className="mb-3 text-xs text-muted">
               {profileLocation
                 ? 'Defaults to your profile location (shown on the map). Search, use your current location or click the map only if the food is somewhere else.'
                 : 'Your profile has no location yet: search for the address, use your current location or click the map.'}
@@ -160,7 +160,7 @@ export function DonationForm({ categories, profileLocation, profileAddress, subm
               )}
             />
             {errors.location?.message ? (
-              <p role="alert" className="mt-1 text-xs font-medium text-red-300">
+              <p role="alert" className="mt-1 text-xs font-medium text-red-tone">
                 {errors.location.message}
               </p>
             ) : null}
@@ -171,7 +171,7 @@ export function DonationForm({ categories, profileLocation, profileAddress, subm
       <Card>
         <CardBody className="space-y-4">
           <div className="flex gap-3 rounded-xl border border-amber-400/25 bg-amber-400/[0.06] p-4">
-            <ShieldAlert className="mt-0.5 size-5 shrink-0 text-amber-300" aria-hidden="true" />
+            <ShieldAlert className="mt-0.5 size-5 shrink-0 text-amber-tone" aria-hidden="true" />
             <Checkbox
               {...register('safetyConfirmed')}
               error={errors.safetyConfirmed?.message}

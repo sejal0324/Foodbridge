@@ -70,7 +70,7 @@ export function RecommendedDonorsCard({ requestId, open }: { requestId: string; 
                   ))}
                 </div>
               )}
-              <p className="text-xs text-slate-500">Matching donors are notified automatically. Their response (offered, declined, unavailable) appears on each card.</p>
+              <p className="text-xs text-faint">Matching donors are notified automatically. Their response (offered, declined, unavailable) appears on each card.</p>
             </>
           )}
         </QueryState>

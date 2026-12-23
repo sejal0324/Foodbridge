@@ -2,7 +2,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/utils/cn';
 
 export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('rounded-2xl border border-white/10 bg-surface shadow-[var(--shadow-card)]', className)} {...props} />;
+  return <div className={cn('rounded-card border border-line bg-surface', className)} {...props} />;
 }
 
 export interface CardHeaderProps {
@@ -17,12 +17,12 @@ export interface CardHeaderProps {
 
 export function CardHeader({ title, description, actions, icon, className, as: Heading = 'h2' }: CardHeaderProps) {
   return (
-    <div className={cn('flex flex-wrap items-start justify-between gap-3 px-5 pt-5', className)}>
+    <div className={cn('flex flex-wrap items-start justify-between gap-3 px-6 pt-6', className)}>
       <div className="flex min-w-0 items-start gap-3">
-        {icon ? <div className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg bg-brand-600/15 text-brand-300">{icon}</div> : null}
+        {icon ? <div className="mt-1 shrink-0 text-brand-text">{icon}</div> : null}
         <div className="min-w-0">
-          <Heading className="text-base font-semibold text-white">{title}</Heading>
-          {description ? <p className="mt-0.5 text-sm text-slate-400">{description}</p> : null}
+          <Heading className="text-lg font-semibold tracking-tight text-ink">{title}</Heading>
+          {description ? <p className="mt-0.5 text-sm text-muted">{description}</p> : null}
         </div>
       </div>
       {actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}
@@ -31,9 +31,9 @@ export function CardHeader({ title, description, actions, icon, className, as: H
 }
 
 export function CardBody({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('p-5', className)} {...props} />;
+  return <div className={cn('p-6', className)} {...props} />;
 }
 
 export function CardFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('flex flex-wrap items-center justify-end gap-2 border-t border-white/10 px-5 py-4', className)} {...props} />;
+  return <div className={cn('flex flex-wrap items-center justify-end gap-2 border-t border-line px-6 py-4', className)} {...props} />;
 }

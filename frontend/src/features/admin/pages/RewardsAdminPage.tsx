@@ -53,18 +53,18 @@ function RulesCard() {
               <>
                 <ul className="space-y-2" aria-label="Active rules in plain language">
                   {describeRewardRules(rules).map((line) => (
-                    <li key={line.unit} className="flex items-start gap-2 text-sm text-slate-200">
-                      <Info className="mt-0.5 size-4 shrink-0 text-brand-300" aria-hidden="true" />
+                    <li key={line.unit} className="flex items-start gap-2 text-sm text-ink">
+                      <Info className="mt-0.5 size-4 shrink-0 text-brand-text" aria-hidden="true" />
                       {line.text}
                     </li>
                   ))}
                 </ul>
                 <section aria-labelledby="active-rules">
-                  <h3 id="active-rules" className="mb-2 text-sm font-semibold text-white">
+                  <h3 id="active-rules" className="mb-2 text-sm font-semibold text-ink">
                     Active rules
                   </h3>
                   {active.length === 0 ? (
-                    <p className="text-sm text-slate-400">No active rules.</p>
+                    <p className="text-sm text-muted">No active rules.</p>
                   ) : (
                     <DataTable
                       caption="Active reward rules"
@@ -72,10 +72,10 @@ function RulesCard() {
                       rowKey={(r) => r.id}
                       columns={[
                         { key: 'unit', header: 'Unit', cell: (r) => UNIT_LABELS[r.unit] },
-                        { key: 'rule', header: 'Rule', cell: (r) => <span className="text-white">{ruleText(r)}</span> },
+                        { key: 'rule', header: 'Rule', cell: (r) => <span className="text-ink">{ruleText(r)}</span> },
                         { key: 'basis', header: 'Basis', cell: (r) => <Badge tone="neutral">{r.basis === 'PER_UNIT' ? 'Per unit' : 'Per order'}</Badge> },
-                        { key: 'since', header: 'Since', cell: (r) => <span className="text-xs text-slate-400">{formatDate(r.effectiveFrom)}</span> },
-                        { key: 'desc', header: 'Description', cell: (r) => <span className="text-xs text-slate-400">{r.description ?? '—'}</span>, hideOnMobile: true },
+                        { key: 'since', header: 'Since', cell: (r) => <span className="text-xs text-muted">{formatDate(r.effectiveFrom)}</span> },
+                        { key: 'desc', header: 'Description', cell: (r) => <span className="text-xs text-muted">{r.description ?? '—'}</span>, hideOnMobile: true },
                         {
                           key: 'actions',
                           header: <span className="sr-only">Actions</span>,
@@ -91,7 +91,7 @@ function RulesCard() {
                 </section>
                 {history.length > 0 ? (
                   <details className="group">
-                    <summary className="cursor-pointer text-sm font-medium text-slate-300 hover:text-white">Rule history ({history.length} earlier versions)</summary>
+                    <summary className="cursor-pointer text-sm font-medium text-ink-soft hover:text-ink">Rule history ({history.length} earlier versions)</summary>
                     <DataTable
                       className="mt-3"
                       caption="Reward rule history"
@@ -100,8 +100,8 @@ function RulesCard() {
                       columns={[
                         { key: 'unit', header: 'Unit', cell: (r) => UNIT_LABELS[r.unit] },
                         { key: 'rule', header: 'Rule', cell: (r) => ruleText(r) },
-                        { key: 'from', header: 'From', cell: (r) => <span className="text-xs text-slate-400">{formatDate(r.effectiveFrom)}</span> },
-                        { key: 'to', header: 'Until', cell: (r) => <span className="text-xs text-slate-400">{formatDate(r.effectiveTo)}</span> },
+                        { key: 'from', header: 'From', cell: (r) => <span className="text-xs text-muted">{formatDate(r.effectiveFrom)}</span> },
+                        { key: 'to', header: 'Until', cell: (r) => <span className="text-xs text-muted">{formatDate(r.effectiveTo)}</span> },
                       ]}
                     />
                   </details>
@@ -131,7 +131,7 @@ function RulesCard() {
             : undefined
         }
       >
-        <p className="text-sm text-slate-300">Future handovers stop earning points from this rule. Points already credited are not changed. The rule stays in the history.</p>
+        <p className="text-sm text-ink-soft">Future handovers stop earning points from this rule. Points already credited are not changed. The rule stays in the history.</p>
       </ConfirmDialog>
     </Card>
   );
@@ -217,7 +217,7 @@ function RuleForm() {
         loading={upsert.isPending}
         onConfirm={save}
       >
-        <p className="text-sm text-slate-300">It applies to handovers confirmed from now on. The change is recorded in the audit log.</p>
+        <p className="text-sm text-ink-soft">It applies to handovers confirmed from now on. The change is recorded in the audit log.</p>
       </ConfirmDialog>
     </Card>
   );
@@ -290,7 +290,7 @@ function AdjustmentForm() {
         loading={adjust.isPending}
         onConfirm={save}
       >
-        <p className="text-sm text-slate-300">A new ledger row is added with your reason. It cannot be edited later; record a further adjustment to correct it.</p>
+        <p className="text-sm text-ink-soft">A new ledger row is added with your reason. It cannot be edited later; record a further adjustment to correct it.</p>
       </ConfirmDialog>
     </Card>
   );
@@ -327,7 +327,7 @@ function LeaderboardCard() {
               rowKey={(r) => `${r.rank}-${r.donorName}`}
               columns={[
                 { key: 'rank', header: 'Rank', cell: (r) => <span className="tabular-nums">#{r.rank}</span> },
-                { key: 'donor', header: 'Donor', cell: (r) => <span className="font-medium text-white">{r.donorName}</span> },
+                { key: 'donor', header: 'Donor', cell: (r) => <span className="font-medium text-ink">{r.donorName}</span> },
                 { key: 'points', header: 'Points', align: 'right', cell: (r) => formatNumber(r.points) },
                 { key: 'meals', header: 'Meals redistributed', align: 'right', cell: (r) => formatNumber(r.mealsRedistributed) },
               ]}

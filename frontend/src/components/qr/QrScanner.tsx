@@ -70,11 +70,11 @@ export function QrScanner({ onResult, busy, manualLabel = 'Pass code', manualHin
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-3">
-        <div className="relative aspect-square w-full max-w-xs self-center overflow-hidden rounded-2xl border border-white/10 bg-black/40">
+        <div className="relative aspect-square w-full max-w-xs self-center overflow-hidden rounded-2xl border border-line bg-wash-strong">
           <video ref={videoRef} className={camera === 'scanning' ? 'h-full w-full object-cover' : 'hidden'} muted playsInline aria-label="Camera preview for scanning the pickup QR code" />
           {camera !== 'scanning' ? (
-            <div className="absolute inset-0 grid place-items-center p-6 text-center text-sm text-slate-400">
-              {camera === 'starting' ? 'Starting camera…' : <Camera className="size-10 text-slate-600" aria-hidden="true" />}
+            <div className="absolute inset-0 grid place-items-center p-6 text-center text-sm text-muted">
+              {camera === 'starting' ? 'Starting camera…' : <Camera className="size-10 text-faint" aria-hidden="true" />}
             </div>
           ) : (
             <div className="pointer-events-none absolute inset-8 rounded-xl border-2 border-brand-400/80" aria-hidden="true" />
@@ -99,21 +99,21 @@ export function QrScanner({ onResult, busy, manualLabel = 'Pass code', manualHin
           )}
         </div>
         {message[camera] ? (
-          <p role="alert" className="text-center text-sm text-amber-300">
+          <p role="alert" className="text-center text-sm text-amber-tone">
             {message[camera]}
           </p>
         ) : null}
       </div>
 
       <form
-        className="flex flex-col gap-3 border-t border-white/10 pt-5"
+        className="flex flex-col gap-3 border-t border-line pt-5"
         onSubmit={(e) => {
           e.preventDefault();
           const text = manual.trim();
           if (text) onResultRef.current(text);
         }}
       >
-        <div className="flex items-center gap-2 text-sm font-medium text-slate-300">
+        <div className="flex items-center gap-2 text-sm font-medium text-ink-soft">
           <Keyboard className="size-4" aria-hidden="true" /> No camera? Enter the code
         </div>
         <Field label={manualLabel} hint={manualHint}>

@@ -30,14 +30,14 @@ export function AvailabilityCard({ availability }: { availability: AvailabilityS
     <Card>
       <CardHeader title="Opening hours" description="Used to match NGO requests to times you can hand over food (IST)." icon={<CalendarClock className="size-4" aria-hidden="true" />} />
       <CardBody className="space-y-4">
-        <ul className="divide-y divide-white/5">
+        <ul className="divide-y divide-line">
           {[1, 2, 3, 4, 5, 6, 7].map((day) => {
             const daySlots = slots.filter((s) => s.isoDayOfWeek === day);
             return (
               <li key={day} className="flex flex-wrap items-start gap-3 py-3">
-                <p className="w-28 pt-2 text-sm font-medium text-slate-200">{ISO_DAY_LABELS[day]}</p>
+                <p className="w-28 pt-2 text-sm font-medium text-ink">{ISO_DAY_LABELS[day]}</p>
                 <div className="flex flex-1 flex-col gap-2">
-                  {daySlots.length === 0 ? <p className="pt-2 text-sm text-slate-500">Closed</p> : null}
+                  {daySlots.length === 0 ? <p className="pt-2 text-sm text-faint">Closed</p> : null}
                   {daySlots.map((s) => {
                     const bad = invalid.includes(s);
                     return (
@@ -50,7 +50,7 @@ export function AvailabilityCard({ availability }: { availability: AvailabilityS
                           className="w-32"
                           onChange={(e) => change(slots.map((x) => (x.key === s.key ? { ...x, opensAt: e.target.value } : x)))}
                         />
-                        <span className="text-slate-500">to</span>
+                        <span className="text-faint">to</span>
                         <Input
                           type="time"
                           value={s.closesAt}

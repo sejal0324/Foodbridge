@@ -88,7 +88,7 @@ function AssistanceDetail({ r, reload }: { r: AssistanceRequestDetail; reload: (
               {offers.length === 0 ? (
                 <EmptyState compact title="No offers yet" description="Recommended donors are notified automatically. Offers appear here as soon as they arrive." />
               ) : (
-                <ul className="divide-y divide-white/5">
+                <ul className="divide-y divide-line">
                   {offers.map((o) => (
                     <OfferRow key={o.id} offer={o} unit={r.unit} canAccept={canAccept} onAccept={() => setAccepting(o)} onReject={() => setRejecting(o)} />
                   ))}
@@ -108,7 +108,7 @@ function AssistanceDetail({ r, reload }: { r: AssistanceRequestDetail; reload: (
             <CardHeader title="Delivery location" as="h3" icon={<MapPin className="size-4" aria-hidden="true" />} description="N is your delivery point; D are active offers." />
             <CardBody className="space-y-3">
               <MapView ariaLabel="Delivery location and the pickup points of active offers" markers={markers} fitToContent height={240} />
-              <p className="text-sm text-slate-300">{r.address}</p>
+              <p className="text-sm text-ink-soft">{r.address}</p>
             </CardBody>
           </Card>
           <Card>
@@ -121,7 +121,7 @@ function AssistanceDetail({ r, reload }: { r: AssistanceRequestDetail; reload: (
                     term: 'Needed',
                     description: (
                       <span className="inline-flex items-center gap-1.5">
-                        <CalendarClock className="size-4 text-slate-500" aria-hidden="true" />
+                        <CalendarClock className="size-4 text-faint" aria-hidden="true" />
                         {formatWindow(r.neededFrom, r.neededUntil)}
                       </span>
                     ),
@@ -130,7 +130,7 @@ function AssistanceDetail({ r, reload }: { r: AssistanceRequestDetail; reload: (
                     term: 'People served',
                     description: (
                       <span className="inline-flex items-center gap-1.5">
-                        <Users className="size-4 text-slate-500" aria-hidden="true" />
+                        <Users className="size-4 text-faint" aria-hidden="true" />
                         {formatNumber(r.beneficiariesCount)}
                       </span>
                     ),
@@ -160,7 +160,7 @@ function OfferRow({ offer: o, unit, canAccept, onAccept, onReject }: { offer: Of
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-sm font-semibold text-white">{o.donor.name}</p>
+            <p className="text-sm font-semibold text-ink">{o.donor.name}</p>
             <StatusBadge status={o.status} />
             {o.readyNow ? (
               <Badge tone="success" title="Food already prepared: accepting reserves it immediately">
@@ -172,17 +172,17 @@ function OfferRow({ offer: o, unit, canAccept, onAccept, onReject }: { offer: Of
               </Badge>
             )}
           </div>
-          <p className="mt-0.5 text-sm text-slate-300">
+          <p className="mt-0.5 text-sm text-ink-soft">
             {o.foodName} · {DIETARY_LABELS[o.dietaryType]} · offered {formatQuantity(o.offeredQuantity, unit)}
             {o.acceptedQuantity !== null ? ` · accepted ${formatNumber(o.acceptedQuantity)}` : ''}
             {o.confirmedQuantity !== null ? ` · confirmed ${formatNumber(o.confirmedQuantity)}` : ''}
           </p>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-0.5 text-xs text-faint">
             Pickup {formatWindow(o.pickupAvailableFrom, o.pickupDeadline)} · {o.address} · {formatRelative(o.createdAt)}
           </p>
-          {o.notes ? <p className="mt-1 text-xs text-slate-400">Donor’s note: {o.notes}</p> : null}
-          {o.rejectionReason ? <p className="mt-1 text-xs text-slate-400">Your reason: {o.rejectionReason}</p> : null}
-          {o.cancelReason ? <p className="mt-1 text-xs text-slate-400">Withdrawn by the donor: {o.cancelReason}</p> : null}
+          {o.notes ? <p className="mt-1 text-xs text-muted">Donor’s note: {o.notes}</p> : null}
+          {o.rejectionReason ? <p className="mt-1 text-xs text-muted">Your reason: {o.rejectionReason}</p> : null}
+          {o.cancelReason ? <p className="mt-1 text-xs text-muted">Withdrawn by the donor: {o.cancelReason}</p> : null}
         </div>
         <div className="flex flex-wrap gap-2">
           {o.status === 'PROPOSED' && canAccept ? (

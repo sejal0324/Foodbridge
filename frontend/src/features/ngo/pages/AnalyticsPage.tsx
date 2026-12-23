@@ -37,52 +37,52 @@ export default function AnalyticsPage() {
           {a ? (
             <>
               <div className="grid gap-6 lg:grid-cols-2">
-                <div className="rounded-2xl border border-white/10 bg-surface p-5">
+                <div className="rounded-2xl border border-line bg-surface p-5">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="text-base font-semibold text-white">Collection success rate</h3>
-                    <p className="text-2xl font-semibold text-white tabular-nums">{a.successfulCollectionRate === null ? '—' : `${formatNumber(a.successfulCollectionRate)}%`}</p>
+                    <h3 className="text-base font-semibold text-ink">Collection success rate</h3>
+                    <p className="text-2xl font-semibold text-ink tabular-nums">{a.successfulCollectionRate === null ? '—' : `${formatNumber(a.successfulCollectionRate)}%`}</p>
                   </div>
                   {a.successfulCollectionRate === null ? (
-                    <p className="mt-2 text-sm text-slate-400">No completed, cancelled or expired collections yet, so there is no rate to show.</p>
+                    <p className="mt-2 text-sm text-muted">No completed, cancelled or expired collections yet, so there is no rate to show.</p>
                   ) : (
                     <ProgressBar className="mt-3" value={Math.round(a.successfulCollectionRate)} max={100} label="Collection success rate" />
                   )}
                   <dl className="mt-3 grid grid-cols-3 gap-2 text-sm">
                     <div>
-                      <dt className="flex items-center gap-1 text-slate-400">
+                      <dt className="flex items-center gap-1 text-muted">
                         <CheckCircle2 className="size-3.5" aria-hidden="true" /> Completed
                       </dt>
-                      <dd className="font-semibold text-white tabular-nums">{formatNumber(a.totals.completedCollections)}</dd>
+                      <dd className="font-semibold text-ink tabular-nums">{formatNumber(a.totals.completedCollections)}</dd>
                     </div>
                     <div>
-                      <dt className="flex items-center gap-1 text-slate-400">
+                      <dt className="flex items-center gap-1 text-muted">
                         <XCircle className="size-3.5" aria-hidden="true" /> Cancelled or expired
                       </dt>
-                      <dd className="font-semibold text-white tabular-nums">{formatNumber(a.totals.failedCollections)}</dd>
+                      <dd className="font-semibold text-ink tabular-nums">{formatNumber(a.totals.failedCollections)}</dd>
                     </div>
                     <div>
-                      <dt className="text-slate-400">Active now</dt>
-                      <dd className="font-semibold text-white tabular-nums">{formatNumber(a.totals.activeCollections)}</dd>
+                      <dt className="text-muted">Active now</dt>
+                      <dd className="font-semibold text-ink tabular-nums">{formatNumber(a.totals.activeCollections)}</dd>
                     </div>
                   </dl>
                 </div>
-                <div className="rounded-2xl border border-white/10 bg-surface p-5">
-                  <h3 className="text-base font-semibold text-white">Service fees</h3>
+                <div className="rounded-2xl border border-line bg-surface p-5">
+                  <h3 className="text-base font-semibold text-ink">Service fees</h3>
                   <dl className="mt-3 grid grid-cols-3 gap-3 text-sm">
                     <div>
-                      <dt className="text-slate-400">Billed in total</dt>
-                      <dd className="text-lg font-semibold text-white tabular-nums">{formatINR(a.fees.totalBilled)}</dd>
+                      <dt className="text-muted">Billed in total</dt>
+                      <dd className="text-lg font-semibold text-ink tabular-nums">{formatINR(a.fees.totalBilled)}</dd>
                     </div>
                     <div>
-                      <dt className="text-slate-400">Outstanding</dt>
-                      <dd className="text-lg font-semibold text-white tabular-nums">{formatINR(a.fees.outstanding)}</dd>
+                      <dt className="text-muted">Outstanding</dt>
+                      <dd className="text-lg font-semibold text-ink tabular-nums">{formatINR(a.fees.outstanding)}</dd>
                     </div>
                     <div>
-                      <dt className="text-slate-400">This month</dt>
-                      <dd className="text-lg font-semibold text-white tabular-nums">{formatINR(a.fees.thisMonth)}</dd>
+                      <dt className="text-muted">This month</dt>
+                      <dd className="text-lg font-semibold text-ink tabular-nums">{formatINR(a.fees.thisMonth)}</dd>
                     </div>
                   </dl>
-                  <p className="mt-3 text-xs text-slate-500">Fees apply only to quantities confirmed by both sides at handover.</p>
+                  <p className="mt-3 text-xs text-faint">Fees apply only to quantities confirmed by both sides at handover.</p>
                 </div>
               </div>
 
@@ -130,7 +130,7 @@ export default function AnalyticsPage() {
                 {byStatus.length > 0 ? (
                   <SimpleBarChart data={byStatus} xKey="status" layout="vertical" series={[{ key: 'count', label: 'Requests', colour: SERIES_COLOURS[0] }]} valueFormatter={(v) => formatNumber(v)} />
                 ) : (
-                  <p className="text-sm text-slate-400">No assistance requests yet.</p>
+                  <p className="text-sm text-muted">No assistance requests yet.</p>
                 )}
               </ChartFrame>
             </>

@@ -34,7 +34,7 @@ export function DataTable<T>({ columns, rows, rowKey, caption, mobileTitle, clas
         <table className="w-full text-left text-sm">
           {caption ? <caption className="sr-only">{caption}</caption> : null}
           <thead>
-            <tr className="border-b border-white/10 text-xs tracking-wide text-slate-400 uppercase">
+            <tr className="border-b border-line text-xs text-muted">
               {columns.map((c) => (
                 <th key={c.key} scope="col" className={cn('px-4 py-3 font-medium', c.align === 'right' && 'text-right', c.className)}>
                   {c.header}
@@ -42,11 +42,11 @@ export function DataTable<T>({ columns, rows, rowKey, caption, mobileTitle, clas
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/5">
+          <tbody className="divide-y divide-line">
             {rows.map((row) => (
-              <tr key={rowKey(row)} className="transition-colors hover:bg-white/[0.02]">
+              <tr key={rowKey(row)} className="transition-colors hover:bg-wash">
                 {columns.map((c) => (
-                  <td key={c.key} className={cn('px-4 py-3 align-middle text-slate-200', c.align === 'right' && 'text-right tabular-nums', c.className)}>
+                  <td key={c.key} className={cn('px-4 py-3 align-middle text-ink', c.align === 'right' && 'text-right tabular-nums', c.className)}>
                     {c.cell(row)}
                   </td>
                 ))}
@@ -57,15 +57,15 @@ export function DataTable<T>({ columns, rows, rowKey, caption, mobileTitle, clas
       </div>
       <ul className="flex flex-col gap-3 md:hidden" aria-label={caption}>
         {rows.map((row) => (
-          <li key={rowKey(row)} className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
-            <div className="mb-2 text-sm font-medium text-white">{mobileTitle ? mobileTitle(row) : first?.cell(row)}</div>
+          <li key={rowKey(row)} className="rounded-xl border border-line bg-wash p-4">
+            <div className="mb-2 text-sm font-medium text-ink">{mobileTitle ? mobileTitle(row) : first?.cell(row)}</div>
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
               {rest
                 .filter((c) => !c.hideOnMobile)
                 .map((c) => (
                   <div key={c.key} className="contents">
-                    <dt className="text-slate-400">{c.header}</dt>
-                    <dd className="min-w-0 text-right text-slate-200">{c.cell(row)}</dd>
+                    <dt className="text-muted">{c.header}</dt>
+                    <dd className="min-w-0 text-right text-ink">{c.cell(row)}</dd>
                   </div>
                 ))}
             </dl>

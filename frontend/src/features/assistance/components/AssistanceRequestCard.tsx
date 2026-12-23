@@ -14,11 +14,11 @@ export function UrgencyBadge({ urgency }: { urgency: Urgency }) {
 /** Summary card of an NGO assistance request (shared by donor and NGO areas). */
 export function AssistanceRequestCard({ request, to, actions }: { request: AssistanceRequest; to: string; actions?: ReactNode }) {
   return (
-    <article className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
+    <article className="rounded-xl border border-line bg-wash p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-sm font-semibold text-white">
+            <h3 className="text-sm font-semibold text-ink">
               <Link to={to} className="hover:underline">
                 {request.ngo.name} needs {formatQuantity(request.quantityRemaining, request.unit)}
               </Link>
@@ -26,25 +26,25 @@ export function AssistanceRequestCard({ request, to, actions }: { request: Assis
             <UrgencyBadge urgency={request.urgency} />
             {request.status !== 'OPEN' ? <StatusBadge status={request.status} /> : null}
           </div>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-muted">
             {request.category.name} · {DIETARY_LABELS[request.dietaryRequirement]}
           </p>
         </div>
         {request.distanceKm !== undefined ? <DistanceLabel km={request.distanceKm} source={request.distanceSource} /> : null}
       </div>
-      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-300">
+      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-soft">
         <span className="inline-flex items-center gap-1.5">
-          <CalendarClock className="size-4 text-slate-500" aria-hidden="true" />
+          <CalendarClock className="size-4 text-faint" aria-hidden="true" />
           {formatWindow(request.neededFrom, request.neededUntil)}
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <Users className="size-4 text-slate-500" aria-hidden="true" />
+          <Users className="size-4 text-faint" aria-hidden="true" />
           {formatNumber(request.beneficiariesCount)} people
         </span>
       </div>
       <div className="mt-3">
         <ProgressBar value={request.quantityCommitted} max={request.quantityRequired} label="Share of the requirement already committed" tone="info" />
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-faint">
           {formatNumber(request.quantityCommitted)} of {formatQuantity(request.quantityRequired, request.unit)} committed by donors
         </p>
       </div>

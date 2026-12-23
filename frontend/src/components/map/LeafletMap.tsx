@@ -71,7 +71,7 @@ export default function LeafletMap({ ariaLabel, center, zoom, markers = [], path
   const initialCenter = points[0] ?? center ?? INDIA_CENTER;
   const initialZoom = points.length > 0 || center ? SINGLE_POINT_ZOOM : (zoom ?? INDIA_DEFAULT_ZOOM);
   return (
-    <div role="region" aria-label={ariaLabel} className={cn('relative overflow-hidden rounded-xl border border-white/10', onPick && 'cursor-crosshair', className)} style={{ height }}>
+    <div role="region" aria-label={ariaLabel} className={cn('relative overflow-hidden rounded-xl border border-line', onPick && 'cursor-crosshair', className)} style={{ height }}>
       <MapContainer
         center={[initialCenter.lat, initialCenter.lng]}
         zoom={initialZoom}

@@ -151,7 +151,7 @@ export function NgoDetailsCard({ profile }: { profile: NgoProfile }) {
             <StateSelect current={profile.state} {...register('state')} />
           </Field>
           <div className="sm:col-span-2">
-            <p className="mb-2 text-sm font-medium text-slate-200">NGO location</p>
+            <p className="mb-2 text-sm font-medium text-ink">NGO location</p>
             <Controller
               control={control}
               name="location"
@@ -172,7 +172,7 @@ export function NgoDetailsCard({ profile }: { profile: NgoProfile }) {
               )}
             />
             {errors.location?.message ? (
-              <p role="alert" className="mt-1 text-xs font-medium text-red-300">
+              <p role="alert" className="mt-1 text-xs font-medium text-red-tone">
                 {errors.location.message}
               </p>
             ) : null}

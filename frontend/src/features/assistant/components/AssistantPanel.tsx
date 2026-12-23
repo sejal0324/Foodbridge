@@ -124,8 +124,8 @@ export function AssistantPanel({ role }: { role: Role }) {
 
   return (
     <div className="grid min-h-[70vh] gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
-      <aside className="flex flex-col rounded-2xl border border-white/10 bg-surface" aria-label="Conversations">
-        <div className="border-b border-white/10 p-3">
+      <aside className="flex flex-col rounded-2xl border border-line bg-surface" aria-label="Conversations">
+        <div className="border-b border-line p-3">
           <Button
             variant="secondary"
             fullWidth
@@ -144,7 +144,7 @@ export function AssistantPanel({ role }: { role: Role }) {
           ) : conversations.isError ? (
             <ErrorState error={conversations.error} compact onRetry={() => void conversations.refetch()} />
           ) : conversations.data.length === 0 ? (
-            <p className="p-3 text-sm text-slate-500">No conversations yet.</p>
+            <p className="p-3 text-sm text-faint">No conversations yet.</p>
           ) : (
             <ul className="space-y-1">
               {conversations.data.map((c) => (
@@ -155,11 +155,11 @@ export function AssistantPanel({ role }: { role: Role }) {
                     aria-current={c.id === activeId ? 'true' : undefined}
                     className={cn(
                       'w-full rounded-lg px-3 py-2 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-brand-400',
-                      c.id === activeId ? 'bg-brand-600/15 text-white' : 'text-slate-300 hover:bg-white/5',
+                      c.id === activeId ? 'bg-brand-600/15 text-ink' : 'text-ink-soft hover:bg-wash',
                     )}
                   >
                     <span className="block truncate">{c.title ?? 'Conversation'}</span>
-                    <span className="block text-xs text-slate-500">{formatRelative(c.updatedAt)}</span>
+                    <span className="block text-xs text-faint">{formatRelative(c.updatedAt)}</span>
                   </button>
                 </li>
               ))}
@@ -168,7 +168,7 @@ export function AssistantPanel({ role }: { role: Role }) {
         </div>
       </aside>
 
-      <section className="flex min-h-[60vh] flex-col rounded-2xl border border-white/10 bg-surface" aria-label="Assistant chat">
+      <section className="flex min-h-[60vh] flex-col rounded-2xl border border-line bg-surface" aria-label="Assistant chat">
         <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto p-4 sm:p-6" aria-live="polite" aria-busy={send.isPending}>
           {activeId && history.isPending ? <SkeletonList rows={2} /> : null}
           {activeId && history.isError ? <ErrorState error={history.error} compact onRetry={() => void history.refetch()} /> : null}
@@ -184,19 +184,19 @@ export function AssistantPanel({ role }: { role: Role }) {
           ))}
           {send.isPending ? (
             <div className="flex items-center gap-3" role="status" aria-label="Assistant is typing">
-              <span className="grid size-8 place-items-center rounded-full bg-brand-600/20 text-brand-200">
+              <span className="grid size-8 place-items-center rounded-full bg-brand-600/20 text-brand-text">
                 <Bot className="size-4" aria-hidden="true" />
               </span>
-              <span className="flex gap-1 rounded-2xl bg-white/5 px-4 py-3">
+              <span className="flex gap-1 rounded-2xl bg-wash px-4 py-3">
                 {[0, 1, 2].map((i) => (
-                  <span key={i} className="size-1.5 animate-pulse-dot rounded-full bg-slate-300" style={{ animationDelay: `${i * 0.18}s` }} />
+                  <span key={i} className="size-1.5 animate-pulse-dot rounded-full bg-faint" style={{ animationDelay: `${i * 0.18}s` }} />
                 ))}
               </span>
             </div>
           ) : null}
         </div>
 
-        <div className="border-t border-white/10 p-3 sm:p-4">
+        <div className="border-t border-line p-3 sm:p-4">
           {chips.length > 0 ? (
             <div className="mb-3 flex flex-wrap gap-2" aria-label="Suggested questions">
               {chips.map((s) => (
@@ -205,7 +205,7 @@ export function AssistantPanel({ role }: { role: Role }) {
                   type="button"
                   disabled={send.isPending}
                   onClick={() => ask(s.text, s.intent)}
-                  className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-slate-300 transition-colors hover:border-brand-400/40 hover:bg-brand-600/10 hover:text-white focus-visible:outline-2 focus-visible:outline-brand-400 disabled:opacity-50"
+                  className="rounded-full border border-line px-3 py-1.5 text-xs text-ink-soft transition-colors hover:border-brand-400/40 hover:bg-brand-600/10 hover:text-ink focus-visible:outline-2 focus-visible:outline-brand-400 disabled:opacity-50"
                 >
                   {s.text}
                 </button>
@@ -245,8 +245,8 @@ function MessageBubble({ m, role, onRetry, onActionStatus }: { m: UiMessage; rol
   if (m.role === 'user') {
     return (
       <div className="flex justify-end gap-3">
-        <p className="max-w-[85%] rounded-2xl rounded-tr-sm bg-brand-600 px-4 py-2.5 text-sm whitespace-pre-wrap text-white">{m.text}</p>
-        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white/10 text-slate-300">
+        <p className="max-w-[85%] rounded-2xl rounded-tr-sm bg-brand-600 px-4 py-2.5 text-sm whitespace-pre-wrap text-on-brand">{m.text}</p>
+        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-wash-strong text-ink-soft">
           <User className="size-4" aria-hidden="true" />
           <span className="sr-only">You</span>
         </span>
@@ -255,7 +255,7 @@ function MessageBubble({ m, role, onRetry, onActionStatus }: { m: UiMessage; rol
   }
   return (
     <div className="flex gap-3">
-      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-600/20 text-brand-200">
+      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-600/20 text-brand-text">
         <Bot className="size-4" aria-hidden="true" />
         <span className="sr-only">Assistant</span>
       </span>
@@ -275,8 +275,8 @@ function MessageBubble({ m, role, onRetry, onActionStatus }: { m: UiMessage; rol
             {m.error}
           </Banner>
         ) : (
-          <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-white/5 px-4 py-2.5">
-            <p className="text-sm whitespace-pre-wrap text-slate-100">{m.text}</p>
+          <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-wash px-4 py-2.5">
+            <p className="text-sm whitespace-pre-wrap text-ink">{m.text}</p>
             {m.mode ? (
               <Badge tone={MODE_LABEL[m.mode].tone} className="mt-2">
                 {MODE_LABEL[m.mode].label}
@@ -284,7 +284,7 @@ function MessageBubble({ m, role, onRetry, onActionStatus }: { m: UiMessage; rol
             ) : null}
           </div>
         )}
-        {m.error && m.text ? <p className="text-xs text-amber-300">{m.error}</p> : null}
+        {m.error && m.text ? <p className="text-xs text-amber-tone">{m.error}</p> : null}
         {m.cards?.map((c, i) => (
           <ResultCard key={`${c.tool}-${i}`} card={c} role={role} />
         ))}

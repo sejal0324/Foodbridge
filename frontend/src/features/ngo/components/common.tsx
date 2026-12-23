@@ -8,7 +8,7 @@ import { formatNumber, formatQuantity } from '@/utils/format';
 
 export function SectionLink({ to, children }: { to: string; children: ReactNode }) {
   return (
-    <Link to={to} className="inline-flex items-center gap-1 text-sm font-medium text-brand-300 hover:underline">
+    <Link to={to} className="inline-flex items-center gap-1 text-sm font-medium text-brand-text hover:underline">
       {children} <ArrowRight className="size-3.5" aria-hidden="true" />
     </Link>
   );
@@ -20,15 +20,15 @@ export function AssistanceProgress({ request: r, compact }: { request: Pick<Assi
     <div className={cn('space-y-2', compact && 'space-y-1.5')}>
       <div>
         <ProgressBar value={r.quantityCommitted} max={r.quantityRequired} label="Committed by donors" tone="info" />
-        <p className="mt-1 text-xs text-slate-400">
-          <span className="text-slate-200">{formatNumber(r.quantityCommitted)}</span> of {formatQuantity(r.quantityRequired, r.unit)} committed
+        <p className="mt-1 text-xs text-muted">
+          <span className="text-ink">{formatNumber(r.quantityCommitted)}</span> of {formatQuantity(r.quantityRequired, r.unit)} committed
           {r.quantityRemaining > 0 ? ` · ${formatQuantity(r.quantityRemaining, r.unit)} still needed` : ' · fully covered'}
         </p>
       </div>
       <div>
         <ProgressBar value={r.quantityReceived} max={r.quantityRequired} label="Received" />
-        <p className="mt-1 text-xs text-slate-400">
-          <span className="text-slate-200">{formatNumber(r.quantityReceived)}</span> received (delivery confirmed)
+        <p className="mt-1 text-xs text-muted">
+          <span className="text-ink">{formatNumber(r.quantityReceived)}</span> received (delivery confirmed)
         </p>
       </div>
     </div>
@@ -56,20 +56,20 @@ export function OfferTimeline({ status }: { status: string }) {
         return (
           <li key={step} className="flex items-center gap-1.5" aria-current={current ? 'step' : undefined}>
             {done ? (
-              <Check className="size-3.5 text-brand-300" aria-hidden="true" />
+              <Check className="size-3.5 text-brand-text" aria-hidden="true" />
             ) : (
-              <Circle className={cn('size-3', current ? 'fill-current text-brand-300' : 'text-slate-600')} aria-hidden="true" />
+              <Circle className={cn('size-3', current ? 'fill-current text-brand-text' : 'text-faint')} aria-hidden="true" />
             )}
-            <span className={cn('text-xs', current ? 'font-semibold text-white' : done ? 'text-slate-300' : 'text-slate-500')}>
+            <span className={cn('text-xs', current ? 'font-semibold text-ink' : done ? 'text-ink-soft' : 'text-faint')}>
               {OFFER_STEP_LABELS[step]}
               {done ? <span className="sr-only"> (done)</span> : null}
             </span>
-            {i < OFFER_STEPS.length - 1 ? <span className="h-px w-3 bg-white/15" aria-hidden="true" /> : null}
+            {i < OFFER_STEPS.length - 1 ? <span className="h-px w-3 bg-wash-strong" aria-hidden="true" /> : null}
           </li>
         );
       })}
       {stopped ? (
-        <li className="flex items-center gap-1 text-xs font-semibold text-red-300">
+        <li className="flex items-center gap-1 text-xs font-semibold text-red-tone">
           <CircleX className="size-3.5" aria-hidden="true" /> {status.charAt(0) + status.slice(1).toLowerCase()}
         </li>
       ) : null}

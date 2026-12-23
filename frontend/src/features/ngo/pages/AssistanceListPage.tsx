@@ -58,15 +58,15 @@ export default function AssistanceListPage() {
               <>
                 <ul className="grid gap-3 lg:grid-cols-2">
                   {data.items.map((r) => (
-                    <li key={r.id} className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
+                    <li key={r.id} className="rounded-xl border border-line bg-wash p-4">
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <h3 className="text-sm font-semibold text-white">
+                          <h3 className="text-sm font-semibold text-ink">
                             <Link to={`/ngo/assistance/${r.id}`} className="hover:underline">
                               {formatQuantity(r.quantityRequired, r.unit)} · {r.category.name}
                             </Link>
                           </h3>
-                          <p className="mt-0.5 text-xs text-slate-400">
+                          <p className="mt-0.5 text-xs text-muted">
                             {DIETARY_LABELS[r.dietaryRequirement]} · created {formatRelative(r.createdAt)}
                           </p>
                         </div>
@@ -75,13 +75,13 @@ export default function AssistanceListPage() {
                           <StatusBadge status={r.status} />
                         </div>
                       </div>
-                      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-300">
+                      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-soft">
                         <span className="inline-flex items-center gap-1.5">
-                          <CalendarClock className="size-4 text-slate-500" aria-hidden="true" />
+                          <CalendarClock className="size-4 text-faint" aria-hidden="true" />
                           {formatWindow(r.neededFrom, r.neededUntil)}
                         </span>
                         <span className="inline-flex items-center gap-1.5">
-                          <Users className="size-4 text-slate-500" aria-hidden="true" />
+                          <Users className="size-4 text-faint" aria-hidden="true" />
                           {formatNumber(r.beneficiariesCount)} people
                         </span>
                       </div>

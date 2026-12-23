@@ -13,14 +13,14 @@ export function MatchingPerformancePanel({ data }: { data: MatchingPerformance }
     <div>
       <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {items.map((i) => (
-          <div key={i.label} className="rounded-xl border border-white/10 p-4">
-            <dt className="text-sm text-slate-400">{i.label}</dt>
-            <dd className="mt-1 text-xl font-semibold text-white tabular-nums">{i.value}</dd>
-            <dd className="mt-0.5 text-xs text-slate-400">{i.hint}</dd>
+          <div key={i.label} className="rounded-xl border border-line p-4">
+            <dt className="text-sm text-muted">{i.label}</dt>
+            <dd className="mt-1 text-xl font-semibold text-ink tabular-nums">{i.value}</dd>
+            <dd className="mt-0.5 text-xs text-muted">{i.hint}</dd>
           </div>
         ))}
       </dl>
-      <p className="mt-3 text-xs text-slate-500">
+      <p className="mt-3 text-xs text-faint">
         {formatNumber(data.negativeResponses)} declined or unavailable responses. Matching ranks eligible partners with configurable weights (see Settings); it is deterministic and does not learn from
         data.
       </p>

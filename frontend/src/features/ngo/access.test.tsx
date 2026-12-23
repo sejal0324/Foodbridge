@@ -8,7 +8,7 @@ import { isNgoOwner, isRepresentativeOnly } from './access';
 import NgoRoutes from './routes';
 import { ngoOwner, representativeOnly } from './testing';
 
-const labels = (user: typeof ngoOwner) => visibleNavSections(NGO_NAV, user).flatMap((s) => s.items.map((i) => i.label));
+const labels = (user: typeof ngoOwner) => visibleNavSections(NGO_NAV, user).flatMap((s) => s.items.flatMap((i) => [i.label, ...(i.tabs ?? []).map((t) => t.label)]));
 
 function Where() {
   return <p data-testid="where">{useLocation().pathname}</p>;
@@ -58,14 +58,13 @@ describe('NGO user kinds', () => {
   it('shows owners the whole NGO navigation', () => {
     const owner = labels(ngoOwner);
     expect(owner).toEqual(
-      expect.arrayContaining(['Overview', 'Marketplace', 'My requests', 'Assistance requests', 'Collections', 'Pickups', 'Representatives', 'Route planning', 'Billing', 'Analytics', 'AI assistant', 'Notifications', 'Profile & settings']),
+      expect.arrayContaining(['Overview', 'Marketplace', 'My requests', 'Assistance requests', 'Collections', 'Pickups', 'Representatives', 'Route planning', 'Billing', 'Analytics', 'AI assistant']),
     );
     expect(owner).not.toContain('My pickups');
-    expect(owner).not.toContain('Account');
   });
 
   it('limits representative-only accounts to their own work', () => {
-    expect(labels(representativeOnly)).toEqual(['Overview', 'My pickups', 'AI assistant', 'Notifications', 'Account']);
+    expect(labels(representativeOnly)).toEqual(['Overview', 'My pickups', 'AI assistant']);
   });
 });
 

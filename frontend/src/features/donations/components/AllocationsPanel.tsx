@@ -19,27 +19,27 @@ export function AllocationsPanel({ donation, pickups, canAct }: { donation: Dona
         {donation.allocations.length === 0 ? (
           <EmptyState compact title="Nothing reserved yet" description="Approving a request reserves food for that NGO." />
         ) : (
-          <ul className="divide-y divide-white/5">
+          <ul className="divide-y divide-line">
             {donation.allocations.map((a) => {
               const pickup = pickupFor(a.id);
               return (
                 <li key={a.id} className="flex flex-wrap items-start justify-between gap-3 py-3 first:pt-0 last:pb-0">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="text-sm font-medium text-white">{a.ngo.name}</p>
+                      <p className="text-sm font-medium text-ink">{a.ngo.name}</p>
                       <StatusBadge status={a.status} />
                     </div>
-                    <p className="mt-0.5 text-sm text-slate-300">
+                    <p className="mt-0.5 text-sm text-ink-soft">
                       {formatQuantity(a.quantity, donation.unit)} reserved
-                      {a.handedOverQuantity !== null ? <span className="text-slate-400"> · {formatQuantity(a.handedOverQuantity, donation.unit)} handed over</span> : null}
-                      <span className="text-slate-500"> · {formatRelative(a.createdAt)}</span>
+                      {a.handedOverQuantity !== null ? <span className="text-muted"> · {formatQuantity(a.handedOverQuantity, donation.unit)} handed over</span> : null}
+                      <span className="text-faint"> · {formatRelative(a.createdAt)}</span>
                     </p>
                     {pickup ? (
-                      <Link to={`/donor/pickups/${pickup.id}`} className="mt-1 inline-flex items-center gap-1.5 text-sm text-brand-300 hover:underline">
+                      <Link to={`/donor/pickups/${pickup.id}`} className="mt-1 inline-flex items-center gap-1.5 text-sm text-brand-text hover:underline">
                         <Truck className="size-3.5" aria-hidden="true" /> Pickup by {pickup.representative.name} · <StatusBadge status={pickup.status} />
                       </Link>
                     ) : a.status === 'RESERVED' ? (
-                      <p className="mt-1 text-xs text-slate-500">Waiting for the NGO to assign a representative.</p>
+                      <p className="mt-1 text-xs text-faint">Waiting for the NGO to assign a representative.</p>
                     ) : null}
                   </div>
                   {canAct && CANCELLABLE.includes(a.status) ? (

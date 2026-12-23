@@ -24,22 +24,22 @@ export function Field({ label, children, error, hint, required = false, id, clas
   return (
     <FieldContext.Provider value={{ id: controlId, describedBy: cn(hintId, errorId) || undefined, invalid: Boolean(error), required }}>
       <div className={cn('flex flex-col gap-1.5', className)}>
-        <label htmlFor={controlId} className={cn('text-sm font-medium text-slate-200', hideLabel && 'sr-only')}>
+        <label htmlFor={controlId} className={cn('text-sm font-medium text-ink', hideLabel && 'sr-only')}>
           {label}
           {required ? (
-            <span className="ml-0.5 text-red-300" aria-hidden="true">
+            <span className="ml-0.5 text-red-tone" aria-hidden="true">
               *
             </span>
           ) : null}
         </label>
         {children}
         {hint && !error ? (
-          <p id={hintId} className="text-xs text-slate-400">
+          <p id={hintId} className="text-xs text-muted">
             {hint}
           </p>
         ) : null}
         {error ? (
-          <p id={errorId} className="text-xs font-medium text-red-300" role="alert">
+          <p id={errorId} className="text-xs font-medium text-red-tone" role="alert">
             {error}
           </p>
         ) : null}
@@ -52,11 +52,11 @@ export function Field({ label, children, error, hint, required = false, id, clas
 export function FieldSet({ legend, children, error, hint, className }: { legend: ReactNode; children: ReactNode; error?: string; hint?: ReactNode; className?: string }) {
   return (
     <fieldset className={cn('flex flex-col gap-2', className)}>
-      <legend className="mb-1 text-sm font-medium text-slate-200">{legend}</legend>
+      <legend className="mb-1 text-sm font-medium text-ink">{legend}</legend>
       {children}
-      {hint && !error ? <p className="text-xs text-slate-400">{hint}</p> : null}
+      {hint && !error ? <p className="text-xs text-muted">{hint}</p> : null}
       {error ? (
-        <p className="text-xs font-medium text-red-300" role="alert">
+        <p className="text-xs font-medium text-red-tone" role="alert">
           {error}
         </p>
       ) : null}

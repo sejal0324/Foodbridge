@@ -43,7 +43,7 @@ export default function DonationDetailPage() {
           <>
             <StatusBadge status={d.status} />
             <QuantityBadge quantity={d.availableQuantity} unit={d.unit} />
-            <span className="text-xs text-slate-400">available of {formatQuantity(d.quantity, d.unit)}</span>
+            <span className="text-xs text-muted">available of {formatQuantity(d.quantity, d.unit)}</span>
             {open ? <Countdown to={d.pickupDeadline} /> : null}
           </>
         }
@@ -115,12 +115,12 @@ function SummaryCard({ d }: { d: DonationDetail }) {
       <CardHeader title="Details" as="h3" />
       <CardBody className="space-y-5">
         <div>
-          <div className="mb-2 flex justify-between text-xs text-slate-400">
+          <div className="mb-2 flex justify-between text-xs text-muted">
             <span>{formatQuantity(d.reservedQuantity, d.unit)} reserved</span>
             <span>{formatQuantity(d.availableQuantity, d.unit)} available</span>
           </div>
           <ProgressBar value={d.reservedQuantity} max={d.quantity} label="Share of the donation reserved" />
-          {d.expiredQuantity > 0 ? <p className="mt-1 text-xs text-slate-500">{formatQuantity(d.expiredQuantity, d.unit)} expired unclaimed</p> : null}
+          {d.expiredQuantity > 0 ? <p className="mt-1 text-xs text-faint">{formatQuantity(d.expiredQuantity, d.unit)} expired unclaimed</p> : null}
         </div>
         <DescriptionList
           columns={1}

@@ -24,17 +24,17 @@ export default function DonorAnalyticsPage() {
           </div>
           {a ? (
             <>
-              <div className="rounded-2xl border border-white/10 bg-surface p-5">
+              <div className="rounded-2xl border border-line bg-surface p-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-base font-semibold text-white">Collection completion rate</h3>
-                  <p className="text-2xl font-semibold text-white tabular-nums">{a.completionRate === null ? '—' : formatPercent(a.completionRate)}</p>
+                  <h3 className="text-base font-semibold text-ink">Collection completion rate</h3>
+                  <p className="text-2xl font-semibold text-ink tabular-nums">{a.completionRate === null ? '—' : formatPercent(a.completionRate)}</p>
                 </div>
                 {a.completionRate === null ? (
-                  <p className="mt-2 text-sm text-slate-400">No completed or failed collections yet, so there is no rate to show.</p>
+                  <p className="mt-2 text-sm text-muted">No completed or failed collections yet, so there is no rate to show.</p>
                 ) : (
                   <ProgressBar className="mt-3" value={Math.round(a.completionRate * 100)} max={100} label="Completion rate" />
                 )}
-                <p className="mt-2 text-xs text-slate-500">
+                <p className="mt-2 text-xs text-faint">
                   {formatNumber(a.totals.donations)} donations listed · {formatNumber(a.totals.mealsListed)} meals listed · {formatNumber(a.totals.openDonations)} open now
                 </p>
               </div>
@@ -84,7 +84,7 @@ export default function DonorAnalyticsPage() {
                 {a.categories.length > 0 ? (
                   <SimpleBarChart data={a.categories} xKey="category" layout="vertical" series={[{ key: 'quantity', label: 'Quantity', colour: SERIES_COLOURS[0] }]} valueFormatter={(v) => formatNumber(v)} />
                 ) : (
-                  <p className="text-sm text-slate-400">No donations yet.</p>
+                  <p className="text-sm text-muted">No donations yet.</p>
                 )}
               </ChartFrame>
             </>

@@ -12,24 +12,24 @@ import { LivenessBadge } from './LivenessBadge';
 /** ETA / distance text. Straight-line distances and missing ETAs are labelled, never invented. */
 export function EtaSummary({ session, stale }: { session: TrackingSessionView; stale: boolean }) {
   const eta = session.eta;
-  if (!eta) return <p className="text-sm text-slate-400">ETA unavailable — no position or destination yet.</p>;
+  if (!eta) return <p className="text-sm text-muted">ETA unavailable — no position or destination yet.</p>;
   const road = eta.source === 'ROAD_GOOGLE_ROUTES';
   return (
     <div className="space-y-1 text-sm">
-      <p className="text-slate-200">
+      <p className="text-ink">
         {eta.etaSeconds === null ? (
           <span>ETA unavailable</span>
         ) : (
           <span>
-            {stale ? 'Last estimated arrival' : 'Estimated arrival'} in <strong className="text-white">{formatDuration(eta.etaSeconds)}</strong>
+            {stale ? 'Last estimated arrival' : 'Estimated arrival'} in <strong className="text-ink">{formatDuration(eta.etaSeconds)}</strong>
           </span>
         )}
-        <span className="text-slate-500"> · </span>
+        <span className="text-faint"> · </span>
         <span>
-          {formatMeters(eta.remainingDistanceM)} {road ? 'by road' : <span className="text-slate-400">(straight-line estimate)</span>}
+          {formatMeters(eta.remainingDistanceM)} {road ? 'by road' : <span className="text-muted">(straight-line estimate)</span>}
         </span>
       </p>
-      <p className="text-xs text-slate-500">{eta.note}</p>
+      <p className="text-xs text-faint">{eta.note}</p>
     </div>
   );
 }
@@ -91,7 +91,7 @@ export function TrackingViewer({ sessionId, destinationLabel = 'Pickup point', f
             <MapView ariaLabel={`Map showing ${s.representativeName}'s ${live.liveness === 'LIVE' ? 'live' : 'last known'} position and the ${destinationLabel.toLowerCase()}`} markers={markers} path={pathPoints} fitToContent height={300} />
             <div className="flex flex-wrap items-start justify-between gap-4">
               <EtaSummary session={s} stale={live.liveness !== 'LIVE'} />
-              <div className="text-right text-xs text-slate-500">
+              <div className="text-right text-xs text-faint">
                 {s.lastPosition ? <p>Last update {formatTime(s.lastPosition.recordedAt)}</p> : <p>No position received yet</p>}
                 <p className="mt-0.5 inline-flex items-center gap-1">
                   <Radio className="size-3" aria-hidden="true" /> {joined ? 'Real-time updates on' : 'Refreshing every 10 s'}

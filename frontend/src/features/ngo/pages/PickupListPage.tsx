@@ -78,7 +78,7 @@ function NgoPickupTable({ rows }: { rows: Pickup[] }) {
           key: 'food',
           header: 'Food',
           cell: (r) => (
-            <Link to={`/ngo/pickups/${r.id}`} className="font-medium text-white hover:underline">
+            <Link to={`/ngo/pickups/${r.id}`} className="font-medium text-ink hover:underline">
               {r.donation.foodName}
             </Link>
           ),
@@ -90,7 +90,7 @@ function NgoPickupTable({ rows }: { rows: Pickup[] }) {
           cell: (r) => (
             <div>
               <p>{r.donor.name}</p>
-              <p className="text-xs text-slate-400">{r.donation.address}</p>
+              <p className="text-xs text-muted">{r.donation.address}</p>
             </div>
           ),
         },

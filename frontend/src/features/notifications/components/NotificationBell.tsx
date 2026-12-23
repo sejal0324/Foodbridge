@@ -22,7 +22,7 @@ export function NotificationBell({ allHref }: { allHref: string }) {
         <Button variant="ghost" size="icon" aria-label={label} {...props} className="relative">
           <Bell className="size-5" aria-hidden="true" />
           {count > 0 ? (
-            <span className="absolute top-1.5 right-1.5 grid min-w-4 place-items-center rounded-full bg-brand-500 px-1 text-[10px] leading-4 font-bold text-white tabular-nums" aria-hidden="true">
+            <span className="absolute top-1.5 right-1.5 grid min-w-4 place-items-center rounded-full bg-brand-500 px-1 text-[10px] leading-4 font-bold text-on-brand tabular-nums" aria-hidden="true">
               {count > 99 ? '99+' : count}
             </span>
           ) : null}
@@ -31,8 +31,8 @@ export function NotificationBell({ allHref }: { allHref: string }) {
     >
       {(close) => (
         <div>
-          <div className="flex items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
-            <p className="text-sm font-semibold text-white">Notifications</p>
+          <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3">
+            <p className="text-sm font-semibold text-ink">Notifications</p>
             <Button
               variant="ghost"
               size="sm"
@@ -52,7 +52,7 @@ export function NotificationBell({ allHref }: { allHref: string }) {
             ) : unread.data.items.length === 0 ? (
               <EmptyState compact title="You're all caught up" description="New alerts about requests, pickups and rewards appear here." icon={<Bell className="size-5" aria-hidden="true" />} />
             ) : (
-              <ul className="divide-y divide-white/5">
+              <ul className="divide-y divide-line">
                 {unread.data.items.map((n) => (
                   <li key={n.id}>
                     <NotificationItem n={n} compact onRead={(id) => markRead.mutate(id, { onError: (e) => toast.error(e) })} onNavigate={close} />
@@ -61,8 +61,8 @@ export function NotificationBell({ allHref }: { allHref: string }) {
               </ul>
             )}
           </div>
-          <div className={cn('border-t border-white/10 px-4 py-2.5 text-center')}>
-            <Link to={allHref} onClick={close} className="text-sm font-medium text-brand-300 hover:underline">
+          <div className={cn('border-t border-line px-4 py-2.5 text-center')}>
+            <Link to={allHref} onClick={close} className="text-sm font-medium text-brand-text hover:underline">
               View all notifications
             </Link>
           </div>

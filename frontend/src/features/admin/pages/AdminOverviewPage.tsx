@@ -1,4 +1,4 @@
-import { AlertOctagon, Award, BarChart3, HandHeart, IndianRupee, Scale, ShieldCheck, Truck, Users, UtensilsCrossed, XCircle } from 'lucide-react';
+import { AlertOctagon, Award, BarChart3, ChevronDown, IndianRupee, Scale, ShieldCheck } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { ChartFrame, SERIES_COLOURS, SimpleBarChart } from '@/components/charts';
@@ -54,13 +54,11 @@ export default function AdminOverviewPage() {
             />
           </section>
 
-          <section aria-label="Platform figures" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            <StatCard label="Donors" value={formatNumber(p?.donors)} hint={p ? `${formatNumber(p.verifiedDonors)} verified` : undefined} icon={<UtensilsCrossed className="size-5" aria-hidden="true" />} loading={query.isPending} />
-            <StatCard label="NGOs" value={formatNumber(p?.ngos)} hint={p ? `${formatNumber(p.verifiedNgos)} verified` : undefined} icon={<Users className="size-5" aria-hidden="true" />} loading={query.isPending} />
-            <StatCard label="Meals redistributed" value={formatNumber(p?.mealsRedistributed)} hint="Two-way confirmed handovers (meals only)" icon={<UtensilsCrossed className="size-5" aria-hidden="true" />} loading={query.isPending} />
-            <StatCard label="Successful handovers" value={formatNumber(p?.successfulHandovers)} hint="Confirmed by both donor and NGO" icon={<Truck className="size-5" aria-hidden="true" />} loading={query.isPending} />
-            <StatCard label="Assistance requests" value={formatNumber(p?.assistanceRequests)} hint="Raised by NGOs, all time" icon={<HandHeart className="size-5" aria-hidden="true" />} loading={query.isPending} />
-            <StatCard label="Failed pickups" value={formatNumber(p?.failedPickups)} hint="No-shows and failed collections" icon={<XCircle className="size-5" aria-hidden="true" />} loading={query.isPending} />
+          <section aria-label="Platform figures" className="grid gap-x-8 gap-y-6 py-4 sm:grid-cols-2 lg:grid-cols-4">
+            <StatCard label="Meals redistributed" value={formatNumber(p?.mealsRedistributed)} hint="Two-way confirmed handovers (meals only)" loading={query.isPending} />
+            <StatCard label="Successful handovers" value={formatNumber(p?.successfulHandovers)} hint={p ? `${formatNumber(p.failedPickups)} failed pickups` : undefined} loading={query.isPending} />
+            <StatCard label="Donors" value={formatNumber(p?.donors)} hint={p ? `${formatNumber(p.verifiedDonors)} verified` : undefined} loading={query.isPending} />
+            <StatCard label="NGOs" value={formatNumber(p?.ngos)} hint={p ? `${formatNumber(p.verifiedNgos)} verified` : undefined} loading={query.isPending} />
           </section>
 
           {a ? (
@@ -110,6 +108,12 @@ export default function AdminOverviewPage() {
                 </ChartFrame>
               </div>
 
+              <details className="group">
+                <summary className="flex w-fit cursor-pointer list-none items-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm font-medium text-ink hover:bg-wash [&::-webkit-details-marker]:hidden">
+                  More figures
+                  <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <div className="mt-6 space-y-6">
               <div className="grid gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
                 <GeographicDistributionCard rows={a.geographicDistribution} />
                 <ChartFrame
@@ -134,7 +138,7 @@ export default function AdminOverviewPage() {
                       valueFormatter={(v) => formatNumber(v)}
                     />
                   ) : (
-                    <p className="text-sm text-slate-400">No donations yet.</p>
+                    <p className="text-sm text-muted">No donations yet.</p>
                   )}
                 </ChartFrame>
               </div>
@@ -155,12 +159,12 @@ export default function AdminOverviewPage() {
                   <CardBody>
                     <dl className="grid grid-cols-2 gap-4">
                       <div>
-                        <dt className="text-sm text-slate-400">Points credited</dt>
-                        <dd className="mt-1 text-2xl font-semibold text-white tabular-nums">{formatNumber(a.rewards.pointsCredited)}</dd>
+                        <dt className="text-sm text-muted">Points credited</dt>
+                        <dd className="mt-1 text-2xl font-semibold text-ink tabular-nums">{formatNumber(a.rewards.pointsCredited)}</dd>
                       </div>
                       <div>
-                        <dt className="text-sm text-slate-400">Donors rewarded</dt>
-                        <dd className="mt-1 text-2xl font-semibold text-white tabular-nums">{formatNumber(a.rewards.donorsRewarded)}</dd>
+                        <dt className="text-sm text-muted">Donors rewarded</dt>
+                        <dd className="mt-1 text-2xl font-semibold text-ink tabular-nums">{formatNumber(a.rewards.donorsRewarded)}</dd>
                       </div>
                     </dl>
                   </CardBody>
@@ -172,6 +176,8 @@ export default function AdminOverviewPage() {
                   </CardBody>
                 </Card>
               </div>
+                </div>
+              </details>
             </>
           ) : (
             <div className="grid gap-6 xl:grid-cols-2">
@@ -192,19 +198,19 @@ function QueueLink({ to, label, count, loading, icon, idle, unavailable }: { to:
       to={to}
       className={cn(
         'group rounded-2xl border bg-surface p-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400',
-        needsAttention ? 'border-amber-400/40 hover:border-amber-300/60' : 'border-white/10 hover:border-white/20',
+        needsAttention ? 'border-amber-400/40 hover:border-amber-300/60' : 'border-line hover:border-line-strong',
       )}
     >
       <div className="flex items-start justify-between gap-3">
-        <p className="text-sm text-slate-400">{label}</p>
-        <span className={needsAttention ? 'text-amber-300' : 'text-slate-500'}>{icon}</span>
+        <p className="text-sm text-muted">{label}</p>
+        <span className={needsAttention ? 'text-amber-tone' : 'text-faint'}>{icon}</span>
       </div>
       {loading ? (
         <Skeleton className="mt-3 h-8 w-16" />
       ) : (
-        <p className="mt-2 text-2xl font-semibold text-white tabular-nums">{unavailable ? '—' : formatNumber(count)}</p>
+        <p className="mt-2 text-2xl font-semibold text-ink tabular-nums">{unavailable ? '—' : formatNumber(count)}</p>
       )}
-      <p className="mt-1 text-xs text-slate-400 group-hover:text-slate-300">{unavailable ? 'Count unavailable' : needsAttention ? 'Open the queue →' : idle}</p>
+      <p className="mt-1 text-xs text-muted group-hover:text-ink-soft">{unavailable ? 'Count unavailable' : needsAttention ? 'Open the queue →' : idle}</p>
     </Link>
   );
 }
@@ -213,10 +219,10 @@ function MoneyRow({ label, value, hint }: { label: string; value: number; hint: 
   return (
     <div className="flex items-baseline justify-between gap-3">
       <div>
-        <dt className="text-sm text-slate-200">{label}</dt>
-        <dd className="text-xs text-slate-500">{hint}</dd>
+        <dt className="text-sm text-ink">{label}</dt>
+        <dd className="text-xs text-faint">{hint}</dd>
       </div>
-      <dd className="text-lg font-semibold text-white tabular-nums">{formatINR(Number(value))}</dd>
+      <dd className="text-lg font-semibold text-ink tabular-nums">{formatINR(Number(value))}</dd>
     </div>
   );
 }

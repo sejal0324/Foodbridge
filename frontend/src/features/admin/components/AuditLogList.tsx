@@ -24,37 +24,37 @@ export function AuditLogList({ entries }: { entries: AuditLogEntry[] }) {
 
   return (
     <div>
-      <div className="hidden grid-cols-[2rem_11rem_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.2fr)] gap-3 border-b border-white/10 px-3 py-2 text-xs tracking-wide text-slate-400 uppercase md:grid" aria-hidden="true">
+      <div className="hidden grid-cols-[2rem_11rem_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.2fr)] gap-3 border-b border-line px-3 py-2 text-xs text-muted md:grid" aria-hidden="true">
         <span />
         <span>Time</span>
         <span>Action</span>
         <span>Entity</span>
         <span>Actor</span>
       </div>
-      <ul className="divide-y divide-white/5" aria-label="Audit log entries">
+      <ul className="divide-y divide-line" aria-label="Audit log entries">
         {entries.map((e) => {
           const expanded = open.has(e.id);
           const panelId = `audit-${e.id}`;
           return (
-            <li key={e.id} className={cn(expanded && 'bg-white/[0.02]')}>
+            <li key={e.id} className={cn(expanded && 'bg-wash')}>
               <button
                 type="button"
                 aria-expanded={expanded}
                 aria-controls={panelId}
                 onClick={() => toggle(e.id)}
-                className="grid w-full grid-cols-[1.5rem_minmax(0,1fr)] gap-x-3 gap-y-1 px-3 py-3 text-left text-sm hover:bg-white/[0.03] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-400 md:grid-cols-[2rem_11rem_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.2fr)] md:items-center"
+                className="grid w-full grid-cols-[1.5rem_minmax(0,1fr)] gap-x-3 gap-y-1 px-3 py-3 text-left text-sm hover:bg-wash focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-400 md:grid-cols-[2rem_11rem_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.2fr)] md:items-center"
               >
-                <span className="row-span-4 text-slate-400 md:row-span-1">
+                <span className="row-span-4 text-muted md:row-span-1">
                   {expanded ? <ChevronDown className="size-4" aria-hidden="true" /> : <ChevronRight className="size-4" aria-hidden="true" />}
                   <span className="sr-only">{expanded ? 'Hide details' : 'Show details'}</span>
                 </span>
-                <span className="text-xs text-slate-400 tabular-nums">{formatDateTime(e.occurredAt)}</span>
-                <span className="font-mono text-xs break-all text-white">{e.action}</span>
-                <span className="text-xs text-slate-300">
+                <span className="text-xs text-muted tabular-nums">{formatDateTime(e.occurredAt)}</span>
+                <span className="font-mono text-xs break-all text-ink">{e.action}</span>
+                <span className="text-xs text-ink-soft">
                   {e.entityType ?? '—'} {e.entityId ? <ShortId id={e.entityId} /> : null}
                 </span>
                 <span className="flex min-w-0 flex-wrap items-center gap-1.5 text-xs">
-                  <span className="truncate text-slate-200">{e.actorEmail ?? (e.actorType === 'USER' ? 'Deleted user' : e.actorType)}</span>
+                  <span className="truncate text-ink">{e.actorEmail ?? (e.actorType === 'USER' ? 'Deleted user' : e.actorType)}</span>
                   {e.actorRole ? <Badge tone={e.actorRole === 'ADMIN' ? 'violet' : 'neutral'}>{ROLE_LABELS[e.actorRole] ?? e.actorRole}</Badge> : null}
                 </span>
               </button>

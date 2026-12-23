@@ -13,7 +13,7 @@ export default function AiPerformancePage() {
     <>
       <PageHeader title="AI performance" description="How the forecasting model, the matching engine and the insights are doing, with the limits of each stated plainly." />
       <div className="space-y-6">
-        <Banner tone="info" icon={<Scale className="size-5 text-sky-300" aria-hidden="true" />} title="Matching is not machine learning">
+        <Banner tone="info" icon={<Scale className="size-5 text-sky-tone" aria-hidden="true" />} title="Matching is not machine learning">
           Partner matching is a deterministic weighted ranking: eligible donors or NGOs are scored on eight criteria using the weights in{' '}
           <Link to="/admin/settings" className="underline">
             Settings
@@ -59,17 +59,17 @@ function Performance({ data }: { data: AiPerformance }) {
           <CardBody className="space-y-3">
             <dl className="grid grid-cols-2 gap-4">
               <div>
-                <dt className="text-sm text-slate-400">Sample size</dt>
-                <dd className="mt-1 text-2xl font-semibold text-white tabular-nums">{formatNumber(data.liveForecastAccuracy.sampleSize)}</dd>
+                <dt className="text-sm text-muted">Sample size</dt>
+                <dd className="mt-1 text-2xl font-semibold text-ink tabular-nums">{formatNumber(data.liveForecastAccuracy.sampleSize)}</dd>
               </div>
               <div>
-                <dt className="text-sm text-slate-400">Mean absolute error</dt>
-                <dd className="mt-1 text-2xl font-semibold text-white tabular-nums">{data.liveForecastAccuracy.meanAbsoluteError === null ? '—' : `${formatNumber(data.liveForecastAccuracy.meanAbsoluteError)} units`}</dd>
+                <dt className="text-sm text-muted">Mean absolute error</dt>
+                <dd className="mt-1 text-2xl font-semibold text-ink tabular-nums">{data.liveForecastAccuracy.meanAbsoluteError === null ? '—' : `${formatNumber(data.liveForecastAccuracy.meanAbsoluteError)} units`}</dd>
               </div>
             </dl>
             {data.liveForecastAccuracy.sampleSize === 0 ? <Banner tone="info">No real comparisons yet, so live accuracy is unknown. It appears once donors record actual surplus for forecast days.</Banner> : null}
             {data.liveForecastAccuracy.sampleSize > 0 && data.liveForecastAccuracy.sampleSize < 30 ? <Banner tone="warning">Fewer than 30 comparisons: treat this error as a rough indication only.</Banner> : null}
-            <p className="text-xs text-slate-400">{data.liveForecastAccuracy.note}</p>
+            <p className="text-xs text-muted">{data.liveForecastAccuracy.note}</p>
           </CardBody>
         </Card>
       </div>
@@ -83,7 +83,7 @@ function Performance({ data }: { data: AiPerformance }) {
           ))}
           {data.models.length > 0 ? (
             <section aria-labelledby="model-versions">
-              <h3 id="model-versions" className="mb-2 text-sm font-semibold text-white">
+              <h3 id="model-versions" className="mb-2 text-sm font-semibold text-ink">
                 Version history
               </h3>
               <DataTable
@@ -96,7 +96,7 @@ function Performance({ data }: { data: AiPerformance }) {
                   { key: 'algo', header: 'Algorithm', cell: (r) => r.algorithm },
                   { key: 'label', header: 'Training data', cell: (r) => <TrainingLabel label={r.trainingDataLabel} /> },
                   { key: 'active', header: 'Active', cell: (r) => (r.isActive ? <Badge tone="success">Active</Badge> : <Badge>Retired</Badge>) },
-                  { key: 'seen', header: 'First seen', cell: (r) => <span className="text-xs text-slate-400">{formatDateTime(r.firstSeenAt)}</span>, hideOnMobile: true },
+                  { key: 'seen', header: 'First seen', cell: (r) => <span className="text-xs text-muted">{formatDateTime(r.firstSeenAt)}</span>, hideOnMobile: true },
                 ]}
               />
             </section>
@@ -134,8 +134,8 @@ function ModelMetrics({ name, info }: { name: string; info: ServiceModelInfo }) 
   return (
     <section aria-label={`${humanize(name)} metrics`} className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
-        <h3 className="text-sm font-semibold text-white">{humanize(name)}</h3>
-        <span className="font-mono text-xs text-slate-400">{info.version}</span>
+        <h3 className="text-sm font-semibold text-ink">{humanize(name)}</h3>
+        <span className="font-mono text-xs text-muted">{info.version}</span>
         <Badge tone="neutral">{info.algorithm ?? 'Unknown algorithm'}</Badge>
         <TrainingLabel label={info.training_data_label} />
       </div>
@@ -169,9 +169,9 @@ function ModelMetrics({ name, info }: { name: string; info: ServiceModelInfo }) 
           ]}
         />
       ) : (
-        <p className="text-sm text-slate-400">The service did not report metrics for this model.</p>
+        <p className="text-sm text-muted">The service did not report metrics for this model.</p>
       )}
-      <p className="text-xs text-slate-500">
+      <p className="text-xs text-faint">
         {typeof m.split === 'string' ? `Evaluated on the ${m.split} split. ` : ''}
         {info.trained_at ? `Trained ${formatDateTime(info.trained_at)}. ` : ''}The baseline is the same-weekday trailing average; the model is only kept if it beats it.
       </p>

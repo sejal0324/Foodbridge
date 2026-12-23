@@ -70,9 +70,9 @@ export function AddSelfDialog({ onClose }: { onClose: () => void }) {
           <Select {...register('idDocumentType')} options={ID_OPTIONS} />
         </Field>
         <Field label="Last 4 characters of the ID" error={errors.idDocumentLast4?.message} required>
-          <Input maxLength={4} autoComplete="off" className="font-mono uppercase" {...register('idDocumentLast4')} />
+          <Input maxLength={4} autoComplete="off" className="font-mono" {...register('idDocumentLast4')} />
         </Field>
-        <p className="text-xs text-slate-400 sm:col-span-2">{LAST4_HINT}</p>
+        <p className="text-xs text-muted sm:col-span-2">{LAST4_HINT}</p>
       </form>
     </Dialog>
   );
@@ -139,9 +139,9 @@ export function InviteDialog({ onClose }: { onClose: () => void }) {
           <Select {...register('idDocumentType')} options={ID_OPTIONS} />
         </Field>
         <Field label="Last 4 characters of the ID" error={errors.idDocumentLast4?.message} required>
-          <Input maxLength={4} autoComplete="off" className="font-mono uppercase" {...register('idDocumentLast4')} />
+          <Input maxLength={4} autoComplete="off" className="font-mono" {...register('idDocumentLast4')} />
         </Field>
-        <p className="text-xs text-slate-400 sm:col-span-2">{LAST4_HINT}</p>
+        <p className="text-xs text-muted sm:col-span-2">{LAST4_HINT}</p>
       </form>
     </Dialog>
   );
@@ -190,8 +190,8 @@ function InviteResult({ rep, onClose }: { rep: RepresentativeCreated; onClose: (
             </div>
           </Field>
         ) : null}
-        <p className="flex items-center gap-2 text-sm text-slate-300">
-          <CheckCircle2 className="size-4 text-brand-300" aria-hidden="true" /> Once they accept, they appear as active and can be assigned to collections.
+        <p className="flex items-center gap-2 text-sm text-ink-soft">
+          <CheckCircle2 className="size-4 text-brand-text" aria-hidden="true" /> Once they accept, they appear as active and can be assigned to collections.
         </p>
       </div>
     </Dialog>

@@ -48,7 +48,7 @@ export function ApplicationPanel({ application, onClose, onDecided }: { applicat
           columns={1}
           items={[
             { term: 'Owner', description: application.ownerName },
-            { term: 'Owner email', description: <a className="text-brand-300 hover:underline" href={`mailto:${application.ownerEmail}`}>{application.ownerEmail}</a> },
+            { term: 'Owner email', description: <a className="text-brand-text hover:underline" href={`mailto:${application.ownerEmail}`}>{application.ownerEmail}</a> },
             { term: 'City', description: application.city ?? 'Not given' },
             { term: 'Registered', description: formatDateTime(application.createdAt) },
             ...(application.verificationNotes ? [{ term: 'Last decision notes', description: application.verificationNotes }] : []),
@@ -56,7 +56,7 @@ export function ApplicationPanel({ application, onClose, onDecided }: { applicat
         />
 
         <section aria-labelledby={`docs-${application.id}`}>
-          <h3 id={`docs-${application.id}`} className="mb-3 text-sm font-semibold text-white">
+          <h3 id={`docs-${application.id}`} className="mb-3 text-sm font-semibold text-ink">
             Documents
           </h3>
           {docs.isPending ? (
@@ -68,17 +68,17 @@ export function ApplicationPanel({ application, onClose, onDecided }: { applicat
           ) : (
             <ul className="space-y-3">
               {docs.data.map((d) => (
-                <li key={d.id} className="rounded-xl border border-white/10 p-3">
+                <li key={d.id} className="rounded-xl border border-line p-3">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-white">{DOCUMENT_TYPE_LABELS[d.documentType] ?? d.documentType}</p>
-                      <p className="truncate text-xs text-slate-400" title={d.originalFilename}>
+                      <p className="text-sm font-medium text-ink">{DOCUMENT_TYPE_LABELS[d.documentType] ?? d.documentType}</p>
+                      <p className="truncate text-xs text-muted" title={d.originalFilename}>
                         {d.originalFilename} · {formatBytes(d.sizeBytes)} · uploaded {formatDateTime(d.createdAt)}
                       </p>
                     </div>
                     <StatusBadge status={d.status} />
                   </div>
-                  {d.reviewNotes ? <p className="mt-2 text-xs text-slate-300">Review notes: {d.reviewNotes}</p> : null}
+                  {d.reviewNotes ? <p className="mt-2 text-xs text-ink-soft">Review notes: {d.reviewNotes}</p> : null}
                   <div className="mt-3 flex flex-wrap gap-2">
                     <Button size="sm" variant="outline" leftIcon={<Download className="size-4" aria-hidden="true" />} onClick={() => download(d)} aria-label={`Download ${d.originalFilename}`}>
                       Download
@@ -100,7 +100,7 @@ export function ApplicationPanel({ application, onClose, onDecided }: { applicat
           )}
         </section>
 
-        <section aria-label="Decision" className="space-y-3 border-t border-white/10 pt-4">
+        <section aria-label="Decision" className="space-y-3 border-t border-line pt-4">
           {application.documentCount === 0 && application.verificationStatus === 'PENDING' ? (
             <Banner tone="warning">No documents have been uploaded. Approving without documents is possible but should be the exception.</Banner>
           ) : null}
@@ -111,7 +111,7 @@ export function ApplicationPanel({ application, onClose, onDecided }: { applicat
               </Button>
             ))}
           </div>
-          <Link to={`/admin/audit?entityType=${entity}&entityId=${application.id}`} className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-white">
+          <Link to={`/admin/audit?entityType=${entity}&entityId=${application.id}`} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink">
             <History className="size-4" aria-hidden="true" /> Audit trail for this organisation
           </Link>
         </section>

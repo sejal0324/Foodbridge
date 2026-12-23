@@ -90,25 +90,25 @@ function AssistanceDetail({ id }: { id: string }) {
                   }
                 />
               ) : (
-                <ul className="divide-y divide-white/5">
+                <ul className="divide-y divide-line">
                   {r.offers.map((o) => (
                     <li key={o.id} className="flex flex-wrap items-start justify-between gap-3 py-3 first:pt-0 last:pb-0">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <p className="text-sm font-medium text-white">{o.foodName}</p>
+                          <p className="text-sm font-medium text-ink">{o.foodName}</p>
                           <StatusBadge status={o.status} />
-                          {o.readyNow ? <span className="text-xs text-emerald-300">Ready now</span> : null}
+                          {o.readyNow ? <span className="text-xs text-emerald-tone">Ready now</span> : null}
                         </div>
-                        <p className="mt-0.5 text-sm text-slate-300">
+                        <p className="mt-0.5 text-sm text-ink-soft">
                           Offered {formatQuantity(o.offeredQuantity, r.unit)}
                           {o.acceptedQuantity !== null ? ` · accepted ${o.acceptedQuantity}` : ''}
                           {o.confirmedQuantity !== null ? ` · confirmed ${o.confirmedQuantity}` : ''}
                         </p>
-                        <p className="mt-0.5 text-xs text-slate-500">
+                        <p className="mt-0.5 text-xs text-faint">
                           Pickup {formatWindow(o.pickupAvailableFrom, o.pickupDeadline)} · {formatRelative(o.createdAt)}
                         </p>
-                        {o.rejectionReason ? <p className="mt-1 text-xs text-slate-400">NGO’s reason: {o.rejectionReason}</p> : null}
-                        {o.cancelReason ? <p className="mt-1 text-xs text-slate-400">Withdrawn: {o.cancelReason}</p> : null}
+                        {o.rejectionReason ? <p className="mt-1 text-xs text-muted">NGO’s reason: {o.rejectionReason}</p> : null}
+                        {o.cancelReason ? <p className="mt-1 text-xs text-muted">Withdrawn: {o.cancelReason}</p> : null}
                       </div>
                       <div className="flex flex-wrap gap-2">
                         {o.donationId ? (
@@ -131,7 +131,7 @@ function AssistanceDetail({ id }: { id: string }) {
             <CardHeader title="Delivery location" as="h3" icon={<MapPin className="size-4" aria-hidden="true" />} />
             <CardBody className="space-y-3">
               <MapView ariaLabel={`Location of ${r.ngo.name}'s request`} markers={[{ id: 'ngo', position: r.location, kind: 'ngo', label: 'N', title: r.address }]} height={240} />
-              <p className="text-sm text-slate-300">{r.address}</p>
+              <p className="text-sm text-ink-soft">{r.address}</p>
               {r.distanceKm !== undefined ? <DistanceLabel km={r.distanceKm} source={r.distanceSource} /> : null}
             </CardBody>
           </Card>
@@ -151,7 +151,7 @@ function RequestFacts({ r }: { r: AssistanceRequestDetail }) {
       <CardBody className="space-y-5">
         <div>
           <ProgressBar value={r.quantityCommitted} max={r.quantityRequired} label="Share already committed by donors" tone="info" />
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-muted">
             {formatNumber(r.quantityCommitted)} of {formatQuantity(r.quantityRequired, r.unit)} committed · {formatQuantity(r.quantityRemaining, r.unit)} still needed
           </p>
         </div>
@@ -161,7 +161,7 @@ function RequestFacts({ r }: { r: AssistanceRequestDetail }) {
               term: 'Needed',
               description: (
                 <span className="inline-flex items-center gap-1.5">
-                  <CalendarClock className="size-4 text-slate-500" aria-hidden="true" />
+                  <CalendarClock className="size-4 text-faint" aria-hidden="true" />
                   {formatWindow(r.neededFrom, r.neededUntil)}
                 </span>
               ),
@@ -170,7 +170,7 @@ function RequestFacts({ r }: { r: AssistanceRequestDetail }) {
               term: 'People served',
               description: (
                 <span className="inline-flex items-center gap-1.5">
-                  <Users className="size-4 text-slate-500" aria-hidden="true" />
+                  <Users className="size-4 text-faint" aria-hidden="true" />
                   {formatNumber(r.beneficiariesCount)}
                 </span>
               ),

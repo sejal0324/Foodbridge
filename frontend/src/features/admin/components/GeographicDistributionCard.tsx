@@ -40,7 +40,7 @@ export function GeographicDistributionCard({ rows }: { rows: CityDistribution[] 
         ) : view === 'map' ? (
           <>
             <MapView ariaLabel={`Map of India with donation counts for ${markers.length} cities`} markers={markers} fitToContent height={380} />
-            <p className="mt-2 text-xs text-slate-500">Hover or focus a marker for the city, its donations and the units listed. Switch to the table for the full list.</p>
+            <p className="mt-2 text-xs text-faint">Hover or focus a marker for the city, its donations and the units listed. Switch to the table for the full list.</p>
           </>
         ) : (
           <DataTable
@@ -48,7 +48,7 @@ export function GeographicDistributionCard({ rows }: { rows: CityDistribution[] 
             rows={rows}
             rowKey={(r) => r.city}
             columns={[
-              { key: 'city', header: 'City', cell: (r) => <span className="font-medium text-white">{r.city}</span> },
+              { key: 'city', header: 'City', cell: (r) => <span className="font-medium text-ink">{r.city}</span> },
               { key: 'donations', header: 'Donations', align: 'right', cell: (r) => formatNumber(r.donations) },
               { key: 'share', header: 'Share', align: 'right', cell: (r) => (total > 0 ? formatPercent(r.donations / total) : '—') },
               { key: 'quantity', header: 'Units listed', align: 'right', cell: (r) => formatNumber(r.quantity) },

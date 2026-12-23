@@ -75,7 +75,7 @@ function PickupsTab() {
               ) : (
                 <PickupTable rows={shown} now={now} />
               )}
-              {rows.length >= 200 ? <p className="text-xs text-slate-500">Showing the latest 200 pickups (the API limit). Filter by status to narrow the list.</p> : null}
+              {rows.length >= 200 ? <p className="text-xs text-faint">Showing the latest 200 pickups (the API limit). Filter by status to narrow the list.</p> : null}
             </>
           );
         }}
@@ -86,7 +86,7 @@ function PickupsTab() {
 
 function CheckMark({ at, label }: { at: string | null; label: string }) {
   return (
-    <span title={at ? `${label}: ${formatDateTime(at)}` : `${label}: not yet`} className={at ? 'inline-flex items-center gap-0.5 text-emerald-300' : 'inline-flex items-center gap-0.5 text-slate-500'}>
+    <span title={at ? `${label}: ${formatDateTime(at)}` : `${label}: not yet`} className={at ? 'inline-flex items-center gap-0.5 text-emerald-tone' : 'inline-flex items-center gap-0.5 text-faint'}>
       {at ? <Check className="size-3.5" aria-hidden="true" /> : <Minus className="size-3.5" aria-hidden="true" />}
       <span className="text-xs">{label}</span>
       <span className="sr-only">{at ? 'done' : 'not yet'}</span>
@@ -111,10 +111,10 @@ function PickupTable({ rows, now }: { rows: Pickup[]; now: number }) {
           header: 'Collection',
           cell: (r) => (
             <div>
-              <Link to={`/admin/pickups/${r.id}`} className="font-medium text-white hover:underline">
+              <Link to={`/admin/pickups/${r.id}`} className="font-medium text-ink hover:underline">
                 {r.donation.foodName}
               </Link>
-              <p className="text-xs text-slate-500">{formatQuantity(r.donation.quantity, r.donation.unit)}</p>
+              <p className="text-xs text-faint">{formatQuantity(r.donation.quantity, r.donation.unit)}</p>
             </div>
           ),
         },
@@ -123,8 +123,8 @@ function PickupTable({ rows, now }: { rows: Pickup[]; now: number }) {
           header: 'Donor → NGO',
           cell: (r) => (
             <div className="text-sm">
-              <p className="text-slate-200">{r.donor.name}</p>
-              <p className="text-xs text-slate-500">
+              <p className="text-ink">{r.donor.name}</p>
+              <p className="text-xs text-faint">
                 → {r.ngo.name} · {r.representative.name}
               </p>
             </div>
@@ -147,7 +147,7 @@ function PickupTable({ rows, now }: { rows: Pickup[]; now: number }) {
         {
           key: 'deadline',
           header: 'Pickup deadline',
-          cell: (r) => <span className={isOverdue(r, now) ? 'text-xs font-medium text-red-300' : 'text-xs text-slate-400'}>{formatDateTime(r.donation.pickupDeadline)}</span>,
+          cell: (r) => <span className={isOverdue(r, now) ? 'text-xs font-medium text-red-tone' : 'text-xs text-muted'}>{formatDateTime(r.donation.pickupDeadline)}</span>,
         },
         {
           key: 'checks',
@@ -203,27 +203,27 @@ function VerificationLogTab() {
                 rows={rows}
                 rowKey={(r) => String(r.id)}
                 columns={[
-                  { key: 'time', header: 'Time', cell: (r) => <span className="text-xs text-slate-300">{formatDateTime(r.createdAt)}</span> },
+                  { key: 'time', header: 'Time', cell: (r) => <span className="text-xs text-ink-soft">{formatDateTime(r.createdAt)}</span> },
                   { key: 'method', header: 'Method', cell: (r) => VERIFICATION_METHOD_LABELS[r.method] ?? r.method },
                   { key: 'result', header: 'Result', cell: (r) => <Badge tone={r.result === 'SUCCESS' ? 'success' : 'danger'}>{r.result === 'SUCCESS' ? 'Success' : 'Failure'}</Badge> },
-                  { key: 'reason', header: 'Failure reason', cell: (r) => (r.failureReason ? <span className="text-xs text-red-200">{humanize(r.failureReason)}</span> : <span className="text-slate-500">—</span>) },
+                  { key: 'reason', header: 'Failure reason', cell: (r) => (r.failureReason ? <span className="text-xs text-red-tone">{humanize(r.failureReason)}</span> : <span className="text-faint">—</span>) },
                   { key: 'actor', header: 'Actor', cell: (r) => <span className="text-xs break-all">{r.actorEmail ?? '—'}</span> },
-                  { key: 'ip', header: 'IP', cell: (r) => <span className="font-mono text-xs text-slate-400">{r.ip ?? '—'}</span>, hideOnMobile: true },
+                  { key: 'ip', header: 'IP', cell: (r) => <span className="font-mono text-xs text-muted">{r.ip ?? '—'}</span>, hideOnMobile: true },
                   {
                     key: 'pickup',
                     header: 'Pickup',
                     cell: (r) =>
                       r.pickupId ? (
-                        <Link to={`/admin/pickups/${r.pickupId}`} className="text-brand-300 hover:underline" aria-label={`Open pickup ${r.pickupId}`}>
+                        <Link to={`/admin/pickups/${r.pickupId}`} className="text-brand-text hover:underline" aria-label={`Open pickup ${r.pickupId}`}>
                           <ShortId id={r.pickupId} />
                         </Link>
                       ) : (
-                        <span className="text-xs text-slate-500">Unknown pass</span>
+                        <span className="text-xs text-faint">Unknown pass</span>
                       ),
                   },
                 ]}
               />
-              <p className="text-xs text-slate-500">The latest 200 attempts. Failed attempts are also written to the audit log.</p>
+              <p className="text-xs text-faint">The latest 200 attempts. Failed attempts are also written to the audit log.</p>
             </>
           );
         }}
@@ -246,11 +246,11 @@ function TrackingTab() {
             rows={rows}
             rowKey={(r) => r.id}
             columns={[
-              { key: 'rep', header: 'Representative', cell: (r) => <span className="font-medium text-white">{r.representativeName}</span> },
+              { key: 'rep', header: 'Representative', cell: (r) => <span className="font-medium text-ink">{r.representativeName}</span> },
               { key: 'ngo', header: 'NGO', cell: (r) => r.ngoName },
               { key: 'stage', header: 'Stage', cell: (r) => (r.stage === 'TO_PICKUP' ? 'To the pickup point' : 'To the destination') },
-              { key: 'started', header: 'Started', cell: (r) => <span className="text-xs text-slate-400">{formatDateTime(r.startedAt)}</span> },
-              { key: 'last', header: 'Last position', cell: (r) => <span className="text-xs text-slate-400">{r.lastRecordedAt ? formatRelative(r.lastRecordedAt) : 'None yet'}</span> },
+              { key: 'started', header: 'Started', cell: (r) => <span className="text-xs text-muted">{formatDateTime(r.startedAt)}</span> },
+              { key: 'last', header: 'Last position', cell: (r) => <span className="text-xs text-muted">{r.lastRecordedAt ? formatRelative(r.lastRecordedAt) : 'None yet'}</span> },
               {
                 key: 'open',
                 header: <span className="sr-only">Actions</span>,

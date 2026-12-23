@@ -26,3 +26,4 @@ export { DataTable, type Column } from './Table';
 export { TabPanel, Tabs, type TabItem } from './Tabs';
 export { ToastProvider } from './Toast';
 export { useToast, type ToastApi } from './toast-context';
+export { ThemeToggle } from './ThemeToggle';

@@ -14,16 +14,16 @@ export function VerificationStepper({ current }: { current: VerificationStep }) 
             <span
               className={cn(
                 'grid size-7 place-items-center rounded-full text-xs font-semibold',
-                done ? 'bg-brand-600 text-white' : active ? 'border-2 border-brand-400 text-brand-200' : 'border border-white/15 text-slate-500',
+                done ? 'bg-brand-600 text-on-brand' : active ? 'border-2 border-brand-400 text-brand-text' : 'border border-line-strong text-faint',
               )}
             >
               {done ? <Check className="size-3.5" aria-hidden="true" /> : i + 1}
             </span>
-            <span className={cn('text-xs font-medium', active ? 'text-white' : done ? 'text-slate-300' : 'text-slate-500')}>
+            <span className={cn('text-xs font-medium', active ? 'text-ink' : done ? 'text-ink-soft' : 'text-faint')}>
               {s.label}
               {done ? <span className="sr-only"> (done)</span> : null}
             </span>
-            {i < VERIFICATION_STEPS.length - 1 ? <span className="h-px w-6 bg-white/15" aria-hidden="true" /> : null}
+            {i < VERIFICATION_STEPS.length - 1 ? <span className="h-px w-6 bg-wash-strong" aria-hidden="true" /> : null}
           </li>
         );
       })}

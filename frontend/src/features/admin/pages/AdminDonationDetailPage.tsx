@@ -37,7 +37,7 @@ export default function AdminDonationDetailPage() {
         }
         actions={
           <>
-            <Link to={`/admin/audit?entityType=donation&entityId=${d.id}`} className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-white">
+            <Link to={`/admin/audit?entityType=donation&entityId=${d.id}`} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink">
               <History className="size-4" aria-hidden="true" /> Audit trail
             </Link>
             {cancellable ? (
@@ -114,12 +114,12 @@ function RequestsCard({ donation }: { donation: DonationDetail }) {
             rows={donation.requests}
             rowKey={(r) => r.id}
             columns={[
-              { key: 'ngo', header: 'NGO', cell: (r) => <span className="font-medium text-white">{r.ngo.name}</span> },
+              { key: 'ngo', header: 'NGO', cell: (r) => <span className="font-medium text-ink">{r.ngo.name}</span> },
               { key: 'req', header: 'Requested', align: 'right', cell: (r) => formatQuantity(r.requestedQuantity, donation.unit) },
               { key: 'app', header: 'Approved', align: 'right', cell: (r) => (r.approvedQuantity === null ? '—' : formatQuantity(r.approvedQuantity, donation.unit)) },
               { key: 'status', header: 'Status', cell: (r) => <StatusBadge status={r.status} /> },
-              { key: 'when', header: 'Requested at', cell: (r) => <span className="text-xs text-slate-400">{formatDateTime(r.createdAt)}</span>, hideOnMobile: true },
-              { key: 'reason', header: 'Decision note', cell: (r) => <span className="text-xs text-slate-400">{r.decisionReason ?? r.message ?? '—'}</span>, hideOnMobile: true },
+              { key: 'when', header: 'Requested at', cell: (r) => <span className="text-xs text-muted">{formatDateTime(r.createdAt)}</span>, hideOnMobile: true },
+              { key: 'reason', header: 'Decision note', cell: (r) => <span className="text-xs text-muted">{r.decisionReason ?? r.message ?? '—'}</span>, hideOnMobile: true },
             ]}
           />
         )}
@@ -143,22 +143,22 @@ function AllocationsCard({ donation }: { donation: DonationDetail }) {
             rows={donation.allocations}
             rowKey={(r) => r.id}
             columns={[
-              { key: 'ngo', header: 'NGO', cell: (r) => <span className="font-medium text-white">{r.ngo.name}</span> },
+              { key: 'ngo', header: 'NGO', cell: (r) => <span className="font-medium text-ink">{r.ngo.name}</span> },
               { key: 'qty', header: 'Reserved', align: 'right', cell: (r) => formatQuantity(r.quantity, donation.unit) },
               { key: 'handed', header: 'Handed over', align: 'right', cell: (r) => (r.handedOverQuantity === null ? '—' : formatQuantity(r.handedOverQuantity, donation.unit)) },
               { key: 'status', header: 'Status', cell: (r) => <StatusBadge status={r.status} /> },
-              { key: 'source', header: 'Source', cell: (r) => <span className="text-xs text-slate-400">{humanize(r.source)}</span>, hideOnMobile: true },
+              { key: 'source', header: 'Source', cell: (r) => <span className="text-xs text-muted">{humanize(r.source)}</span>, hideOnMobile: true },
               {
                 key: 'pickup',
                 header: 'Pickup',
                 cell: (r) => {
                   const p = pickupByAllocation.get(r.id);
                   return p ? (
-                    <Link to={`/admin/pickups/${p.id}`} className="text-brand-300 hover:underline">
+                    <Link to={`/admin/pickups/${p.id}`} className="text-brand-text hover:underline">
                       View pickup
                     </Link>
                   ) : (
-                    <span className="text-xs text-slate-500">{pickups.isPending ? '…' : 'Not assigned'}</span>
+                    <span className="text-xs text-faint">{pickups.isPending ? '…' : 'Not assigned'}</span>
                   );
                 },
               },

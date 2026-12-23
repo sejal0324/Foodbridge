@@ -102,14 +102,14 @@ function DonationView({ d, profile }: { d: DonationDetail; profile: NgoProfile |
                   ...(d.description ? [{ term: 'Notes from the donor', description: d.description }] : []),
                 ]}
               />
-              <p className="mt-4 text-xs text-slate-500">The donor confirmed this food is fit to eat. FoodBridge does not certify food safety; check it at pickup.</p>
+              <p className="mt-4 text-xs text-faint">The donor confirmed this food is fit to eat. FoodBridge does not certify food safety; check it at pickup.</p>
             </CardBody>
           </Card>
 
           {rec ? (
             <section aria-labelledby="why-recommended">
-              <h2 id="why-recommended" className="mb-3 flex items-center gap-2 text-base font-semibold text-white">
-                <Sparkles className="size-4 text-brand-300" aria-hidden="true" /> Why this was recommended to you
+              <h2 id="why-recommended" className="mb-3 flex items-center gap-2 text-base font-semibold text-ink">
+                <Sparkles className="size-4 text-brand-text" aria-hidden="true" /> Why this was recommended to you
               </h2>
               <RecommendationCard
                 title={d.foodName}
@@ -139,10 +139,10 @@ function DonationView({ d, profile }: { d: DonationDetail; profile: NgoProfile |
             <Card>
               <CardHeader title="Your earlier requests" as="h3" />
               <CardBody>
-                <ul className="divide-y divide-white/5 text-sm">
+                <ul className="divide-y divide-line text-sm">
                   {pastRequests.map((r) => (
                     <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                      <span className="text-slate-300">
+                      <span className="text-ink-soft">
                         {formatQuantity(r.requestedQuantity, d.unit)} · {formatRelative(r.createdAt)}
                         {r.decisionReason ? ` · ${r.decisionReason}` : ''}
                       </span>
@@ -160,7 +160,7 @@ function DonationView({ d, profile }: { d: DonationDetail; profile: NgoProfile |
             <CardHeader title="Pickup location" as="h3" icon={<MapPin className="size-4" aria-hidden="true" />} />
             <CardBody className="space-y-3">
               <MapView ariaLabel={`Pickup location of ${d.foodName}${profile?.location ? ' and your NGO' : ''}`} markers={markers} fitToContent height={260} />
-              <p className="text-sm text-slate-300">{d.address}</p>
+              <p className="text-sm text-ink-soft">{d.address}</p>
               {distanceKm !== null ? <DistanceLabel km={distanceKm} source="STRAIGHT_LINE_ESTIMATE" /> : null}
             </CardBody>
           </Card>
@@ -179,12 +179,12 @@ function ActiveRequestCard({ request, unit }: { request: DonationRequestSummary;
     <Card>
       <CardHeader title="Your request" as="h3" actions={<StatusBadge status={request.status} />} />
       <CardBody className="space-y-3 text-sm">
-        <p className="text-slate-200">
+        <p className="text-ink">
           You requested {formatQuantity(request.requestedQuantity, unit)} {formatRelative(request.createdAt)}.
           {request.approvedQuantity !== null ? ` The donor approved ${formatQuantity(request.approvedQuantity, unit)}.` : ''}
         </p>
-        {request.message ? <p className="text-slate-400">Your message: “{request.message}”</p> : null}
-        <p className="text-slate-400">
+        {request.message ? <p className="text-muted">Your message: “{request.message}”</p> : null}
+        <p className="text-muted">
           {pending ? 'The donor decides whether to approve it. You are notified either way.' : 'The food is reserved for you. Assign a representative to collect it from Collections.'}
         </p>
         <div className="flex flex-wrap gap-2">
@@ -272,9 +272,9 @@ function RequestErrorBanner({ error }: { error: ApiError }) {
 function RequestSentCard({ created, d }: { created: DonationRequestCreated; d: DonationDetail }) {
   return (
     <Card>
-      <CardHeader title="Request sent" as="h3" icon={<CheckCircle2 className="size-4 text-brand-300" aria-hidden="true" />} actions={<StatusBadge status={created.status} />} />
+      <CardHeader title="Request sent" as="h3" icon={<CheckCircle2 className="size-4 text-brand-text" aria-hidden="true" />} actions={<StatusBadge status={created.status} />} />
       <CardBody className="space-y-4">
-        <p className="text-sm text-slate-200">
+        <p className="text-sm text-ink">
           You asked for {formatQuantity(created.quantity, d.unit)}. {d.donor.name} decides whether to approve it; you are notified either way. Nothing is charged unless the food is handed over and both sides confirm the quantity.
         </p>
         <FeeBreakdown fee={created.feeEstimate} title="Fee if this collection completes" />

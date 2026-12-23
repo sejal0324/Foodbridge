@@ -36,34 +36,34 @@ export function ForecastCard({ query, action }: { query: { data?: SurplusForecas
           <>
             <ul className="grid gap-3 sm:grid-cols-2">
               {f.predictions.map((p) => (
-                <li key={`${p.date}-${p.mealPeriod}`} className="rounded-xl border border-white/10 p-3">
-                  <p className="text-xs text-slate-400">
+                <li key={`${p.date}-${p.mealPeriod}`} className="rounded-xl border border-line p-3">
+                  <p className="text-xs text-muted">
                     {formatShortDate(p.date)} · {MEAL_PERIOD_LABELS[p.mealPeriod]}
                   </p>
                   {p.status === 'OK' && p.predictedQuantity !== null ? (
                     <>
-                      <p className="mt-1 text-xl font-semibold text-white tabular-nums">
-                        ~{p.predictedQuantity} <span className="text-sm font-normal text-slate-400">meals</span>
+                      <p className="mt-1 text-xl font-semibold text-ink tabular-nums">
+                        ~{p.predictedQuantity} <span className="text-sm font-normal text-muted">meals</span>
                       </p>
                       {p.lowerBound !== null && p.upperBound !== null ? (
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-faint">
                           likely range {p.lowerBound}–{p.upperBound}
                           {p.basis === 'baseline' ? ' · simple baseline' : ''}
                         </p>
                       ) : null}
                     </>
                   ) : (
-                    <p className="mt-1 text-sm text-amber-300">Not enough history for this period</p>
+                    <p className="mt-1 text-sm text-amber-tone">Not enough history for this period</p>
                   )}
                 </li>
               ))}
             </ul>
             {f.predictions.some((p) => p.status === 'INSUFFICIENT_HISTORY') && f.minHistoryDays ? (
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-muted">
                 Forecasts need at least {f.minHistoryDays} days of records; you have {f.historyDays}. Add daily records on the forecast page.
               </p>
             ) : null}
-            <p className="flex gap-2 text-xs leading-relaxed text-slate-400">
+            <p className="flex gap-2 text-xs leading-relaxed text-muted">
               <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
               {f.notice ?? 'A forecast is an estimate, not a donation. Only food you confirm can be offered or listed.'}
             </p>

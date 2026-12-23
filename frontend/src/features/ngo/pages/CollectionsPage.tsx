@@ -70,8 +70,8 @@ export default function CollectionsPage() {
                       header: 'Food',
                       cell: (a) => (
                         <div>
-                          <p className="font-medium text-white">{a.foodName}</p>
-                          <p className="text-xs text-slate-400">
+                          <p className="font-medium text-ink">{a.foodName}</p>
+                          <p className="text-xs text-muted">
                             {DIETARY_LABELS[a.dietaryType]} · {SOURCE_LABEL[a.source] ?? a.source}
                           </p>
                         </div>
@@ -83,7 +83,7 @@ export default function CollectionsPage() {
                       cell: (a) => (
                         <div>
                           <p>{a.donor.name}</p>
-                          <p className="text-xs text-slate-400">{a.address}</p>
+                          <p className="text-xs text-muted">{a.address}</p>
                         </div>
                       ),
                     },
@@ -95,11 +95,11 @@ export default function CollectionsPage() {
                       header: 'Pickup',
                       cell: (a) =>
                         a.pickup ? (
-                          <Link to={`/ngo/pickups/${a.pickup.id}`} className="inline-flex items-center gap-2 text-brand-300 hover:underline">
+                          <Link to={`/ngo/pickups/${a.pickup.id}`} className="inline-flex items-center gap-2 text-brand-text hover:underline">
                             Open <StatusBadge status={a.pickup.status} />
                           </Link>
                         ) : (
-                          <span className="text-slate-500">Not assigned</span>
+                          <span className="text-faint">Not assigned</span>
                         ),
                     },
                     {

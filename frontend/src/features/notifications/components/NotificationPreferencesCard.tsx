@@ -117,12 +117,12 @@ export function NotificationPreferencesCard() {
             </Button>
           </form>
         )}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
           <div className="flex items-start gap-3">
-            <MonitorSmartphone className="mt-0.5 size-5 text-slate-400" aria-hidden="true" />
+            <MonitorSmartphone className="mt-0.5 size-5 text-muted" aria-hidden="true" />
             <div>
-              <p className="text-sm font-medium text-white">Desktop alerts</p>
-              <p className="text-xs text-slate-400">
+              <p className="text-sm font-medium text-ink">Desktop alerts</p>
+              <p className="text-xs text-muted">
                 {permission === 'granted'
                   ? 'On: you get a system alert for new notifications while FoodBridge is in a background tab.'
                   : permission === 'denied'

@@ -30,7 +30,7 @@ function renderAt(path: string, user: Me) {
 describe('admin navigation', () => {
   it('lists every admin page under /admin and is the ADMIN navigation', () => {
     expect(NAVIGATION.ADMIN).toBe(ADMIN_NAV);
-    const paths = ADMIN_NAV.flatMap((s) => s.items.map((i) => i.to));
+    const paths = ADMIN_NAV.flatMap((s) => s.items.flatMap((i) => (i.tabs ? i.tabs.map((t) => t.to) : [i.to])));
     expect(paths).toEqual([
       '/admin',
       '/admin/verifications',
@@ -45,9 +45,7 @@ describe('admin navigation', () => {
       '/admin/settings',
       '/admin/audit',
       '/admin/system',
-      '/admin/notifications',
       '/admin/assistant',
-      '/admin/account',
     ]);
     expect(ADMIN_NAV[0]?.items[0]?.end).toBe(true);
     expect(ADMIN_NAV.flatMap((s) => s.items).every((i) => !i.requiresApproval && !i.visible)).toBe(true);

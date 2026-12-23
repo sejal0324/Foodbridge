@@ -69,13 +69,13 @@ export function ApprovalGate({ user, children, feature }: { user: Me; children: 
   const status = user.organization?.verificationStatus;
   if (user.role === 'ADMIN' || !user.organization || status === 'APPROVED') return <>{children}</>;
   return (
-    <div className="flex flex-col items-center gap-4 rounded-2xl border border-white/10 bg-surface px-6 py-14 text-center">
-      <div className="grid size-12 place-items-center rounded-full bg-amber-400/10 text-amber-300">
+    <div className="flex flex-col items-center gap-4 rounded-2xl border border-line bg-surface px-6 py-14 text-center">
+      <div className="grid size-12 place-items-center rounded-full bg-amber-400/10 text-amber-tone">
         <ShieldCheck className="size-6" aria-hidden="true" />
       </div>
       <div className="max-w-md">
-        <p className="text-base font-semibold text-white">{feature} is available after verification</p>
-        <p className="mt-1 text-sm text-slate-400">
+        <p className="text-base font-semibold text-ink">{feature} is available after verification</p>
+        <p className="mt-1 text-sm text-muted">
           {status === 'PENDING'
             ? 'Your organisation is waiting for FoodBridge verification. Make sure your profile is complete and your documents are uploaded.'
             : status === 'REJECTED'

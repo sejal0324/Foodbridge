@@ -17,14 +17,14 @@ export default function AdminTrackingPage() {
         back={{ to: '/admin/pickups?tab=tracking', label: 'Active tracking sessions' }}
         actions={
           s ? (
-            <Link to={`/admin/pickups/${s.pickupId}`} className="text-sm text-brand-300 hover:underline">
+            <Link to={`/admin/pickups/${s.pickupId}`} className="text-sm text-brand-text hover:underline">
               Open the pickup
             </Link>
           ) : null
         }
       />
       <div className="space-y-6">
-        <Banner tone="warning" icon={<ShieldAlert className="size-5 text-amber-300" aria-hidden="true" />} title="Viewing live locations is recorded in the audit log.">
+        <Banner tone="warning" icon={<ShieldAlert className="size-5 text-amber-tone" aria-hidden="true" />} title="Viewing live locations is recorded in the audit log.">
           Representatives share their location only for an active pickup and with consent. Use this view for operational or safety reasons only.
         </Banner>
         {sessionId ? <TrackingViewer sessionId={sessionId} destinationLabel={s?.stage === 'TO_DESTINATION' ? 'Destination' : 'Pickup point'} /> : null}

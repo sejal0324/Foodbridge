@@ -38,32 +38,32 @@ export default function BillingPage() {
                 <ul className="space-y-1">
                   {s.feeRules.map((r) => (
                     <li key={r.unit} className="flex justify-between gap-3">
-                      <span className="text-slate-300">{UNIT_LABELS[r.unit] ?? r.unit}</span>
-                      <span className="font-medium text-white tabular-nums">
+                      <span className="text-ink-soft">{UNIT_LABELS[r.unit] ?? r.unit}</span>
+                      <span className="font-medium text-ink tabular-nums">
                         {formatINR(r.amountPerUnit)} per {unitLabel(r.unit, 1)}
                       </span>
                     </li>
                   ))}
                 </ul>
-                <div className="rounded-lg border border-white/10 p-3">
-                  <p className="font-medium text-white">
+                <div className="rounded-lg border border-line p-3">
+                  <p className="font-medium text-ink">
                     Tax: {s.tax.name ?? 'Tax'} {s.tax.ratePercent}% {s.tax.enabled ? <Badge tone="info">applied</Badge> : <Badge tone="neutral">not applied</Badge>}
                   </p>
-                  <p className="mt-1 text-xs text-slate-400">The tax setting is configurable by FoodBridge. Whether GST applies, and how it must be invoiced, requires validation by a qualified professional before production use.</p>
+                  <p className="mt-1 text-xs text-muted">The tax setting is configurable by FoodBridge. Whether GST applies, and how it must be invoiced, requires validation by a qualified professional before production use.</p>
                 </div>
-                <p className="text-xs text-slate-400">Example: 40 meals handed over and confirmed by both sides → {formatINR((s.feeRules.find((r) => r.unit === 'MEALS')?.amountPerUnit ?? 5) * 40)} before any tax.</p>
+                <p className="text-xs text-muted">Example: 40 meals handed over and confirmed by both sides → {formatINR((s.feeRules.find((r) => r.unit === 'MEALS')?.amountPerUnit ?? 5) * 40)} before any tax.</p>
               </CardBody>
             </Card>
             <Card>
               <CardHeader title="Good to know" as="h3" icon={<Info className="size-4" aria-hidden="true" />} />
               <CardBody className="space-y-3">
-                <ul className="list-disc space-y-1.5 pl-5 text-sm text-slate-300">
+                <ul className="list-disc space-y-1.5 pl-5 text-sm text-ink-soft">
                   {s.notes.map((n) => (
                     <li key={n}>{n}</li>
                   ))}
                 </ul>
                 {s.onlinePaymentsAvailable ? (
-                  <p className="text-xs text-slate-400">Invoices can be paid online with Razorpay. A payment shows as paid only after Razorpay confirms it.</p>
+                  <p className="text-xs text-muted">Invoices can be paid online with Razorpay. A payment shows as paid only after Razorpay confirms it.</p>
                 ) : (
                   <Banner tone="info" icon={<Landmark className="size-5" aria-hidden="true" />}>
                     Online payment is not configured on this FoodBridge instance. Invoices stay payable: contact the administrator to pay by bank transfer.
@@ -98,7 +98,7 @@ function InvoicesCard({ canPay }: { canPay: boolean }) {
               rows={rows}
               rowKey={(i) => i.id}
               columns={[
-                { key: 'number', header: 'Invoice', cell: (i) => <span className="font-mono text-white">{i.invoiceNumber}</span> },
+                { key: 'number', header: 'Invoice', cell: (i) => <span className="font-mono text-ink">{i.invoiceNumber}</span> },
                 { key: 'period', header: 'Period', cell: (i) => `${formatDate(i.periodStart)} – ${formatDate(i.periodEnd)}` },
                 {
                   key: 'total',
@@ -107,7 +107,7 @@ function InvoicesCard({ canPay }: { canPay: boolean }) {
                   cell: (i) => (
                     <span>
                       {formatINR(i.total)}
-                      {i.taxTotal > 0 ? <span className="block text-xs text-slate-400">incl. {formatINR(i.taxTotal)} tax</span> : null}
+                      {i.taxTotal > 0 ? <span className="block text-xs text-muted">incl. {formatINR(i.taxTotal)} tax</span> : null}
                     </span>
                   ),
                 },
@@ -175,8 +175,8 @@ function PaymentsCard() {
                   cell: (p) => (
                     <div>
                       <StatusBadge status={p.status} label={p.status === 'PENDING' ? 'Awaiting confirmation' : undefined} />
-                      {p.failureReason ? <p className="mt-0.5 text-xs text-red-300">{p.failureReason}</p> : null}
-                      {p.referenceNote ? <p className="mt-0.5 text-xs text-slate-400">{p.referenceNote}</p> : null}
+                      {p.failureReason ? <p className="mt-0.5 text-xs text-red-tone">{p.failureReason}</p> : null}
+                      {p.referenceNote ? <p className="mt-0.5 text-xs text-muted">{p.referenceNote}</p> : null}
                     </div>
                   ),
                 },
@@ -210,15 +210,15 @@ function HistoryCard() {
                     header: 'Collection',
                     cell: (l) => (
                       <div>
-                        <p className="text-white">{l.foodName}</p>
-                        <p className="text-xs text-slate-400">{l.donorName}</p>
+                        <p className="text-ink">{l.foodName}</p>
+                        <p className="text-xs text-muted">{l.donorName}</p>
                       </div>
                     ),
                   },
                   { key: 'qty', header: 'Quantity', cell: (l) => `${formatQuantity(l.billableQuantity, l.unit)} × ${formatINR(l.unitAmount)}` },
                   { key: 'base', header: 'Base', align: 'right', cell: (l) => formatINR(l.baseAmount) },
                   { key: 'tax', header: 'Tax', align: 'right', cell: (l) => (l.tax.amount > 0 ? `${formatINR(l.tax.amount)} (${l.tax.name ?? 'tax'} ${l.tax.ratePercent}%)` : '—') },
-                  { key: 'total', header: 'Total', align: 'right', cell: (l) => <span className="font-medium text-white">{formatINR(l.totalAmount)}</span> },
+                  { key: 'total', header: 'Total', align: 'right', cell: (l) => <span className="font-medium text-ink">{formatINR(l.totalAmount)}</span> },
                   { key: 'status', header: 'Status', cell: (l) => <StatusBadge status={l.status} label={LINE_STATUS[l.status]} /> },
                 ]}
               />

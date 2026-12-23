@@ -56,8 +56,8 @@ export default function DisputesPage() {
                       header: 'Collection',
                       cell: (r) => (
                         <div>
-                          <p className="font-medium text-white">{r.foodName}</p>
-                          <p className="text-xs text-slate-500">
+                          <p className="font-medium text-ink">{r.foodName}</p>
+                          <p className="text-xs text-faint">
                             {r.donorName} → {r.ngoName}
                           </p>
                         </div>
@@ -77,14 +77,14 @@ export default function DisputesPage() {
                         </div>
                       ),
                     },
-                    { key: 'opened', header: 'Opened', cell: (r) => <span className="text-xs text-slate-400" title={formatDateTime(r.createdAt)}>{formatRelative(r.createdAt)}</span>, hideOnMobile: true },
+                    { key: 'opened', header: 'Opened', cell: (r) => <span className="text-xs text-muted" title={formatDateTime(r.createdAt)}>{formatRelative(r.createdAt)}</span>, hideOnMobile: true },
                     {
                       key: 'actions',
                       header: <span className="sr-only">Actions</span>,
                       cell: (r) => (
                         <div className="flex flex-wrap items-center justify-end gap-2">
                           {r.pickupId ? (
-                            <Link to={`/admin/pickups/${r.pickupId}`} className="text-sm text-brand-300 hover:underline">
+                            <Link to={`/admin/pickups/${r.pickupId}`} className="text-sm text-brand-text hover:underline">
                               Pickup
                             </Link>
                           ) : null}
@@ -112,7 +112,7 @@ export default function DisputesPage() {
 function ResolutionNotes({ rows }: { rows: Dispute[] }) {
   return (
     <section aria-label="Resolutions" className="space-y-2">
-      <h2 className="text-sm font-semibold text-slate-300">Resolutions</h2>
+      <h2 className="text-sm font-semibold text-ink-soft">Resolutions</h2>
       {rows.map((r) => (
         <Banner key={r.id} tone={r.status === 'REJECTED' ? 'warning' : 'success'} title={`${r.foodName} · ${r.donorName} → ${r.ngoName}`}>
           {r.resolution} {r.resolvedAt ? <span className="text-xs opacity-75">({formatDateTime(r.resolvedAt)})</span> : null}

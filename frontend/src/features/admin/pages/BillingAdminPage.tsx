@@ -40,7 +40,7 @@ export default function BillingAdminPage() {
           <StatCard label="Collected" value={formatINR(revenue ? Number(revenue.collected) : null)} hint="Payments received, including partial and offline payments" loading={analytics.isPending} />
           <StatCard label="Outstanding" value={formatINR(revenue ? Number(revenue.outstanding) : null)} hint="Not yet invoiced, or invoiced and unpaid" loading={analytics.isPending} />
         </section>
-        {analytics.isError ? <p className="text-sm text-amber-300">Revenue figures are unavailable right now.</p> : null}
+        {analytics.isError ? <p className="text-sm text-amber-tone">Revenue figures are unavailable right now.</p> : null}
         <Card>
           <div className="px-5 pt-3">
             <Tabs label="Billing sections" idPrefix="admin-billing" value={tab} onChange={setTab} items={TABS} />
@@ -119,17 +119,17 @@ function FeeRulesCard() {
               {(['MEALS', 'PACKETS', 'BOXES'] as Unit[]).map((u) => {
                 const r = currentFor(u);
                 return (
-                  <li key={u} className="rounded-xl border border-white/10 p-3">
-                    <p className="text-xs text-slate-400">{UNIT_LABELS[u]}</p>
-                    <p className="mt-1 text-lg font-semibold text-white tabular-nums">{r ? formatINR(Number(r.amountPerUnit)) : '—'}</p>
-                    <p className="text-xs text-slate-400">{r ? `per ${unitLabel(u, 1)} · since ${formatDate(r.effectiveFrom)}` : 'No active fee'}</p>
+                  <li key={u} className="rounded-xl border border-line p-3">
+                    <p className="text-xs text-muted">{UNIT_LABELS[u]}</p>
+                    <p className="mt-1 text-lg font-semibold text-ink tabular-nums">{r ? formatINR(Number(r.amountPerUnit)) : '—'}</p>
+                    <p className="text-xs text-muted">{r ? `per ${unitLabel(u, 1)} · since ${formatDate(r.effectiveFrom)}` : 'No active fee'}</p>
                   </li>
                 );
               })}
             </ul>
             {history.length > 0 ? (
               <details>
-                <summary className="cursor-pointer text-sm text-slate-300 hover:text-white">Fee history ({history.length} earlier rates)</summary>
+                <summary className="cursor-pointer text-sm text-ink-soft hover:text-ink">Fee history ({history.length} earlier rates)</summary>
                 <DataTable
                   className="mt-3"
                   caption="Fee rule history"
@@ -146,8 +146,8 @@ function FeeRulesCard() {
             ) : null}
           </>
         )}
-        <form className="space-y-4 border-t border-white/10 pt-4" noValidate onSubmit={handleSubmit((v) => setPending(v))}>
-          <h3 className="text-sm font-semibold text-white">Change a fee</h3>
+        <form className="space-y-4 border-t border-line pt-4" noValidate onSubmit={handleSubmit((v) => setPending(v))}>
+          <h3 className="text-sm font-semibold text-ink">Change a fee</h3>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Unit" required error={errors.unit?.message}>
               <Select {...register('unit')} options={(['MEALS', 'PACKETS', 'BOXES'] as const).map((u) => ({ value: u, label: UNIT_LABELS[u] }))} />
@@ -178,7 +178,7 @@ function FeeRulesCard() {
         loading={setRule.isPending}
         onConfirm={save}
       >
-        <p className="text-sm text-slate-300">The current rate is closed and kept in the history. Handovers already confirmed keep the fee they were recorded with. The change is recorded in the audit log.</p>
+        <p className="text-sm text-ink-soft">The current rate is closed and kept in the history. Handovers already confirmed keep the fee they were recorded with. The change is recorded in the audit log.</p>
       </ConfirmDialog>
     </Card>
   );
@@ -238,8 +238,8 @@ function GenerateInvoicesCard({ onShowInvoices }: { onShowInvoices: () => void }
           </div>
         </form>
         {result ? (
-          <section aria-live="polite" aria-label="Generated invoices" className="rounded-xl border border-white/10 p-4">
-            <p className="text-sm font-medium text-white">
+          <section aria-live="polite" aria-label="Generated invoices" className="rounded-xl border border-line p-4">
+            <p className="text-sm font-medium text-ink">
               {formatDate(result.period.periodStart)} – {formatDate(result.period.periodEnd)}: {result.created.length === 0 ? 'no new invoices' : `${result.created.length} invoice${result.created.length === 1 ? '' : 's'} created`}
             </p>
             {result.created.length > 0 ? (
@@ -248,14 +248,14 @@ function GenerateInvoicesCard({ onShowInvoices }: { onShowInvoices: () => void }
                   const inv = byId.get(c.invoiceId);
                   return (
                     <li key={c.invoiceId} className="flex flex-wrap justify-between gap-2">
-                      <span className="text-slate-200">{inv ? `${inv.invoiceNumber} · ${inv.ngo.name}` : c.invoiceId}</span>
-                      <span className="tabular-nums text-white">{formatINR(Number(c.total))}</span>
+                      <span className="text-ink">{inv ? `${inv.invoiceNumber} · ${inv.ngo.name}` : c.invoiceId}</span>
+                      <span className="tabular-nums text-ink">{formatINR(Number(c.total))}</span>
                     </li>
                   );
                 })}
               </ul>
             ) : (
-              <p className="mt-1 text-xs text-slate-400">Every fee line in this period is already invoiced, or there were no confirmed handovers.</p>
+              <p className="mt-1 text-xs text-muted">Every fee line in this period is already invoiced, or there were no confirmed handovers.</p>
             )}
             {result.created.length > 0 ? (
               <Button size="sm" variant="link" className="mt-2 px-0" onClick={onShowInvoices}>
@@ -274,7 +274,7 @@ function GenerateInvoicesCard({ onShowInvoices }: { onShowInvoices: () => void }
         loading={generate.isPending}
         onConfirm={run}
       >
-        <p className="text-sm text-slate-300">One invoice per NGO with uninvoiced fee lines in the period. Each NGO is notified by email and in the app. This is recorded in the audit log.</p>
+        <p className="text-sm text-ink-soft">One invoice per NGO with uninvoiced fee lines in the period. Each NGO is notified by email and in the app. This is recorded in the audit log.</p>
       </ConfirmDialog>
     </Card>
   );
@@ -308,8 +308,8 @@ function InvoicesTab() {
                 header: 'Invoice',
                 cell: (r) => (
                   <div>
-                    <p className="font-mono text-sm text-white">{r.invoiceNumber}</p>
-                    <p className="text-xs text-slate-500">{r.ngo.name}</p>
+                    <p className="font-mono text-sm text-ink">{r.invoiceNumber}</p>
+                    <p className="text-xs text-faint">{r.ngo.name}</p>
                   </div>
                 ),
               },
@@ -317,7 +317,7 @@ function InvoicesTab() {
               { key: 'total', header: 'Total', align: 'right', cell: (r) => formatINR(Number(r.total)) },
               { key: 'paid', header: 'Paid', align: 'right', cell: (r) => formatINR(Number(r.amountPaid)) },
               { key: 'status', header: 'Status', cell: (r) => <StatusBadge status={r.status} /> },
-              { key: 'due', header: 'Due', cell: (r) => <span className="text-xs text-slate-400">{formatDate(r.dueAt)}</span>, hideOnMobile: true },
+              { key: 'due', header: 'Due', cell: (r) => <span className="text-xs text-muted">{formatDate(r.dueAt)}</span>, hideOnMobile: true },
               {
                 key: 'actions',
                 header: <span className="sr-only">Actions</span>,
@@ -360,8 +360,8 @@ function FeeLinesTab() {
                 header: 'NGO',
                 cell: (r) => (
                   <div>
-                    <p className="text-white">{r.ngo.name}</p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-ink">{r.ngo.name}</p>
+                    <p className="text-xs text-faint">
                       {r.foodName} from {r.donorName}
                     </p>
                   </div>
@@ -372,7 +372,7 @@ function FeeLinesTab() {
               { key: 'tax', header: 'Tax', align: 'right', cell: (r) => (Number(r.tax.amount) > 0 ? `${formatINR(Number(r.tax.amount))} (${r.tax.name} ${r.tax.ratePercent}%)` : '—'), hideOnMobile: true },
               { key: 'total', header: 'Total', align: 'right', cell: (r) => formatINR(Number(r.totalAmount)) },
               { key: 'status', header: 'Status', cell: (r) => <StatusBadge status={r.status} label={r.status === 'PENDING' ? 'Not invoiced' : undefined} /> },
-              { key: 'created', header: 'Recorded', cell: (r) => <span className="text-xs text-slate-400">{formatDateTime(r.createdAt)}</span>, hideOnMobile: true },
+              { key: 'created', header: 'Recorded', cell: (r) => <span className="text-xs text-muted">{formatDateTime(r.createdAt)}</span>, hideOnMobile: true },
             ]}
           />
           <Pagination page={data.meta.page} pageSize={data.meta.pageSize} total={data.meta.total} onPageChange={setPage} />
@@ -397,16 +397,16 @@ function PaymentsTab() {
               header: 'Invoice',
               cell: (r) => (
                 <div>
-                  <p className="font-mono text-sm text-white">{r.invoiceNumber}</p>
-                  <p className="text-xs text-slate-500">{r.ngoName}</p>
+                  <p className="font-mono text-sm text-ink">{r.invoiceNumber}</p>
+                  <p className="text-xs text-faint">{r.ngoName}</p>
                 </div>
               ),
             },
             { key: 'amount', header: 'Amount', align: 'right', cell: (r) => formatINR(Number(r.amount)) },
             { key: 'provider', header: 'Method', cell: (r) => (r.provider === 'MANUAL' ? <Badge tone="violet">Offline (manual)</Badge> : <Badge tone="info">{r.provider === 'RAZORPAY' ? 'Razorpay' : r.provider}</Badge>) },
             { key: 'status', header: 'Status', cell: (r) => <StatusBadge status={r.status} /> },
-            { key: 'ref', header: 'Reference', cell: (r) => <span className="text-xs break-all text-slate-300">{r.referenceNote ?? r.failureReason ?? '—'}</span> },
-            { key: 'when', header: 'Recorded', cell: (r) => <span className="text-xs text-slate-400">{formatDateTime(r.succeededAt ?? r.createdAt)}</span>, hideOnMobile: true },
+            { key: 'ref', header: 'Reference', cell: (r) => <span className="text-xs break-all text-ink-soft">{r.referenceNote ?? r.failureReason ?? '—'}</span> },
+            { key: 'when', header: 'Recorded', cell: (r) => <span className="text-xs text-muted">{formatDateTime(r.succeededAt ?? r.createdAt)}</span>, hideOnMobile: true },
           ]}
         />
       )}

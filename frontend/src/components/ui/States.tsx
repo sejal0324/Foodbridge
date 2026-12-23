@@ -8,10 +8,10 @@ import { Spinner } from './Spinner';
 export function EmptyState({ icon, title, description, action, className, compact }: { icon?: ReactNode; title: ReactNode; description?: ReactNode; action?: ReactNode; className?: string; compact?: boolean }) {
   return (
     <div className={cn('flex flex-col items-center justify-center text-center', compact ? 'gap-2 px-4 py-8' : 'gap-3 px-6 py-14', className)}>
-      <div className="grid size-12 place-items-center rounded-full bg-white/5 text-slate-400">{icon ?? <Inbox className="size-6" aria-hidden="true" />}</div>
+      <div className="grid size-12 place-items-center rounded-full bg-wash text-muted">{icon ?? <Inbox className="size-6" aria-hidden="true" />}</div>
       <div className="max-w-md">
-        <p className="text-sm font-semibold text-white">{title}</p>
-        {description ? <p className="mt-1 text-sm text-slate-400">{description}</p> : null}
+        <p className="text-sm font-semibold text-ink">{title}</p>
+        {description ? <p className="mt-1 text-sm text-muted">{description}</p> : null}
       </div>
       {action ? <div className="mt-1">{action}</div> : null}
     </div>
@@ -23,14 +23,14 @@ export function ErrorState({ error, title = 'Something went wrong', onRetry, cla
   const e = ApiError.from(error);
   return (
     <div role="alert" className={cn('flex flex-col items-center justify-center text-center', compact ? 'gap-2 px-4 py-6' : 'gap-3 px-6 py-12', className)}>
-      <div className="grid size-12 place-items-center rounded-full bg-red-400/10 text-red-300">
+      <div className="grid size-12 place-items-center rounded-full bg-red-400/10 text-red-tone">
         <AlertOctagon className="size-6" aria-hidden="true" />
       </div>
       <div className="max-w-md">
-        <p className="text-sm font-semibold text-white">{title}</p>
-        <p className="mt-1 text-sm text-slate-300">{e.message}</p>
+        <p className="text-sm font-semibold text-ink">{title}</p>
+        <p className="mt-1 text-sm text-ink-soft">{e.message}</p>
         {e.requestId ? (
-          <p className="mt-2 font-mono text-xs text-slate-500">
+          <p className="mt-2 font-mono text-xs text-faint">
             Request ID: <span className="select-all">{e.requestId}</span>
           </p>
         ) : null}
@@ -45,12 +45,12 @@ export function ErrorState({ error, title = 'Something went wrong', onRetry, cla
 }
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div aria-hidden="true" className={cn('animate-pulse rounded-md bg-white/[0.06]', className)} />;
+  return <div aria-hidden="true" className={cn('animate-pulse rounded-md bg-wash', className)} />;
 }
 
 export function LoadingState({ label = 'Loading…', className }: { label?: string; className?: string }) {
   return (
-    <div role="status" aria-live="polite" className={cn('flex items-center justify-center gap-3 py-12 text-sm text-slate-400', className)}>
+    <div role="status" aria-live="polite" className={cn('flex items-center justify-center gap-3 py-12 text-sm text-muted', className)}>
       <Spinner />
       <span>{label}</span>
     </div>
@@ -62,7 +62,7 @@ export function SkeletonList({ rows = 3, className }: { rows?: number; className
   return (
     <div role="status" aria-label="Loading" className={cn('flex flex-col gap-3', className)}>
       {Array.from({ length: rows }, (_, i) => (
-        <div key={i} className="flex items-center gap-4 rounded-xl border border-white/5 p-4">
+        <div key={i} className="flex items-center gap-4 rounded-xl border border-line p-4">
           <Skeleton className="size-10 rounded-lg" />
           <div className="flex-1 space-y-2">
             <Skeleton className="h-3.5 w-2/5" />

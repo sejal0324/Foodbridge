@@ -33,22 +33,22 @@ export function PendingActionCard({ actionId, summary, payload, status: initialS
   return (
     <section aria-label="Action waiting for your confirmation" className="rounded-xl border border-amber-400/30 bg-amber-400/[0.06] p-4">
       <div className="flex items-start gap-3">
-        <ShieldQuestion className="mt-0.5 size-5 shrink-0 text-amber-300" aria-hidden="true" />
+        <ShieldQuestion className="mt-0.5 size-5 shrink-0 text-amber-tone" aria-hidden="true" />
         <div className="min-w-0 flex-1 space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-sm font-semibold text-white">Needs your confirmation</p>
+            <p className="text-sm font-semibold text-ink">Needs your confirmation</p>
             {status !== 'PENDING' ? (
               <Badge tone={status === 'CONFIRMED' ? 'success' : status === 'FAILED' ? 'danger' : 'neutral'}>{status.toLowerCase()}</Badge>
             ) : expiresInMinutes ? (
               <Badge tone="warning">expires in {expiresInMinutes} min</Badge>
             ) : null}
           </div>
-          <p className="text-sm text-slate-200">{summary}</p>
+          <p className="text-sm text-ink">{summary}</p>
           <dl className="grid gap-x-4 gap-y-1 text-xs sm:grid-cols-2">
             {Object.entries(payload).map(([k, v]) => (
               <div key={k} className="flex gap-2">
-                <dt className="text-slate-400">{k.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase()}:</dt>
-                <dd className="text-slate-200">{formatScalarForAction(v)}</dd>
+                <dt className="text-muted">{k.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase()}:</dt>
+                <dd className="text-ink">{formatScalarForAction(v)}</dd>
               </div>
             ))}
           </dl>
@@ -94,11 +94,11 @@ export function PendingActionCard({ actionId, summary, payload, status: initialS
               </Button>
             </div>
           ) : status === 'CONFIRMED' ? (
-            <p role="status" className="text-sm text-emerald-300">
+            <p role="status" className="text-sm text-emerald-tone">
               Done: the request was created.
             </p>
           ) : (
-            <p role="status" className="text-sm text-slate-400">
+            <p role="status" className="text-sm text-muted">
               Nothing was changed.
             </p>
           )}

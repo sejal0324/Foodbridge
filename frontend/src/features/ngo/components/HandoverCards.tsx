@@ -18,9 +18,9 @@ export function VerificationChecks({ checks }: { checks: PickupDetail['checks'] 
     <ul className="space-y-1.5 text-sm" aria-label="Verification checks">
       {rows.map((r) => (
         <li key={r.label} className="flex items-center gap-2">
-          {r.at ? <CheckCircle2 className="size-4 text-brand-300" aria-hidden="true" /> : <Circle className="size-4 text-slate-600" aria-hidden="true" />}
-          <span className={r.at ? 'text-slate-200' : 'text-slate-500'}>{r.label}</span>
-          <span className="text-xs text-slate-500">{r.at ? formatTime(r.at) : 'not yet'}</span>
+          {r.at ? <CheckCircle2 className="size-4 text-brand-text" aria-hidden="true" /> : <Circle className="size-4 text-faint" aria-hidden="true" />}
+          <span className={r.at ? 'text-ink' : 'text-faint'}>{r.label}</span>
+          <span className="text-xs text-faint">{r.at ? formatTime(r.at) : 'not yet'}</span>
           <span className="sr-only">{r.at ? 'done' : 'pending'}</span>
         </li>
       ))}
@@ -95,7 +95,7 @@ export function NgoHandoverCard({ pickup: p, showBillingLink }: { pickup: Pickup
           </Banner>
         ) : p.status === 'VERIFIED' ? (
           <div className="space-y-4">
-            <p className="text-sm text-slate-300">
+            <p className="text-sm text-ink-soft">
               The donor verified the representative. Count the food and enter the quantity actually received{p.handover?.donorConfirmedAt ? ' (the donor has already confirmed their side)' : ''}.
             </p>
             {error ? (
@@ -114,15 +114,15 @@ export function NgoHandoverCard({ pickup: p, showBillingLink }: { pickup: Pickup
             <Button onClick={submit} loading={confirm.isPending} disabled={!valid}>
               Confirm {valid ? formatQuantity(quantity, p.donation.unit) : 'quantity'} received
             </Button>
-            <p className="text-xs text-slate-500">If the quantities differ, the handover is disputed and reviewed by FoodBridge. The service fee is recorded only for an agreed quantity.</p>
+            <p className="text-xs text-faint">If the quantities differ, the handover is disputed and reviewed by FoodBridge. The service fee is recorded only for an agreed quantity.</p>
           </div>
         ) : ['ASSIGNED', 'EN_ROUTE'].includes(p.status) ? (
           <div className="space-y-3">
             <VerificationChecks checks={p.checks} />
-            <p className="text-xs text-slate-400">You can confirm the quantity once the donor has scanned the pass and confirmed the photo ID. Arriving at the location does not count as a handover.</p>
+            <p className="text-xs text-muted">You can confirm the quantity once the donor has scanned the pass and confirmed the photo ID. Arriving at the location does not count as a handover.</p>
           </div>
         ) : (
-          <p className="text-sm text-slate-400">No handover for this pickup ({p.status.toLowerCase().replace(/_/g, ' ')}).</p>
+          <p className="text-sm text-muted">No handover for this pickup ({p.status.toLowerCase().replace(/_/g, ' ')}).</p>
         )}
       </CardBody>
     </Card>

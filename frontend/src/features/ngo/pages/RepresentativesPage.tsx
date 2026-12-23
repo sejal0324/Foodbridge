@@ -77,7 +77,7 @@ export default function RepresentativesPage() {
           </ul>
         )}
       </QueryState>
-      <p className="mt-4 text-xs text-slate-500">Only the last 4 characters of each person’s photo ID are ever entered or stored. Photos are private and shown only to your NGO and to the donor during an active pickup.</p>
+      <p className="mt-4 text-xs text-faint">Only the last 4 characters of each person’s photo ID are ever entered or stored. Photos are private and shown only to your NGO and to the donor during an active pickup.</p>
 
       {adding ? <AddSelfDialog onClose={() => setAdding(false)} /> : null}
       {inviting ? <InviteDialog onClose={() => setInviting(false)} /> : null}
@@ -126,31 +126,31 @@ function RepresentativeItem({ rep, isYou, onChange }: { rep: Representative; isY
           </div>
           <div className="min-w-0 flex-1 space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <p className="text-base font-semibold text-white">{rep.fullName}</p>
+              <p className="text-base font-semibold text-ink">{rep.fullName}</p>
               {isYou ? <Badge tone="brand">you</Badge> : null}
               <StatusBadge status={rep.status} />
               {rep.status === 'INVITED' || rep.accountStatus === 'INVITED' ? <Badge tone="info">invitation not accepted yet</Badge> : null}
             </div>
-            <dl className="grid gap-1 text-sm text-slate-300">
+            <dl className="grid gap-1 text-sm text-ink-soft">
               <div className="flex items-center gap-2">
-                <Mail className="size-4 text-slate-500" aria-hidden="true" />
+                <Mail className="size-4 text-faint" aria-hidden="true" />
                 <dt className="sr-only">Email</dt>
                 <dd className="truncate">{rep.email}</dd>
               </div>
               <div className="flex items-center gap-2">
-                <Phone className="size-4 text-slate-500" aria-hidden="true" />
+                <Phone className="size-4 text-faint" aria-hidden="true" />
                 <dt className="sr-only">Phone</dt>
-                <dd className="font-mono">{rep.phone ?? <span className="font-sans text-amber-300">No phone on file</span>}</dd>
+                <dd className="font-mono">{rep.phone ?? <span className="font-sans text-amber-tone">No phone on file</span>}</dd>
               </div>
               <div className="flex items-center gap-2">
-                <IdCard className="size-4 text-slate-500" aria-hidden="true" />
+                <IdCard className="size-4 text-faint" aria-hidden="true" />
                 <dt className="sr-only">Photo ID</dt>
                 <dd>
-                  {ID_DOCUMENT_LABELS[rep.idDocumentType] ?? rep.idDocumentType} ending in <span className="font-mono font-semibold text-white">{rep.idDocumentLast4}</span>
+                  {ID_DOCUMENT_LABELS[rep.idDocumentType] ?? rep.idDocumentType} ending in <span className="font-mono font-semibold text-ink">{rep.idDocumentLast4}</span>
                 </dd>
               </div>
             </dl>
-            <p className="text-xs text-slate-500">Added {formatRelative(rep.createdAt)}</p>
+            <p className="text-xs text-faint">Added {formatRelative(rep.createdAt)}</p>
             {!revoked ? (
               <div className="flex flex-wrap gap-2 pt-1">
                 {rep.status === 'INACTIVE' ? (

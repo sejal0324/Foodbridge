@@ -55,7 +55,7 @@ export default function UsersPage() {
           >
             <Field label="Search" className="w-full sm:w-72">
               <div className="relative">
-                <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-500" aria-hidden="true" />
+                <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-faint" aria-hidden="true" />
                 <Input type="search" value={searchText} onChange={(e) => setSearchText(e.target.value)} placeholder="Name or email" className="pl-9" maxLength={100} />
               </div>
             </Field>
@@ -93,27 +93,27 @@ export function UsersTable({ rows, currentUserId, onAction }: { rows: AdminUser[
           header: 'User',
           cell: (r) => (
             <div className="min-w-0">
-              <p className="font-medium text-white">
+              <p className="font-medium text-ink">
                 {r.fullName} {r.id === currentUserId ? <Badge tone="brand">You</Badge> : null}
               </p>
-              <p className="truncate text-xs text-slate-500">{r.email}</p>
+              <p className="truncate text-xs text-faint">{r.email}</p>
             </div>
           ),
         },
         { key: 'role', header: 'Role', cell: (r) => ROLE_LABELS[r.role] ?? r.role },
-        { key: 'org', header: 'Organisation', cell: (r) => r.organizationName ?? <span className="text-slate-500">—</span> },
+        { key: 'org', header: 'Organisation', cell: (r) => r.organizationName ?? <span className="text-faint">—</span> },
         { key: 'status', header: 'Status', cell: (r) => <StatusBadge status={r.accountStatus} /> },
-        { key: 'login', header: 'Last sign-in', cell: (r) => <span className="text-xs text-slate-400" title={formatDateTime(r.lastLoginAt)}>{r.lastLoginAt ? formatRelative(r.lastLoginAt) : 'Never'}</span>, hideOnMobile: true },
+        { key: 'login', header: 'Last sign-in', cell: (r) => <span className="text-xs text-muted" title={formatDateTime(r.lastLoginAt)}>{r.lastLoginAt ? formatRelative(r.lastLoginAt) : 'Never'}</span>, hideOnMobile: true },
         {
           key: 'actions',
           header: <span className="sr-only">Actions</span>,
           cell: (r) => (
             <div className="flex flex-wrap items-center justify-end gap-2">
-              <Link to={`/admin/audit?entityType=user&entityId=${r.id}`} className="inline-flex items-center text-slate-400 hover:text-white" aria-label={`Audit trail for ${r.email}`} title="Audit trail">
+              <Link to={`/admin/audit?entityType=user&entityId=${r.id}`} className="inline-flex items-center text-muted hover:text-ink" aria-label={`Audit trail for ${r.email}`} title="Audit trail">
                 <History className="size-4" aria-hidden="true" />
               </Link>
               {r.id === currentUserId ? (
-                <span className="text-xs text-slate-400">Your own account cannot be changed here</span>
+                <span className="text-xs text-muted">Your own account cannot be changed here</span>
               ) : r.accountStatus === 'ACTIVE' ? (
                 <Button size="sm" variant="outline" onClick={() => onAction(r, 'SUSPENDED')} aria-label={`Suspend ${r.email}`}>
                   Suspend
@@ -123,7 +123,7 @@ export function UsersTable({ rows, currentUserId, onAction }: { rows: AdminUser[
                   Reactivate
                 </Button>
               ) : (
-                <span className="text-xs text-slate-500">{r.accountStatus === 'INVITED' ? 'Awaiting activation' : 'No actions'}</span>
+                <span className="text-xs text-faint">{r.accountStatus === 'INVITED' ? 'Awaiting activation' : 'No actions'}</span>
               )}
             </div>
           ),

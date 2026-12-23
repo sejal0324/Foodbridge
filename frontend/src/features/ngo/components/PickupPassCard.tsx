@@ -49,9 +49,9 @@ export function PickupPassCard({ pickup }: { pickup: PickupDetail }) {
     return (
       <Card>
         <CardHeader title="Pickup pass" icon={<ShieldCheck className="size-4" aria-hidden="true" />} />
-        <CardBody className="space-y-2 text-sm text-slate-300">
+        <CardBody className="space-y-2 text-sm text-ink-soft">
           <p>
-            The donor scanned your pass at <strong className="text-white">{formatTime(pickup.checks.qrVerifiedAt)}</strong>.
+            The donor scanned your pass at <strong className="text-ink">{formatTime(pickup.checks.qrVerifiedAt)}</strong>.
           </p>
           {pickup.checks.identityConfirmedAt ? <p>Photo ID confirmed at {formatTime(pickup.checks.identityConfirmedAt)}.</p> : <p>Now show the photo ID you registered with your NGO.</p>}
         </CardBody>
@@ -66,7 +66,7 @@ export function PickupPassCard({ pickup }: { pickup: PickupDetail }) {
         {generate.isError && !pass ? <Banner tone="danger">{ApiError.from(generate.error).message}</Banner> : null}
         {!pass ? (
           <>
-            <p className="text-sm text-slate-300">Generate the pass when you are close to the pickup: it is valid for a short time and works once. It contains no personal data.</p>
+            <p className="text-sm text-ink-soft">Generate the pass when you are close to the pickup: it is valid for a short time and works once. It contains no personal data.</p>
             <Button onClick={() => void run()} loading={generate.isPending} leftIcon={<QrCode className="size-4" aria-hidden="true" />}>
               Generate pass
             </Button>
@@ -83,17 +83,17 @@ export function PickupPassCard({ pickup }: { pickup: PickupDetail }) {
                 </Banner>
               ) : (
                 <div>
-                  <p className="text-sm text-slate-400">Expires in</p>
-                  <p className="text-3xl font-semibold text-white tabular-nums" data-testid="pass-countdown">
+                  <p className="text-sm text-muted">Expires in</p>
+                  <p className="text-3xl font-semibold text-ink tabular-nums" data-testid="pass-countdown">
                     {formatCountdown(remaining)}
                   </p>
-                  <p className="text-xs text-slate-500">Valid until {formatTime(pass.expiresAt)}</p>
+                  <p className="text-xs text-faint">Valid until {formatTime(pass.expiresAt)}</p>
                 </div>
               )}
               <div>
-                <p className="text-xs text-slate-400">Code for manual entry</p>
+                <p className="text-xs text-muted">Code for manual entry</p>
                 <div className="mt-1 flex items-center gap-2">
-                  <code className="min-w-0 flex-1 rounded-md bg-black/30 px-2 py-1.5 font-mono text-xs break-all text-slate-100">{pass.qrPayload}</code>
+                  <code className="min-w-0 flex-1 rounded-md bg-wash px-2 py-1.5 font-mono text-xs break-all text-ink">{pass.qrPayload}</code>
                   <Button
                     size="icon-sm"
                     variant="ghost"
@@ -109,7 +109,7 @@ export function PickupPassCard({ pickup }: { pickup: PickupDetail }) {
               <Button variant="outline" size="sm" leftIcon={<RefreshCw className="size-4" aria-hidden="true" />} loading={generate.isPending && !confirmRegenerate} onClick={() => (expired ? void run() : setConfirmRegenerate(true))}>
                 {expired ? 'Generate a new pass' : 'Regenerate pass'}
               </Button>
-              <p className="text-xs text-slate-500">A new pass immediately revokes the previous one. After a page reload, generate a new pass.</p>
+              <p className="text-xs text-faint">A new pass immediately revokes the previous one. After a page reload, generate a new pass.</p>
             </div>
           </div>
         )}

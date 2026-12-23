@@ -11,9 +11,9 @@ export function NotificationItem({ n, onRead, onNavigate, compact }: { n: AppNot
   const link = safeLinkPath(n.linkPath);
   const content = (
     <>
-      <p className={cn('text-sm', unread ? 'font-semibold text-white' : 'font-medium text-slate-200')}>{n.title}</p>
-      <p className={cn('mt-0.5 text-sm text-slate-400', compact && 'line-clamp-2')}>{n.body}</p>
-      <time dateTime={n.createdAt} title={formatDateTime(n.createdAt)} className="mt-1 block text-xs text-slate-500">
+      <p className={cn('text-sm', unread ? 'font-semibold text-ink' : 'font-medium text-ink')}>{n.title}</p>
+      <p className={cn('mt-0.5 text-sm text-muted', compact && 'line-clamp-2')}>{n.body}</p>
+      <time dateTime={n.createdAt} title={formatDateTime(n.createdAt)} className="mt-1 block text-xs text-faint">
         {formatRelative(n.createdAt)}
       </time>
     </>

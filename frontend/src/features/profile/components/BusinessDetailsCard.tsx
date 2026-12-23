@@ -116,7 +116,7 @@ export function BusinessDetailsCard({ profile }: { profile: DonorProfile }) {
             <Input {...register('postalCode')} />
           </Field>
           <div className="sm:col-span-2">
-            <p className="mb-2 text-sm font-medium text-slate-200">Pickup location</p>
+            <p className="mb-2 text-sm font-medium text-ink">Pickup location</p>
             <Controller
               control={control}
               name="location"
@@ -137,7 +137,7 @@ export function BusinessDetailsCard({ profile }: { profile: DonorProfile }) {
               )}
             />
             {errors.location?.message ? (
-              <p role="alert" className="mt-1 text-xs font-medium text-red-300">
+              <p role="alert" className="mt-1 text-xs font-medium text-red-tone">
                 {errors.location.message}
               </p>
             ) : null}

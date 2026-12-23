@@ -35,11 +35,11 @@ function SettingFrame({ setting, title, description, children, footer, badge }: 
           </span>
         }
         description={description ?? setting.description ?? undefined}
-        actions={<code className="rounded bg-white/5 px-1.5 py-0.5 font-mono text-xs text-slate-400">{setting.key}</code>}
+        actions={<code className="rounded bg-wash px-1.5 py-0.5 font-mono text-xs text-muted">{setting.key}</code>}
       />
       <CardBody className="space-y-4">{children}</CardBody>
       <CardFooter className="justify-between">
-        <p className="text-xs text-slate-500">Last changed {formatDateTime(setting.updatedAt)}</p>
+        <p className="text-xs text-faint">Last changed {formatDateTime(setting.updatedAt)}</p>
         <div className="flex flex-wrap gap-2">{footer}</div>
       </CardFooter>
     </Card>
@@ -100,9 +100,9 @@ function ChangeList({ rows }: { rows: { label: string; from: ReactNode; to: Reac
     <ul className="space-y-1 text-sm">
       {rows.map((r) => (
         <li key={r.label} className="flex flex-wrap justify-between gap-2">
-          <span className="text-slate-300">{r.label}</span>
+          <span className="text-ink-soft">{r.label}</span>
           <span className="tabular-nums">
-            <span className="text-slate-500 line-through">{r.from}</span> → <span className="font-medium text-white">{r.to}</span>
+            <span className="text-faint line-through">{r.from}</span> → <span className="font-medium text-ink">{r.to}</span>
           </span>
         </li>
       ))}
@@ -173,15 +173,15 @@ export function MatchingWeightsForm({ setting }: { setting: PlatformSetting }) {
             );
           })}
         </div>
-        <div className="rounded-xl border border-white/10 p-4">
+        <div className="rounded-xl border border-line p-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="text-sm text-slate-300">Total</p>
-            <p role="status" aria-live="polite" className={cn('text-lg font-semibold tabular-nums', sumOk ? 'text-emerald-300' : 'text-amber-300')} data-testid="weights-sum">
+            <p className="text-sm text-ink-soft">Total</p>
+            <p role="status" aria-live="polite" className={cn('text-lg font-semibold tabular-nums', sumOk ? 'text-emerald-tone' : 'text-amber-tone')} data-testid="weights-sum">
               {formatNumber(sum)} / 100
             </p>
           </div>
           <ProgressBar className="mt-2" value={Math.min(sum, 100)} max={100} label="Sum of matching weights" tone={sumOk ? 'brand' : 'warning'} />
-          <p className="mt-2 text-xs text-slate-400">
+          <p className="mt-2 text-xs text-muted">
             {!fieldsValid
               ? 'Fix the highlighted weights first.'
               : sum < 100

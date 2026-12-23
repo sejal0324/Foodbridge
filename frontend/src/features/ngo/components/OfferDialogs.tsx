@@ -54,8 +54,8 @@ export function AcceptOfferDialog({ offer, unit, remaining, onClose }: { offer: 
         }
       >
         <div className="space-y-4">
-          <p className="flex items-start gap-2 text-sm text-slate-200">
-            <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand-300" aria-hidden="true" />
+          <p className="flex items-start gap-2 text-sm text-ink">
+            <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand-text" aria-hidden="true" />
             <span>
               You accepted {formatQuantity(accepted.acceptedQuantity ?? quantity, unit)} from {offer.donor.name}.{' '}
               {accepted.status === 'RESERVED' || accepted.allocationId
@@ -97,7 +97,7 @@ export function AcceptOfferDialog({ offer, unit, remaining, onClose }: { offer: 
           <Input type="number" inputMode="numeric" min={1} max={max} step={1} value={raw} onChange={(e) => setRaw(e.target.value)} data-autofocus />
         </Field>
         {estimateQuantity > 0 ? <FeeEstimateCard unit={unit} quantity={estimateQuantity} /> : null}
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-muted">
           {offer.readyNow ? 'This food is ready now, so accepting reserves it immediately.' : 'This food will be prepared later: the donor confirms the actual quantity when it is ready.'} The fee is charged only for the quantity both sides confirm at handover.
         </p>
       </div>

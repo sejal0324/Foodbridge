@@ -42,25 +42,25 @@ function ReadinessCard() {
           <ErrorState error={query.error} compact title="The backend reported that it is not ready (the database may be unavailable)" onRetry={() => void query.refetch()} />
         ) : (
           <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-            <li className="rounded-xl border border-white/10 p-4">
+            <li className="rounded-xl border border-line p-4">
               <div className="flex items-center justify-between gap-2">
-                <p className="flex items-center gap-2 text-sm font-medium text-white">
-                  <Database className="size-4 text-slate-400" aria-hidden="true" /> Database
+                <p className="flex items-center gap-2 text-sm font-medium text-ink">
+                  <Database className="size-4 text-muted" aria-hidden="true" /> Database
                 </p>
                 <Badge tone={query.data.checks.database === 'ok' ? 'success' : 'danger'}>{query.data.checks.database === 'ok' ? 'OK' : 'Unavailable'}</Badge>
               </div>
-              <p className="mt-2 text-xs text-slate-400">PostgreSQL with PostGIS. Readiness fails when it cannot be reached.</p>
+              <p className="mt-2 text-xs text-muted">PostgreSQL with PostGIS. Readiness fails when it cannot be reached.</p>
             </li>
             {(['email', 'maps', 'payments'] as const).map((name) => {
               const info = integrationInfo(name, query.data.integrations[name]);
               return (
-                <li key={name} className="rounded-xl border border-white/10 p-4">
+                <li key={name} className="rounded-xl border border-line p-4">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-medium text-white">{{ email: 'Email', maps: 'Maps and routing', payments: 'Online payments' }[name]}</p>
+                    <p className="text-sm font-medium text-ink">{{ email: 'Email', maps: 'Maps and routing', payments: 'Online payments' }[name]}</p>
                     <Badge tone={info.tone}>{info.label}</Badge>
                   </div>
-                  <p className="mt-2 text-xs text-slate-400">{info.detail}</p>
-                  <p className="mt-1 font-mono text-[11px] text-slate-500">reported: {query.data.integrations[name]}</p>
+                  <p className="mt-2 text-xs text-muted">{info.detail}</p>
+                  <p className="mt-1 font-mono text-[11px] text-faint">reported: {query.data.integrations[name]}</p>
                 </li>
               );
             })}
@@ -107,16 +107,16 @@ function JobsCard() {
                     header: 'Job',
                     cell: (r) => (
                       <div>
-                        <p className="font-mono text-xs text-white">{r.type}</p>
-                        <p className="text-xs text-slate-500">#{r.id}</p>
+                        <p className="font-mono text-xs text-ink">{r.type}</p>
+                        <p className="text-xs text-faint">#{r.id}</p>
                       </div>
                     ),
                   },
                   { key: 'status', header: 'Status', cell: (r) => <StatusBadge status={r.status} /> },
                   { key: 'attempts', header: 'Attempts', align: 'right', cell: (r) => `${r.attempts} / ${r.maxAttempts}` },
-                  { key: 'run', header: 'Run at', cell: (r) => <span className="text-xs text-slate-400">{formatDateTime(r.runAt)}</span>, hideOnMobile: true },
-                  { key: 'error', header: 'Last error', cell: (r) => (r.lastError ? <span className="line-clamp-3 font-mono text-xs break-all text-red-200" title={r.lastError}>{r.lastError}</span> : <span className="text-slate-500">—</span>) },
-                  { key: 'updated', header: 'Updated', cell: (r) => <span className="text-xs text-slate-400" title={formatDateTime(r.updatedAt)}>{formatRelative(r.updatedAt)}</span> },
+                  { key: 'run', header: 'Run at', cell: (r) => <span className="text-xs text-muted">{formatDateTime(r.runAt)}</span>, hideOnMobile: true },
+                  { key: 'error', header: 'Last error', cell: (r) => (r.lastError ? <span className="line-clamp-3 font-mono text-xs break-all text-red-tone" title={r.lastError}>{r.lastError}</span> : <span className="text-faint">—</span>) },
+                  { key: 'updated', header: 'Updated', cell: (r) => <span className="text-xs text-muted" title={formatDateTime(r.updatedAt)}>{formatRelative(r.updatedAt)}</span> },
                   {
                     key: 'actions',
                     header: <span className="sr-only">Actions</span>,
@@ -153,7 +153,7 @@ function JobsCard() {
             : undefined
         }
       >
-        <p className="text-sm text-slate-300">The job is set back to pending with its attempt count reset. If the cause of the failure has not been fixed it will fail again. The retry is recorded in the audit log.</p>
+        <p className="text-sm text-ink-soft">The job is set back to pending with its attempt count reset. If the cause of the failure has not been fixed it will fail again. The retry is recorded in the audit log.</p>
       </ConfirmDialog>
     </Card>
   );
@@ -195,8 +195,8 @@ function DeliveriesCard() {
                     header: 'Notification',
                     cell: (r) => (
                       <div className="min-w-0">
-                        <p className="text-white">{r.title}</p>
-                        <p className="font-mono text-xs text-slate-500">{r.notificationType}</p>
+                        <p className="text-ink">{r.title}</p>
+                        <p className="font-mono text-xs text-faint">{r.notificationType}</p>
                       </div>
                     ),
                   },
@@ -204,8 +204,8 @@ function DeliveriesCard() {
                   { key: 'channel', header: 'Channel', cell: (r) => humanize(r.channel), hideOnMobile: true },
                   { key: 'status', header: 'Status', cell: (r) => <StatusBadge status={r.status} /> },
                   { key: 'attempts', header: 'Attempts', align: 'right', cell: (r) => r.attemptCount, hideOnMobile: true },
-                  { key: 'error', header: 'Last error', cell: (r) => (r.lastError ? <span className="font-mono text-xs break-all text-red-200">{r.lastError}</span> : <span className="text-slate-500">—</span>) },
-                  { key: 'updated', header: 'Updated', cell: (r) => <span className="text-xs text-slate-400">{formatDateTime(r.updatedAt)}</span>, hideOnMobile: true },
+                  { key: 'error', header: 'Last error', cell: (r) => (r.lastError ? <span className="font-mono text-xs break-all text-red-tone">{r.lastError}</span> : <span className="text-faint">—</span>) },
+                  { key: 'updated', header: 'Updated', cell: (r) => <span className="text-xs text-muted">{formatDateTime(r.updatedAt)}</span>, hideOnMobile: true },
                 ]}
               />
               <SimplePager page={page} hasNext={rows.length === PAGE_SIZE} onPageChange={(p) => filters.set({ deliveryPage: p > 1 ? String(p) : '' })} />

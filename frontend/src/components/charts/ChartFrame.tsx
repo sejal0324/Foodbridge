@@ -27,11 +27,11 @@ export interface ChartFrameProps<Row> {
 export function ChartFrame<Row>({ title, description, legend, table, children, height = 260, actions }: ChartFrameProps<Row>) {
   const [view, setView] = useState<'chart' | 'table'>('chart');
   return (
-    <section aria-label={title} className="rounded-2xl border border-white/10 bg-surface p-5">
+    <section aria-label={title} className="rounded-2xl border border-line bg-surface p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="text-base font-semibold text-white">{title}</h3>
-          {description ? <p className="mt-0.5 text-sm text-slate-400">{description}</p> : null}
+          <h3 className="text-base font-semibold text-ink">{title}</h3>
+          {description ? <p className="mt-0.5 text-sm text-muted">{description}</p> : null}
         </div>
         <div className="flex items-center gap-2">
           {actions}
@@ -47,7 +47,7 @@ export function ChartFrame<Row>({ title, description, legend, table, children, h
         </div>
       </div>
       {legend && legend.length > 1 && view === 'chart' ? (
-        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-300" aria-label="Legend">
+        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-soft" aria-label="Legend">
           {legend.map((l) => (
             <li key={l.label} className="flex items-center gap-1.5">
               <span

@@ -14,27 +14,27 @@ const OPEN = ['AVAILABLE', 'PARTIALLY_RESERVED', 'RESERVED', 'PICKUP_ASSIGNED'];
  */
 export function DonationCard({ donation: d, to, actions, showDonor }: { donation: Donation; to: string; actions?: ReactNode; showDonor?: boolean }) {
   return (
-    <article className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
+    <article className="rounded-xl border border-line bg-wash p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-sm font-semibold text-white">
+            <h3 className="text-sm font-semibold text-ink">
               <Link to={to} className="hover:underline">
                 {d.foodName}
               </Link>
             </h3>
             <StatusBadge status={d.status} />
           </div>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-muted">
             {showDonor ? `${d.donor.name} · ` : ''}
             {d.category.name} · {DIETARY_LABELS[d.dietaryType]} · {STORAGE_LABELS[d.storageType]}
           </p>
         </div>
         <QuantityBadge quantity={d.availableQuantity} unit={d.unit} />
       </div>
-      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-slate-300">
+      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-ink-soft">
         <span className="inline-flex items-center gap-1.5">
-          <Clock className="size-4 text-slate-500" aria-hidden="true" />
+          <Clock className="size-4 text-faint" aria-hidden="true" />
           {formatWindow(d.pickupAvailableFrom, d.pickupDeadline)}
         </span>
         {OPEN.includes(d.status) ? <Countdown to={d.pickupDeadline} /> : null}

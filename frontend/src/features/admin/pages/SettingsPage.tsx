@@ -14,7 +14,7 @@ export default function SettingsPage() {
   return (
     <>
       <PageHeader title="Platform settings" description="Matching, pickup verification, tracking, billing and assistant settings. Each value is validated by the server before it is saved." />
-      <Banner tone="info" className="mb-6" icon={<ScrollText className="size-5 text-sky-300" aria-hidden="true" />} title="Every change is audited">
+      <Banner tone="info" className="mb-6" icon={<ScrollText className="size-5 text-sky-tone" aria-hidden="true" />} title="Every change is audited">
         Saving asks for confirmation and records the old and new values, your account and the time in the{' '}
         <Link to="/admin/audit?entityType=platform_setting" className="underline">
           audit log
@@ -58,7 +58,7 @@ function SettingsGroups({ settings }: { settings: PlatformSetting[] }) {
             {group === 'Billing' && tax ? (
               <div className="xl:col-span-2">
                 <TaxSettingForm key={tax.updatedAt} setting={tax} />
-                <p className="mt-2 text-xs text-slate-500">
+                <p className="mt-2 text-xs text-faint">
                   Also available on the <Link to="/admin/billing" className="underline">Billing</Link> page with the fee rules.
                 </p>
               </div>

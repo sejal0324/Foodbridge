@@ -1,45 +1,60 @@
 @import 'tailwindcss';
 
 /*
- * FoodBridge design tokens (Tailwind v4). Dark theme only.
- * - canvas: page background; surface / surface-raised: cards and overlays.
- *   Cards are separated from the canvas by elevation (shadow-card: a faint
- *   hairline plus a soft drop shadow), not by boxed borders.
- * - line: the one low-contrast divider colour (border-line / divide-line).
- * - brand-600 (#2E7D32) is the primary action colour (5.1:1 with white text);
- *   brand-300/400 are for text and focus rings on dark surfaces. Green is the
- *   only accent; other hues are reserved for statuses that carry meaning.
- * - Type scale: page title text-2xl/semibold; card title text-base/semibold;
- *   body text-sm; secondary text text-sm slate-400; meta text-xs slate-500.
+ * FoodBridge design tokens (Tailwind v4). Light by default; the `dark` class on
+ * <html> switches every token (see public/theme-init.js and hooks/useTheme.ts).
+ * - canvas / surface: page and card background; surface-raised: inputs, menus.
+ * - ink, ink-soft, muted, faint: text, from strongest to quietest.
+ * - wash / wash-strong: quiet fills. sage: the soft green highlight panel.
+ * - brand-600 is the one action colour, with on-brand text on top of it.
+ * - *-tone: status text colours, readable on tinted backgrounds in both themes.
  */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  --font-sans: 'Onest Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
-  --color-canvas: #0b1120;
-  --color-surface: #111a2c;
-  --color-surface-raised: #16213a;
-  --color-surface-hover: #1b2843;
-  --color-line: rgb(255 255 255 / 0.06);
+  --color-canvas: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-hover: #f1f5ee;
+  --color-sage: #e6eee2;
+  --color-wash: #f5f8f3;
+  --color-wash-strong: #e9efe6;
+  --color-scrim: #0c1f16;
 
-  --color-brand-50: #e8f5e9;
-  --color-brand-100: #c8e6c9;
-  --color-brand-200: #a5d6a7;
-  --color-brand-300: #81c784;
-  --color-brand-400: #66bb6a;
-  --color-brand-500: #43a047;
-  --color-brand-600: #2e7d32;
-  --color-brand-700: #256d29;
-  --color-brand-800: #1b5e20;
-  --color-brand-900: #123f16;
+  --color-ink: #12291f;
+  --color-ink-soft: #33493e;
+  --color-muted: #56695f;
+  --color-faint: #66786e;
+  --color-line: #e3eae5;
+  --color-line-strong: #c5d1c9;
 
-  --radius-card: 0.875rem;
-  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.045), 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --color-brand-400: #4f9072;
+  --color-brand-500: #3a7a5a;
+  --color-brand-600: #2f6b4f;
+  --color-brand-700: #275a42;
+  --color-brand-800: #1f4a36;
+  --color-brand-text: #2a6248;
+  --color-on-brand: #ffffff;
+
+  --color-amber-tone: #865000;
+  --color-red-tone: #b3261e;
+  --color-emerald-tone: #1d6844;
+  --color-sky-tone: #1c5c86;
+  --color-violet-tone: #5a4a9c;
+
+  --color-chart-1: #2f7d5b;
+  --color-chart-2: #c96a1f;
+  --color-chart-3: #3d7fc0;
+
+  --radius-card: 1.25rem;
+  --shadow-card: none;
 
   --animate-fade-in: fade-in 160ms ease-out;
   --animate-slide-up: slide-up 180ms ease-out;
   --animate-pulse-dot: pulse-dot 1.4s ease-in-out infinite;
-
   @keyframes fade-in {
     from { opacity: 0; }
     to { opacity: 1; }
@@ -54,8 +69,48 @@
   }
 }
 
+@layer theme {
+  .dark {
+    --color-canvas: #121c17;
+    --color-surface: #16211b;
+    --color-surface-raised: #1b2a22;
+    --color-surface-hover: #22342a;
+    --color-sage: #1b2a22;
+    --color-wash: #1a2720;
+    --color-wash-strong: #26382e;
+    --color-scrim: #000000;
+
+    --color-ink: #eaf1ea;
+    --color-ink-soft: #c6d4ca;
+    --color-muted: #a3b5a9;
+    --color-faint: #8fa396;
+    --color-line: #26362d;
+    --color-line-strong: #3f5548;
+
+    --color-brand-400: #8cc3a0;
+    --color-brand-500: #8cc3a0;
+    --color-brand-600: #8cc3a0;
+    --color-brand-700: #a0d0b1;
+    --color-brand-800: #b3dcc1;
+    --color-brand-text: #a5d6b6;
+    --color-on-brand: #10201a;
+
+    --color-amber-tone: #f3c46b;
+    --color-red-tone: #f7a39c;
+    --color-emerald-tone: #86d3a8;
+    --color-sky-tone: #90c8ee;
+    --color-violet-tone: #c3b6f5;
+
+    --color-chart-1: #4fa67c;
+    --color-chart-2: #d9803b;
+    --color-chart-3: #5b95d6;
+  }
+}
 @layer base {
   :root {
+    color-scheme: light;
+  }
+  .dark {
     color-scheme: dark;
   }
   html {
@@ -63,20 +118,20 @@
     text-rendering: optimizeLegibility;
   }
   body {
-    @apply bg-canvas font-sans text-white antialiased;
+    @apply bg-canvas font-sans text-ink antialiased;
     min-height: 100dvh;
   }
   ::selection {
-    background: rgb(46 125 50 / 0.45);
+    background: rgb(79 144 114 / 0.35);
   }
   /* Visible keyboard focus everywhere. Components may refine it. */
   :focus-visible {
     outline: 2px solid var(--color-brand-400);
     outline-offset: 2px;
   }
-  input[type='date']::-webkit-calendar-picker-indicator,
-  input[type='datetime-local']::-webkit-calendar-picker-indicator,
-  input[type='time']::-webkit-calendar-picker-indicator {
+  .dark input[type='date']::-webkit-calendar-picker-indicator,
+  .dark input[type='datetime-local']::-webkit-calendar-picker-indicator,
+  .dark input[type='time']::-webkit-calendar-picker-indicator {
     filter: invert(0.8);
   }
 }
@@ -92,10 +147,18 @@
   }
 }
 
-/* Leaflet sits inside dark cards: keep controls readable. */
+/* Native select with our own chevron (appearance: none removes the built-in one). */
+.fb-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237d8f85' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 0.75rem center;
+  background-repeat: no-repeat;
+  background-size: 16px;
+}
+
+/* Leaflet map container. */
 .leaflet-container {
   font-family: var(--font-sans);
-  background: #1e293b;
+  background: var(--color-wash-strong);
 }
 .leaflet-control-attribution {
   font-size: 11px;

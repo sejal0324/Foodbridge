@@ -36,8 +36,8 @@ export default function ResetPasswordPage() {
     return (
       <AuthCard title="Password updated">
         <div className="flex flex-col items-center gap-4 text-center">
-          <CheckCircle2 className="size-10 text-emerald-300" aria-hidden="true" />
-          <p className="text-sm text-slate-300" role="status">
+          <CheckCircle2 className="size-10 text-emerald-tone" aria-hidden="true" />
+          <p className="text-sm text-ink-soft" role="status">
             Your password has been changed and other sessions were signed out. Sign in with your new password.
           </p>
           <ButtonLink to="/login" className="w-full">

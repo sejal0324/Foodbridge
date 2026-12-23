@@ -74,10 +74,10 @@ export default function RequestsPage() {
                       header: 'Food',
                       cell: (r) => (
                         <div>
-                          <Link to={`/ngo/marketplace/${r.donation.id}`} className="font-medium text-white hover:underline">
+                          <Link to={`/ngo/marketplace/${r.donation.id}`} className="font-medium text-ink hover:underline">
                             {r.donation.foodName}
                           </Link>
-                          <p className="text-xs text-slate-400">{DIETARY_LABELS[r.donation.dietaryType]}</p>
+                          <p className="text-xs text-muted">{DIETARY_LABELS[r.donation.dietaryType]}</p>
                         </div>
                       ),
                     },
@@ -88,7 +88,7 @@ export default function RequestsPage() {
                       cell: (r) => (
                         <span>
                           {formatQuantity(r.requestedQuantity, r.donation.unit)}
-                          {r.approvedQuantity !== null && r.approvedQuantity !== r.requestedQuantity ? <span className="block text-xs text-slate-400">approved {r.approvedQuantity}</span> : null}
+                          {r.approvedQuantity !== null && r.approvedQuantity !== r.requestedQuantity ? <span className="block text-xs text-muted">approved {r.approvedQuantity}</span> : null}
                         </span>
                       ),
                     },
@@ -100,7 +100,7 @@ export default function RequestsPage() {
                       cell: (r) => (
                         <div>
                           <StatusBadge status={r.status} />
-                          {r.decisionReason ? <p className="mt-0.5 text-xs text-slate-400">{r.decisionReason}</p> : null}
+                          {r.decisionReason ? <p className="mt-0.5 text-xs text-muted">{r.decisionReason}</p> : null}
                         </div>
                       ),
                     },

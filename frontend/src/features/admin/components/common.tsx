@@ -24,8 +24,8 @@ export function JsonBlock({ value, label }: { value: unknown; label: string }) {
   const text = value === null || value === undefined ? 'null' : JSON.stringify(value, null, 2);
   return (
     <div>
-      <p className="mb-1 text-xs font-medium tracking-wide text-slate-400 uppercase">{label}</p>
-      <pre aria-label={label} className="max-h-80 overflow-auto rounded-lg border border-white/10 bg-black/30 p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap break-all text-slate-200">
+      <p className="mb-1 text-xs font-medium text-muted">{label}</p>
+      <pre aria-label={label} className="max-h-80 overflow-auto rounded-lg border border-line bg-wash p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap break-all text-ink">
         {text}
       </pre>
     </div>
@@ -36,7 +36,7 @@ export function JsonBlock({ value, label }: { value: unknown; label: string }) {
 export function SimplePager({ page, hasNext, onPageChange, className }: { page: number; hasNext: boolean; onPageChange: (page: number) => void; className?: string }) {
   if (page === 1 && !hasNext) return null;
   return (
-    <nav aria-label="Pagination" className={cn('flex items-center justify-end gap-2 text-sm text-slate-400', className)}>
+    <nav aria-label="Pagination" className={cn('flex items-center justify-end gap-2 text-sm text-muted', className)}>
       <Button variant="outline" size="sm" onClick={() => onPageChange(page - 1)} disabled={page <= 1} leftIcon={<ChevronLeft className="size-4" aria-hidden="true" />}>
         Previous
       </Button>
@@ -62,7 +62,7 @@ export function DataLabelBadge({ label }: { label: DataLabel | undefined }) {
 
 export function SectionLink({ to, children }: { to: string; children: ReactNode }) {
   return (
-    <Link to={to} className="inline-flex items-center gap-1 text-sm font-medium text-brand-300 hover:underline">
+    <Link to={to} className="inline-flex items-center gap-1 text-sm font-medium text-brand-text hover:underline">
       {children} <ArrowRight className="size-3.5" aria-hidden="true" />
     </Link>
   );
@@ -70,9 +70,9 @@ export function SectionLink({ to, children }: { to: string; children: ReactNode 
 
 /** Short id for display ("a1b2c3d4…"); the full id stays available as a title. */
 export function ShortId({ id }: { id: string | null | undefined }) {
-  if (!id) return <span className="text-slate-500">—</span>;
+  if (!id) return <span className="text-faint">—</span>;
   return (
-    <span title={id} className="font-mono text-xs text-slate-300">
+    <span title={id} className="font-mono text-xs text-ink-soft">
       {id.slice(0, 8)}…
     </span>
   );
