@@ -50,6 +50,9 @@ async function main() {
   const ctx = createContext(config, { logger });
   const s = createServices(ctx);
   const data = JSON.parse(await readFile(path.join(REPO_ROOT, 'database', 'seeds', 'demo-data.json'), 'utf8')) as DemoData;
+  // A demo reachable from the internet must not use the passwords published in this repository.
+  data.password = process.env.DEMO_PASSWORD ?? data.password;
+  data.admin.password = process.env.DEMO_ADMIN_PASSWORD ?? data.admin.password;
   try {
     const users = await ctx.db.query<{ n: number }>('SELECT count(*) AS n FROM users');
     if ((users.rows[0]?.n ?? 0) > 0 && !force) throw new Error('Database already has users. Run `npm run db:reset` for a clean demo database, or pass --force.');

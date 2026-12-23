@@ -1,0 +1,13 @@
+*
+!backend/package.json
+!backend/package-lock.json
+!backend/tsconfig.json
+!backend/tsconfig.build.json
+!backend/src
+!database/migrations
+!database/seeds
+!deployment/docker/backend-entrypoint.sh
+!frontend
+frontend/node_modules
+frontend/dist
+frontend/coverage

@@ -72,6 +72,21 @@ provider, insecure cookies, or wildcard CORS.
 6. **Never** run `npm run db:seed` or `db:reset` in production (both refuse when `NODE_ENV=production`).
 7. Monitor `/api/health/ready`, the admin Jobs page (DEAD jobs) and notification deliveries.
 
+### Free demo (three small services)
+
+`deployment/docker/app.Dockerfile` (context = repo root) serves the web app and the API from one service, so a demo needs
+only three: this one, the AI service (private) and PostgreSQL with PostGIS. On top of the configuration above, set:
+
+```env
+EMAIL_PROVIDER=none                   # no real email: password resets and invitations are not sent
+RUN_MIGRATIONS=true
+SEED_DEMO_DATA=true                   # loads the sample data once, into an empty database
+DEMO_PASSWORD=…                       # replaces the published demo password
+DEMO_ADMIN_PASSWORD=…                 # replaces the published admin password
+```
+
+Uploaded files are lost on restart unless a volume is mounted at `UPLOAD_DIR`.
+
 ## 4. Operations
 
 | Task | Command |

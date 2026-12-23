@@ -9,7 +9,7 @@ import { GuestOnly, RequireAuth, RequireRole, RoleHomeRedirect } from './guards'
 
 /*
  * Route map.
- * - Public: /, /login, /register, /forgot-password, /reset-password?token=, /accept-invite?token=
+ * - Public: /, /privacy, /terms, /login, /register, /forgot-password, /reset-password?token=, /accept-invite?token=
  * - /app redirects to the signed-in user's home.
  * - Role areas are lazy-loaded route modules rendered inside the shared AppShell:
  *     /donor/*  → features/donor/routes.tsx
@@ -17,6 +17,8 @@ import { GuestOnly, RequireAuth, RequireRole, RoleHomeRedirect } from './guards'
  *     /admin/*  → features/admin/routes.tsx  (admin stage adds its pages there)
  */
 const LandingPage = lazy(() => import('@/features/public/LandingPage'));
+const PrivacyPage = lazy(() => import('@/features/public/legal').then((m) => ({ default: m.PrivacyPage })));
+const TermsPage = lazy(() => import('@/features/public/legal').then((m) => ({ default: m.TermsPage })));
 const LoginPage = lazy(() => import('@/features/auth/pages/LoginPage'));
 const RegisterPage = lazy(() => import('@/features/auth/pages/RegisterPage'));
 const ForgotPasswordPage = lazy(() => import('@/features/auth/pages/ForgotPasswordPage'));
@@ -49,7 +51,14 @@ export function createAppRouter() {
       element: <Root />,
       errorElement: <RouteError />,
       children: [
-        { element: <PublicLayout />, children: [{ index: true, element: page(LandingPage) }] },
+        {
+          element: <PublicLayout />,
+          children: [
+            { index: true, element: page(LandingPage) },
+            { path: 'privacy', element: page(PrivacyPage) },
+            { path: 'terms', element: page(TermsPage) },
+          ],
+        },
         {
           element: (
             <GuestOnly>

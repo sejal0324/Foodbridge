@@ -52,6 +52,7 @@ export const registerFormSchema = z
       .object({ lat: z.number().min(-90).max(90), lng: z.number().min(-180).max(180) })
       .refine(isWithinIndiaBounds, 'Choose a location in India')
       .nullable(),
+    acceptTerms: z.boolean().refine((v) => v, 'Tick this box to create an account'),
   })
   .refine((v) => v.password === v.confirmPassword, { message: 'Passwords do not match', path: ['confirmPassword'] });
 export type RegisterFormValues = z.infer<typeof registerFormSchema>;

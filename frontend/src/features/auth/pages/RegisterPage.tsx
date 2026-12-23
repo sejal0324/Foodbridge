@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { fillEmptyAddressFields, LocationPicker } from '@/components/map';
-import { Banner, Button, Field, FieldSet, Input, Select, StateSelect } from '@/components/ui';
+import { Banner, Button, Checkbox, Field, FieldSet, Input, Select, StateSelect } from '@/components/ui';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { AuthCard } from '@/layouts/AuthLayout';
 import { BUSINESS_TYPES } from '@/types';
@@ -67,6 +67,7 @@ export default function RegisterPage() {
       state: '',
       postalCode: '',
       location: null,
+      acceptTerms: false,
     },
   });
   const accountType = useWatch({ control, name: 'accountType' });
@@ -216,7 +217,24 @@ export default function RegisterPage() {
           </div>
         </section>
 
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-5">
+          <Checkbox
+            {...register('acceptTerms')}
+            error={errors.acceptTerms?.message}
+            label={
+              <>
+                I am 18 or older and I agree to the{' '}
+                <Link to="/terms" target="_blank" className="text-brand-text underline">
+                  terms and conditions
+                </Link>{' '}
+                and{' '}
+                <Link to="/privacy" target="_blank" className="text-brand-text underline">
+                  privacy policy
+                </Link>
+                .
+              </>
+            }
+          />
           <Button type="submit" loading={isSubmitting} size="lg" fullWidth>
             Create account
           </Button>

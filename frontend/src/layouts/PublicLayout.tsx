@@ -6,11 +6,11 @@ import { homePathFor, useAuth } from '@/features/auth/auth-context';
 import { Logo } from './Logo';
 
 const NAV = [
-  { href: '#how-it-works', label: 'How it works' },
-  { href: '#ai', label: 'AI capabilities' },
-  { href: '#donors', label: 'For donors' },
-  { href: '#ngos', label: 'For NGOs' },
-  { href: '#impact', label: 'Impact' },
+  { href: '/#how-it-works', label: 'How it works' },
+  { href: '/#ai', label: 'AI capabilities' },
+  { href: '/#donors', label: 'For donors' },
+  { href: '/#ngos', label: 'For NGOs' },
+  { href: '/#impact', label: 'Impact' },
 ];
 
 /** Marketing pages: top navigation and footer. */
@@ -27,9 +27,9 @@ export function PublicLayout() {
           <Logo />
           <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
             {NAV.map((n) => (
-              <a key={n.href} href={n.href} className="rounded-md px-3 py-2 text-sm text-ink-soft hover:bg-wash hover:text-ink">
+              <Link key={n.href} to={n.href} className="rounded-md px-3 py-2 text-sm text-ink-soft hover:bg-wash hover:text-ink">
                 {n.label}
-              </a>
+              </Link>
             ))}
           </nav>
           <div className="hidden items-center gap-2 md:flex">
@@ -60,9 +60,9 @@ export function PublicLayout() {
           <div id="mobile-nav" className="border-t border-line px-4 py-3 md:hidden">
             <nav aria-label="Primary mobile" className="flex flex-col">
               {NAV.map((n) => (
-                <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="rounded-md px-3 py-2 text-sm text-ink-soft hover:bg-wash">
+                <Link key={n.href} to={n.href} onClick={() => setOpen(false)} className="rounded-md px-3 py-2 text-sm text-ink-soft hover:bg-wash">
                   {n.label}
-                </a>
+                </Link>
               ))}
             </nav>
             <div className="mt-3 flex gap-2">
@@ -104,19 +104,19 @@ function Footer() {
           <p className="text-sm font-semibold text-ink">Platform</p>
           <ul className="mt-3 space-y-2 text-sm text-muted">
             <li>
-              <a href="#how-it-works" className="hover:text-ink">
+              <Link to="/#how-it-works" className="hover:text-ink">
                 How it works
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#ai" className="hover:text-ink">
+              <Link to="/#ai" className="hover:text-ink">
                 AI capabilities
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#impact" className="hover:text-ink">
+              <Link to="/#impact" className="hover:text-ink">
                 Impact
-              </a>
+              </Link>
             </li>
           </ul>
         </div>
@@ -142,9 +142,17 @@ function Footer() {
         </div>
       </div>
       <div className="border-t border-line">
-        <p className="mx-auto max-w-6xl px-4 py-5 text-xs text-faint sm:px-6 lg:px-8">
-          © {new Date().getFullYear()} FoodBridge AI. Donors remain responsible for the food they donate; FoodBridge does not certify food safety.
-        </p>
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 text-xs text-faint sm:flex-row sm:justify-between sm:px-6 lg:px-8">
+          <p>© {new Date().getFullYear()} FoodBridge AI. Donors remain responsible for the food they donate; FoodBridge does not certify food safety.</p>
+          <p className="flex shrink-0 gap-4">
+            <Link to="/privacy" className="hover:text-ink">
+              Privacy policy
+            </Link>
+            <Link to="/terms" className="hover:text-ink">
+              Terms and conditions
+            </Link>
+          </p>
+        </div>
       </div>
     </footer>
   );

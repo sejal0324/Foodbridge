@@ -74,7 +74,19 @@ describe('RegisterPage', () => {
     await user.type(screen.getByLabelText(/^Password\*?$/), 'Strong-pass-2026');
     await user.type(screen.getByLabelText(/Confirm password/), 'Strong-pass-2026');
     await user.type(screen.getByLabelText(/Business name/), 'Meera Kitchens');
+    await user.click(screen.getByRole('checkbox', { name: /18 or older/ }));
   }
+
+  it('creates no account until the terms are accepted', async () => {
+    const user = userEvent.setup();
+    const auth = authValue({ status: 'anonymous', user: null });
+    renderWithProviders(<RegisterPage />, { auth, route: '/register' });
+    await fillValid(user);
+    await user.click(screen.getByRole('checkbox', { name: /18 or older/ }));
+    await user.click(screen.getByRole('button', { name: 'Create account' }));
+    expect(await screen.findByText('Tick this box to create an account')).toBeInTheDocument();
+    expect(auth.register).not.toHaveBeenCalled();
+  });
 
   it('enforces the password policy and matching confirmation', async () => {
     const user = userEvent.setup();
@@ -154,6 +166,7 @@ describe('RegisterPage', () => {
       state: '',
       postalCode: '',
       location: { lat: 18.5, lng: 73.8 },
+      acceptTerms: true,
     });
     expect(input).toEqual({
       accountType: 'NGO',

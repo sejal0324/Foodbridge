@@ -5,6 +5,7 @@ import helmet from 'helmet';
 import { pinoHttp } from 'pino-http';
 import type { AppContext, Services } from './container.js';
 import { errorHandler, notFoundHandler } from './middleware/error-handler.js';
+import { serveFrontend } from './middleware/frontend.js';
 import { requestContext } from './middleware/request-context.js';
 import { buildApiRouter } from './routes/index.js';
 
@@ -41,6 +42,7 @@ export function createApp(ctx: AppContext, services: Services): Express {
   app.use(cookieParser());
 
   app.use('/api', buildApiRouter(ctx, services));
+  if (ctx.config.frontendDir) app.use(serveFrontend(ctx.config.frontendDir));
   app.use(notFoundHandler);
   app.use(errorHandler(ctx.logger));
   return app;

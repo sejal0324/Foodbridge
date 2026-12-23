@@ -66,6 +66,8 @@ const schema = z.object({
   RAZORPAY_WEBHOOK_SECRET: optionalString,
 
   UPLOAD_DIR: optionalString,
+  /** Built web app to serve from this process (single-service hosting). Unset: API only. */
+  FRONTEND_DIR: optionalString,
   LOCATION_RETENTION_DAYS: z.coerce.number().int().min(1).max(365).default(30),
   AI_INTERACTION_RETENTION_DAYS: z.coerce.number().int().min(1).max(730).default(90),
   JOB_WORKER_ENABLED: bool(true),
@@ -100,6 +102,7 @@ export interface AppConfig {
   };
   razorpay: { keyId?: string; keySecret?: string; webhookSecret?: string; enabled: boolean };
   uploadDir: string;
+  frontendDir?: string;
   retention: { locationDays: number; aiInteractionDays: number };
   jobs: { workerEnabled: boolean };
   rateLimitEnabled: boolean;
@@ -115,7 +118,8 @@ export class ConfigError extends Error {
 const PLACEHOLDER = /replace-with/i;
 
 export function parseConfig(source: NodeJS.ProcessEnv = process.env): AppConfig {
-  const parsed = schema.safeParse(source);
+  // Hosting platforms announce the port to listen on as PORT.
+  const parsed = schema.safeParse({ ...source, BACKEND_PORT: source.BACKEND_PORT ?? source.PORT });
   if (!parsed.success) {
     throw new ConfigError(parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`));
   }
@@ -182,6 +186,7 @@ export function parseConfig(source: NodeJS.ProcessEnv = process.env): AppConfig 
       enabled: Boolean(e.RAZORPAY_KEY_ID && e.RAZORPAY_KEY_SECRET && e.RAZORPAY_WEBHOOK_SECRET),
     },
     uploadDir: path.resolve(e.UPLOAD_DIR ?? path.join(REPO_ROOT, 'uploads')),
+    frontendDir: e.FRONTEND_DIR ? path.resolve(e.FRONTEND_DIR) : undefined,
     retention: { locationDays: e.LOCATION_RETENTION_DAYS, aiInteractionDays: e.AI_INTERACTION_RETENTION_DAYS },
     jobs: { workerEnabled: e.JOB_WORKER_ENABLED },
     rateLimitEnabled: e.RATE_LIMIT_ENABLED,
